@@ -87,6 +87,7 @@ const sitemap = [
   {
     title: 'Compare',
     links: [
+      { name: 'vs. DevTool Agencies', href: '/compare' },
       { name: 'vs. Freelancers', href: '/draft-dev-vs-freelancers' },
       { name: 'vs. SEO Agencies', href: '/draft-dev-vs-seo-agency' },
       {

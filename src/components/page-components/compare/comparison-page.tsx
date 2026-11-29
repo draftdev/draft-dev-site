@@ -25,6 +25,7 @@ import ComparisonTable, { FactValue } from './comparison-table'
 import {
   competitors,
   draftFacts,
+  isLive,
   type Competitor,
   type FactKey,
   type Facts,
@@ -79,7 +80,7 @@ const results = [
   {
     value: '4x',
     label:
-      "Growth in Loft Labs' blog traffic in one year, with one article passing 70,000 visitors",
+      "Growth in Loft Labs' blog traffic in 1 year, with 1 article passing 70,000 visitors",
     href: '/case-studies/loft-labs',
   },
   {
@@ -300,7 +301,7 @@ const ComparisonPage = ({ competitor }: { competitor: Competitor }) => {
   const devtoolFirst = (c: Competitor) =>
     c.category === 'DevTool content and marketing agencies' ? 0 : 1
   const others = competitors
-    .filter((c) => c.slug !== competitor.slug)
+    .filter((c) => c.slug !== competitor.slug && isLive(c))
     .sort((a, b) => devtoolFirst(a) - devtoolFirst(b))
     .slice(0, 3)
   const { pitch } = competitor
@@ -502,7 +503,7 @@ const ComparisonPage = ({ competitor }: { competitor: Competitor }) => {
                   Why DevTool Teams Choose Draft.dev
                 </h2>
                 <p className="mx-auto mt-2 max-w-2xl text-center text-lg text-gray-600">
-                  Six reasons, each backed by a client result
+                  6 reasons, each backed by a client result
                 </p>
                 <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {pitch.reasons.map((reason) => (
@@ -576,7 +577,7 @@ const ComparisonPage = ({ competitor }: { competitor: Competitor }) => {
             <p className="mx-auto mt-2 max-w-2xl text-center text-lg text-gray-600">
               {pitch
                 ? `Where Draft.dev and ${competitor.name} differ`
-                : 'The six things buyers ask about most'}
+                : 'The 6 things buyers ask about most'}
             </p>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {(pitch?.keyRows ?? defaultKeyRows).map((key) => {
@@ -683,11 +684,8 @@ export const CompareCard = ({
 }: {
   competitor: Competitor
   showCategory?: boolean
-}) => (
-  <Link
-    href={`/compare/${competitor.slug}`}
-    className="group flex flex-col justify-between rounded-3xl bg-white p-7 shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-0.5 hover:shadow-lg"
-  >
+}) => {
+  const body = (
     <div>
       {showCategory && (
         <p className="text-secondary mb-4 inline-flex rounded-full bg-[#5e5285]/10 px-3 py-1 text-xs font-semibold">
@@ -702,14 +700,35 @@ export const CompareCard = ({
       </p>
       <p className="mt-3 text-base text-gray-600">{competitor.tagline}</p>
     </div>
-    <span className="text-secondary mt-6 inline-flex items-center gap-x-2 text-sm font-semibold">
-      Read the comparison
-      <ArrowRightIcon
-        aria-hidden="true"
-        className="size-4 transition group-hover:translate-x-1"
-      />
-    </span>
-  </Link>
-)
+  )
+
+  // No page yet: same card, no link, with a "Coming soon" tag
+  if (!isLive(competitor)) {
+    return (
+      <div className="flex flex-col justify-between rounded-3xl bg-white/70 p-7 ring-1 ring-[#5e5285]/10">
+        {body}
+        <span className="mt-6 inline-flex self-start rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-500">
+          Coming soon
+        </span>
+      </div>
+    )
+  }
+
+  return (
+    <Link
+      href={`/compare/${competitor.slug}`}
+      className="group flex flex-col justify-between rounded-3xl bg-white p-7 shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-0.5 hover:shadow-lg"
+    >
+      {body}
+      <span className="text-secondary mt-6 inline-flex items-center gap-x-2 text-sm font-semibold">
+        Read the comparison
+        <ArrowRightIcon
+          aria-hidden="true"
+          className="size-4 transition group-hover:translate-x-1"
+        />
+      </span>
+    </Link>
+  )
+}
 
 export default ComparisonPage

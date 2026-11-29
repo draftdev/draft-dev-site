@@ -1,10 +1,10 @@
 import ComparisonPage from '@/components/page-components/compare/comparison-page'
-import { competitors } from '@/components/page-components/compare/data'
+import { competitors, isLive } from '@/components/page-components/compare/data'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 export function generateStaticParams() {
-  return competitors.map((c) => ({ slug: c.slug }))
+  return competitors.filter(isLive).map((c) => ({ slug: c.slug }))
 }
 
 export const dynamicParams = false
@@ -16,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const c = competitors.find((x) => x.slug === slug)
-  if (!c) return {}
+  if (!c || !isLive(c)) return {}
   const title = `Draft.dev vs ${c.name}: DevTool Agencies Compared - Draft.dev`
   const url = `https://draft.dev/compare/${c.slug}`
   return {
@@ -59,6 +59,6 @@ export default async function CompareCompetitor({
 }) {
   const { slug } = await params
   const competitor = competitors.find((c) => c.slug === slug)
-  if (!competitor) notFound()
+  if (!competitor || !isLive(competitor)) notFound()
   return <ComparisonPage competitor={competitor} />
 }

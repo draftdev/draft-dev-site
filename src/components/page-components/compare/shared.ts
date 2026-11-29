@@ -16,7 +16,7 @@ export const draftGtmAnswer = {
 export const draftResultsAnswer = {
   question: 'What results do Draft.dev clients see?',
   answer:
-    'Earthly grew monthly blog visitors by 346%. Loft Labs grew blog traffic 4x in a year. Status Hero grew blog traffic 211% and saved 40 hours a week. Fabric got 5 demo requests in one day from a post that hit Hacker News. A developer API platform got 10x more blog views in seven months, and our articles now earn 72% of its AI citations. Every number comes from a published case study or client.',
+    'Earthly grew monthly blog visitors by 346%. Loft Labs grew blog traffic 4x in a year. Status Hero grew blog traffic 211% and saved 40 hours a week. Fabric got 5 demo requests in 1 day from a post that hit Hacker News. A developer API platform got 10x more blog views in 7 months, and our articles now earn 72% of its AI citations. Every number comes from a published case study or client.',
 }
 
 export const draftWhoAnswer = {

@@ -19,7 +19,7 @@ export const literallyDev: Competitor = {
   summary: {
     draft:
       'A GTM agency for developer tools and AI platforms since 2020, trusted by 100+ companies including Docker, JetBrains and Cloudflare.',
-    them: 'An AI-visibility and content agency in Oslo, Norway, run by a core team of four with a vetted expert network.',
+    them: 'An AI-visibility and content agency in Oslo, Norway, run by a core team of 4 with a vetted expert network.',
   },
   facts: {
     who: 'Hand-vetted engineers matched to each piece, edited in-house',
@@ -43,12 +43,12 @@ export const literallyDev: Competitor = {
     guarantee:
       "If the numbers don't move by day 90, they keep working for free until they do",
     start: 'Onboarding in 5 days or less',
-    revisions: 'Two rounds, then a full rewrite or a new writer',
+    revisions: '2 rounds, then a full rewrite or a new writer',
   },
   pickThem: [
     "You want a fixed-price, 90-day AI-visibility sprint with a guarantee: they keep working for free if the numbers don't move.",
     'You want a guaranteed monthly feature in a tech publication with 4M+ readers.',
-    'You want to train your own team, with a four-week AI-visibility program for $8,990.',
+    'You want to train your own team, with a 4-week AI-visibility program for $8,990.',
     'You want to start within 5 days.',
   ],
   pickDraft: [
@@ -124,14 +124,14 @@ export const literallyDev: Competitor = {
         body: "Literally.dev's main offer is a 90-day sprint. Ours is an ongoing program: 3 months to set your strategy and build momentum, then month to month, so results can keep compounding.",
         stat: {
           value: '10x',
-          label: 'More blog views in seven months for a developer API platform',
+          label: 'More blog views in 7 months for a developer API platform',
         },
         href: '/case-studies/developer-api-platform',
         cta: 'Read the case study',
       },
       {
         title: 'A team that can scale with you',
-        body: 'Literally.dev runs on a core team of four and takes two new clients a month. Our network of 300+ engineers and subject matter experts lets us add capacity as your plan grows.',
+        body: 'Literally.dev runs on a core team of 4 and takes 2 new clients a month. Our network of 300+ engineers and subject matter experts lets us add capacity as your plan grows.',
         stat: {
           value: '3,000+',
           label: 'Pieces published for 100+ client companies since 2020',
@@ -145,14 +145,14 @@ export const literallyDev: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',
       },
       {
         title: 'Unlimited revisions',
-        body: 'Every piece gets unlimited revisions until it is right. Literally.dev offers two rounds, then a full rewrite or a new writer.',
+        body: 'Every piece gets unlimited revisions until it is right. Literally.dev offers 2 rounds, then a full rewrite or a new writer.',
         quote: {
           text: 'The attention to technical detail from start to finish has been a huge addition to our content.',
           by: 'Tony Chan, CloudForecast',

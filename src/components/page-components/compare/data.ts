@@ -170,6 +170,24 @@ const draftSummary =
 const draftDocsAnswer =
   'Yes. We create documentation, API reference docs, product guides and tested code samples, each reviewed by a subject matter expert, and keep them up to date as your product changes.'
 
+// Competitors whose rebuilt page is ready. Every other competitor shows as
+// "Coming soon" on the hub, with no link and no page, until it is added here.
+const live = new Set(
+  [
+    literallyDev,
+    hackmamba,
+    ritza,
+    catchy,
+    wizardOnDemand,
+    argot,
+    infrasity,
+    studio1,
+    devmarklab,
+    ercule,
+  ].map((c) => c.slug),
+)
+export const isLive = (c: Competitor) => live.has(c.slug)
+
 export const competitors: Competitor[] = [
   literallyDev,
   hackmamba,
@@ -183,14 +201,14 @@ export const competitors: Competitor[] = [
     summary: {
       draft:
         'Draft.dev is a DevTool content and marketing agency. Our 300+ engineers and subject matter experts check every piece, and we run SEO, AEO, paid search, sponsorships and distribution alongside the content.',
-      them: 'EveryDeveloper is a solo advisory practice run by Adam DuVander. Its retainer includes a monthly AI recommendation report, one strategy deliverable a month and unlimited calls for one person on your team. For writing, it introduces you to writers it trusts.',
+      them: 'EveryDeveloper is a solo advisory practice run by Adam DuVander. Its retainer includes a monthly AI recommendation report, 1 strategy deliverable a month and unlimited calls for 1 person on your team. For writing, it introduces you to writers it trusts.',
     },
     facts: {
       who: 'Advisory only; Adam DuVander introduces you to writers he trusts',
       network: 'Solo consultancy',
       based: 'Portland, Oregon',
       builtFor: 'Marketing and product leaders at dev tool companies',
-      content: 'One strategy deliverable a month, such as a content brief',
+      content: '1 strategy deliverable a month, such as a content brief',
       docs: null,
       video: null,
       aeo: 'Yes, a monthly report on how AI recommends tools in your category',
@@ -479,7 +497,7 @@ export const competitors: Competitor[] = [
       pricing:
         'No pricing page; its own pricing report lists $6,000–$12,000 a month',
       minTerm: 'Month to month',
-      start: 'Strategy in month one, content from month two',
+      start: 'Strategy in month 1, content from month 2',
       revisions: null,
     },
     pickThem: [
@@ -509,7 +527,7 @@ export const competitors: Competitor[] = [
       {
         question: 'How fast can each one start?',
         answer:
-          'First Page Sage spends month one on strategy and technical SEO, with content from month two. Draft.dev delivers first pieces about 3 weeks after kickoff.',
+          'First Page Sage spends month 1 on strategy and technical SEO, with content from month 2. Draft.dev delivers first pieces about 3 weeks after kickoff.',
       },
       draftWhoAnswer,
     ],
@@ -550,7 +568,7 @@ export const competitors: Competitor[] = [
       distribution:
         'Offsite placements in publications and communities, plus Reddit',
       pricing: 'Not published',
-      minTerm: 'Twelve months minimum for SEO',
+      minTerm: '12 months minimum for SEO',
       start: null,
       revisions: null,
     },
@@ -574,7 +592,7 @@ export const competitors: Competitor[] = [
       {
         question: 'How much does Graphite cost?',
         answer:
-          'Graphite does not publish pricing, and its SEO work has a twelve-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
+          'Graphite does not publish pricing, and its SEO work has a 12-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
       },
       draftAiAnswer,
       {
@@ -818,7 +836,7 @@ export const competitors: Competitor[] = [
       paid: null,
       distribution: 'Earned media placements, depending on plan',
       pricing: 'Retainers from $5k to $15k a month (published)',
-      minTerm: 'Three months',
+      minTerm: '3 months',
       start: null,
       revisions: null,
     },
@@ -843,7 +861,7 @@ export const competitors: Competitor[] = [
       {
         question: 'How much does Campfire Labs cost?',
         answer:
-          'Campfire Labs publishes retainers from $5k to $15k a month, with a three-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
+          'Campfire Labs publishes retainers from $5k to $15k a month, with a 3-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
       },
       draftAiAnswer,
       draftWhoAnswer,
@@ -1009,7 +1027,7 @@ export const competitors: Competitor[] = [
       pricing: 'From $1,250 a month (published)',
       minTerm: null,
       start: 'A paid pilot article first',
-      revisions: 'One review round',
+      revisions: '1 review round',
     },
     pickThem: [
       'You want lower, published prices for technical blogs and tutorials.',

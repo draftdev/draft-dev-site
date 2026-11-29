@@ -86,7 +86,7 @@ export const devmarklab: Competitor = {
       {
         label: 'Track record',
         draft: '100+ client companies since 2020, with 3,000+ pieces published',
-        them: 'Two client results published on its site',
+        them: '2 client results published on its site',
       },
     ],
     reasons: [
@@ -128,7 +128,7 @@ export const devmarklab: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',
@@ -148,7 +148,7 @@ export const devmarklab: Competitor = {
         body: 'We hold monthly analytics check-ins on traffic, rankings and AI citations, and adjust the roadmap based on what moved.',
         stat: {
           value: '10x',
-          label: 'More blog views in seven months for a developer API platform',
+          label: 'More blog views in 7 months for a developer API platform',
         },
         href: '/case-studies/developer-api-platform',
         cta: 'Read the case study',
