@@ -1,107 +1,111 @@
-'use client'
-
-import Image from 'next/image'
+import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
 
-type CaseLink = {
-  name: string
-  role: string
-  imageUrl: string
-  company: string
+// The three most recent case studies (Oct 2026). Clients are anonymous, so
+// each card leads with its headline result instead of a client photo.
+// Figures match each case study's own summary.
+type RecentCase = {
+  client: string
+  stat: string
+  statLabel: string
+  summary: string
   slug: string
 }
 
-const featured = {
-  title:
-    'How Sinch Mailgun Revived Its Developer-First Content Strategy and Achieved 20–45% CTR with Draft.dev',
-  dek: 'When internal engineering bandwidth was tight, Draft.dev delivered SME-written tutorials, testing content, and editorial QA—fueling engagement while saving weeks of internal time.',
-  image: {
-    src: '/media/testimonials-lg/em_sinch_mailgun.jpg',
-    alt: 'Sinch Mailgun case study hero image',
-    width: 1344,
-    height: 1104,
-  },
-  href: '/case-studies/sinch-mailgun',
-  secondaryHref: '/#how-we-work',
-}
-
-const moreCaseStudies: CaseLink[] = [
+const recentCaseStudies: RecentCase[] = [
   {
-    name: 'Henry Poydar',
-    role: 'Founder & CEO',
-    imageUrl: '/media/testimonials-lg/henry_poydar_steady_draft_dev.jpg',
-    company: 'Status Hero',
-    slug: 'status-hero',
+    client: 'Developer API Platform',
+    stat: '72%',
+    statLabel: "of the site's AI citations come from our articles",
+    summary: '23 new articles and 3 refreshes in seven months.',
+    slug: 'developer-api-platform',
   },
   {
-    name: 'Rahul Patwardhan',
-    role: 'Senior Director, Demand Generation',
-    imageUrl: '/media/testimonials-lg/rahul_patwardhan_loft_labs_draft_dev.jpg',
-    company: 'Loft Labs',
-    slug: 'loft-labs',
+    client: 'GPU Cloud Platform',
+    stat: '10x',
+    statLabel: 'the AI traffic of its refreshed legacy pages',
+    summary: '29 articles, guides and refreshes in under five months.',
+    slug: 'gpu-cloud-platform',
   },
   {
-    name: 'Adam Gordon Bell',
-    role: 'Director of Developer Relations',
-    imageUrl: '/media/testimonials-lg/adam_bell_earthly_draft_dev.jpg',
-    company: 'Earthly',
-    slug: 'earthly',
+    client: 'Business Banking Platform',
+    stat: '8 weeks',
+    statLabel: 'to the first clicks from AI assistants, on a brand new blog',
+    summary: '22 new articles in under four months.',
+    slug: 'business-banking-platform',
   },
 ]
 
 export default function MoreCaseStudies() {
   return (
-    <div className="bg-white">
-      {/* More Case Studies */}
-      <div className="bg-gradient-brand py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <h3 className="lg:subheader-light subheader-mobile-light">
-              More Case Studies
-            </h3>
-            <p className="mt-4 text-lg text-gray-100 lg:leading-8">
-              Hear from real clients to learn how they've succeeded with
-              Draft.dev.
-            </p>
-          </div>
-
-          <ul
-            role="list"
-            className="mx-auto mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-3 lg:mx-0"
-          >
-            {moreCaseStudies.map((client) => (
-              <li key={client.slug}>
-                <Link
-                  href={`/case-studies/${client.slug}`}
-                  className="group block"
-                >
-                  <div className="rounded-4xl bg-white/5 p-1 shadow-sm ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-[1.02]">
-                    <div className="rounded-4xl p-1 shadow-md shadow-black/20">
-                      <div className="overflow-hidden rounded-3xl shadow-2xl outline-1 -outline-offset-1 outline-white/10">
-                        <Image
-                          src={client.imageUrl}
-                          alt={`${client.name}'s case study for ${client.company}`}
-                          width={800}
-                          height={800}
-                          className="aspect-14/13 w-full object-cover"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="pt-8 text-gray-100 group-hover:text-white">
-                    <p className="case-study-small font-semibold">
-                      {client.name}
-                    </p>
-                    <p className="case-study-small">
-                      {client.role}, {client.company}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <section className="bg-[#f4f1f8] py-12 sm:py-16">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="subheader-mobile-gradient sm:subheader-gradient">
+            More Case Studies
+          </h2>
         </div>
+
+        <ul
+          role="list"
+          className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {recentCaseStudies.map((study) => (
+            <li key={study.slug}>
+              <Link
+                href={`/case-studies/${study.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white p-2 shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                {/* Headline result on the brand gradient */}
+                <div className="bg-gradient-brand relative isolate overflow-hidden rounded-2xl px-6 py-8">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -top-16 -right-16 -z-10 h-40 w-40 rounded-full bg-amber-300/20 blur-2xl"
+                  />
+                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-[#5e5285]">
+                    Case study
+                  </span>
+                  <p className="font-code mt-5 text-5xl font-semibold text-amber-300">
+                    {study.stat}
+                  </p>
+                  {/* Two lines tall on every card so the panels line up */}
+                  <p className="mt-2 min-h-[2lh] text-base text-white/90">
+                    {study.statLabel}
+                  </p>
+                </div>
+                <div className="flex grow flex-col px-4 pt-5 pb-3">
+                  <p className="font-code text-secondary text-lg font-semibold">
+                    {study.client}
+                  </p>
+                  <p className="mt-1 grow text-base text-gray-600">
+                    {study.summary}
+                  </p>
+                  <span className="text-secondary mt-5 flex items-center justify-between rounded-xl bg-[#f4f1f8] px-4 py-3 text-sm font-semibold transition group-hover:bg-amber-400 group-hover:text-gray-900">
+                    Read the case study
+                    <ArrowRightIcon
+                      aria-hidden="true"
+                      className="size-4 transition group-hover:translate-x-1"
+                    />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-8 text-center">
+          <Link
+            href="/case-studies"
+            className="text-secondary group inline-flex items-center gap-x-2 text-base font-semibold"
+          >
+            View all case studies
+            <ArrowRightIcon
+              aria-hidden="true"
+              className="size-4 transition group-hover:translate-x-1"
+            />
+          </Link>
+        </p>
       </div>
-    </div>
+    </section>
   )
 }
