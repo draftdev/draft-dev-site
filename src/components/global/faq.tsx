@@ -60,6 +60,8 @@ type FAQProps = {
   headingClassName?: string
   // Two flowing columns, so a short answer next to a long one leaves no gap
   masonry?: boolean
+  // Center the heading and intro line (homepage); service pages keep left
+  centerHeading?: boolean
   // Service pages turn this off and pass only their own questions, since
   // the standard ones (pricing included) are about technical content
   standardFaqs?: boolean
@@ -74,6 +76,7 @@ export default function FAQ({
   title = 'Frequently asked questions',
   headingClassName = 'subheader-gradient',
   masonry = false,
+  centerHeading = false,
   standardFaqs = true,
   centered = false,
 }: FAQProps) {
@@ -87,7 +90,7 @@ export default function FAQ({
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto">
           <h2
-            className={`${headingClassName} scroll-mt-32 ${centered ? 'text-center' : ''}`}
+            className={`${headingClassName} scroll-mt-32 ${centered || centerHeading ? 'text-center' : ''}`}
             id="faq"
           >
             {title}
@@ -96,7 +99,7 @@ export default function FAQ({
             className={
               centered
                 ? 'mx-auto mt-2 max-w-4xl text-center text-lg text-gray-600'
-                : 'lg:lead-dark max-w-5xl text-lg text-gray-700'
+                : `lg:lead-dark max-w-5xl text-lg text-gray-700 ${centerHeading ? 'mx-auto text-center text-balance' : ''}`
             }
           >
             <span className={centered ? undefined : 'font-semibold'}>

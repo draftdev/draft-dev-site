@@ -120,7 +120,7 @@ export const wizardOnDemand: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',

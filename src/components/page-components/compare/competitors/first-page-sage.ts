@@ -31,22 +31,22 @@ export const firstPageSage: Competitor = {
     docs: null,
     video: null,
     aeo: 'Yes, a GEO and AEO service',
-    aiTracking: 'A GEO audit in month one, then AI visibility tracking',
+    aiTracking: 'A GEO audit in month 1, then AI visibility tracking',
     paid: 'Paid search management, including Google Ads',
     distribution: 'Outside PR placements',
     pricing: '$6,000 to $12,000 a month, per its own pricing report',
     minTerm: 'Month to month',
-    start: 'Strategy in month one, content from month two',
+    start: 'Strategy in month 1, content from month 2',
     revisions: null,
   },
   pickThem: [
     'You want in-house writers rather than a network.',
     'You want month-to-month terms.',
-    'You want SEO, GEO and paid search in one program.',
+    'You want SEO, GEO and paid search in 1 program.',
     'You are a midsized company outside developer tools.',
   ],
   pickDraft: [
-    'You want first pieces within 3 weeks, not from month two.',
+    'You want first pieces within 3 weeks, not from month 2.',
     'You want every piece checked by an engineer who tests the code.',
     'You want sponsorships, Reddit and a 7,000+ developer network alongside your content.',
     'You need technical documentation or video.',
@@ -65,7 +65,7 @@ export const firstPageSage: Competitor = {
     {
       question: 'How fast can each one start?',
       answer:
-        'First Page Sage spends month one on strategy and technical SEO, with content from month two. Draft.dev starts within 1 to 2 weeks, with first pieces within 3 weeks.',
+        'First Page Sage spends month 1 on strategy and technical SEO, with content from month 2. Draft.dev starts within 1 to 2 weeks, with first pieces within 3 weeks.',
     },
     draftGtmAnswer,
     draftResultsAnswer,
@@ -87,7 +87,7 @@ export const firstPageSage: Competitor = {
       {
         label: 'First content',
         draft: 'First pieces within 3 weeks, with strategy included',
-        them: 'From month two, after a month of strategy',
+        them: 'From month 2, after a month of strategy',
       },
     ],
     reasons: [
@@ -103,8 +103,8 @@ export const firstPageSage: Competitor = {
         cta: 'Read the case study',
       },
       {
-        title: 'Content from week three',
-        body: 'First Page Sage spends month one on strategy, with content from month two. We start within 1 to 2 weeks and deliver first pieces within 3 weeks.',
+        title: 'Content from week 3',
+        body: 'First Page Sage spends month 1 on strategy, with content from month 2. We start within 1 to 2 weeks and deliver first pieces within 3 weeks.',
         quote: {
           text: 'Our first pieces were published within weeks and ranked within the first month.',
           by: 'Dawn Parzych, Shorebird',
@@ -129,7 +129,7 @@ export const firstPageSage: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',

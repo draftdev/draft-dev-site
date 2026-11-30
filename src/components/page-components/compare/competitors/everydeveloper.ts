@@ -18,15 +18,15 @@ export const everyDeveloper: Competitor = {
   category: 'Other agencies',
   tagline: 'An EveryDeveloper alternative for developer tool companies',
   verdict:
-    'Draft.dev has a team that writes, checks and distributes your content. EveryDeveloper is one senior advisor who guides your team and refers you to writers.',
+    'Draft.dev has a team that writes, checks and distributes your content. EveryDeveloper is 1 senior advisor who guides your team and refers you to writers.',
   summary: {
     draft:
       'A GTM agency for developer tools and AI platforms since 2020, trusted by 100+ companies including Docker, JetBrains and Cloudflare.',
-    them: 'A solo advisory practice run by Adam DuVander. Its retainer includes a monthly report on how AI recommends tools in your category, new work your team can act on and unlimited calls for one person.',
+    them: 'A solo advisory practice run by Adam DuVander. Its retainer includes a monthly report on how AI recommends tools in your category, new work your team can act on and unlimited calls for 1 person.',
   },
   facts: {
     who: 'Advisory only; Adam DuVander introduces you to writers he trusts',
-    network: 'One advisor, working with about five clients at a time',
+    network: '1 advisor, working with about 5 clients at a time',
     based: 'Portland, Oregon',
     builtFor: 'Marketing and product leaders at dev tool companies',
     content: 'New work your team can act on, each month',
@@ -43,7 +43,7 @@ export const everyDeveloper: Competitor = {
     revisions: null,
   },
   pickThem: [
-    'You want senior advice from one experienced developer marketer.',
+    'You want senior advice from 1 experienced developer marketer.',
     'Your team will create the content and needs direction.',
     'You want a monthly report on how AI recommends tools in your category.',
     "You want a lower monthly fee and 30 days' notice to cancel.",
@@ -86,7 +86,7 @@ export const everyDeveloper: Competitor = {
         label: 'Who does the work',
         draft:
           'Our team and 300+ engineers research, write and test every piece',
-        them: 'One advisor; your own team does the work',
+        them: '1 advisor; your own team does the work',
       },
       {
         label: 'Named in AI answers',
@@ -133,14 +133,14 @@ export const everyDeveloper: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',
       },
       {
-        title: 'Capacity beyond one person',
-        body: 'EveryDeveloper works with about five clients at a time, through one advisor. Our network of 300+ engineers and subject matter experts grows with your plan.',
+        title: 'Capacity beyond 1 person',
+        body: 'EveryDeveloper works with about 5 clients at a time, through 1 advisor. Our network of 300+ engineers and subject matter experts grows with your plan.',
         quote: {
           text: 'Their capacity to deliver high-quality, specialized articles allows us to consistently engage our audience with valuable material.',
           by: 'Nicholas DeWald, Prove',

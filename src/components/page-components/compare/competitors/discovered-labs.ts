@@ -123,13 +123,13 @@ export const discoveredLabs: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',
       },
       {
-        title: 'Six years of client results',
+        title: '6 years of client results',
         body: 'Discovered Labs was founded in 2024. We have published 3,000+ pieces for 100+ developer tool and AI companies since 2020.',
         stat: {
           value: '100+',

@@ -175,6 +175,29 @@ const draftSummary =
 const draftDocsAnswer =
   'Yes. We create documentation, API reference docs, product guides and tested code samples, each reviewed by a subject matter expert, and keep them up to date as your product changes.'
 
+// Competitors whose rebuilt page is ready. Every other competitor shows as
+// "Coming soon" on the hub, with no link and no page, until it is added here.
+const live = new Set(
+  [
+    literallyDev,
+    hackmamba,
+    ritza,
+    catchy,
+    wizardOnDemand,
+    argot,
+    infrasity,
+    studio1,
+    devmarklab,
+    ercule,
+    everyDeveloper,
+    devSpotlight,
+    animalz,
+    discoveredLabs,
+    firstPageSage,
+  ].map((c) => c.slug),
+)
+export const isLive = (c: Competitor) => live.has(c.slug)
+
 export const competitors: Competitor[] = [
   literallyDev,
   hackmamba,
@@ -215,7 +238,7 @@ export const competitors: Competitor[] = [
       distribution:
         'Offsite placements in publications and communities, plus Reddit',
       pricing: 'Not published',
-      minTerm: 'Twelve months minimum for SEO',
+      minTerm: '12 months minimum for SEO',
       start: null,
       revisions: null,
     },
@@ -239,7 +262,7 @@ export const competitors: Competitor[] = [
       {
         question: 'How much does Graphite cost?',
         answer:
-          'Graphite does not publish pricing, and its SEO work has a twelve-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
+          'Graphite does not publish pricing, and its SEO work has a 12-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
       },
       draftAiAnswer,
       {
@@ -483,7 +506,7 @@ export const competitors: Competitor[] = [
       paid: null,
       distribution: 'Earned media placements, depending on plan',
       pricing: 'Retainers from $5k to $15k a month (published)',
-      minTerm: 'Three months',
+      minTerm: '3 months',
       start: null,
       revisions: null,
     },
@@ -508,7 +531,7 @@ export const competitors: Competitor[] = [
       {
         question: 'How much does Campfire Labs cost?',
         answer:
-          'Campfire Labs publishes retainers from $5k to $15k a month, with a three-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
+          'Campfire Labs publishes retainers from $5k to $15k a month, with a 3-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
       },
       draftAiAnswer,
       draftWhoAnswer,
@@ -674,7 +697,7 @@ export const competitors: Competitor[] = [
       pricing: 'From $1,250 a month (published)',
       minTerm: null,
       start: 'A paid pilot article first',
-      revisions: 'One review round',
+      revisions: '1 review round',
     },
     pickThem: [
       'You want lower, published prices for technical blogs and tutorials.',

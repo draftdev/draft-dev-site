@@ -30,7 +30,7 @@ export const devSpotlight: Competitor = {
     based: 'Avon, Indiana',
     builtFor: 'Large enterprises reaching developers and IT leaders',
     content:
-      'Whitepapers, blogs, tutorials, landing pages, case studies and customer stories, from one piece to hundreds',
+      'Whitepapers, blogs, tutorials, landing pages, case studies and customer stories, from 1 piece to hundreds',
     docs: null,
     video: null,
     aeo: null,
@@ -123,7 +123,7 @@ export const devSpotlight: Competitor = {
         body: 'Dev Spotlight focuses on large enterprises. We specialize in developer tools and AI platforms, from first launch to scaling go-to-market.',
         stat: {
           value: '70,000+',
-          label: 'Visitors to one article we wrote for Loft Labs',
+          label: 'Visitors to 1 article we wrote for Loft Labs',
         },
         href: '/case-studies/loft-labs',
         cta: 'Read the case study',
@@ -134,7 +134,7 @@ export const devSpotlight: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',
@@ -154,7 +154,7 @@ export const devSpotlight: Competitor = {
         body: 'We hold monthly analytics check-ins on traffic, rankings and AI citations, and adjust the roadmap based on what moved.',
         stat: {
           value: '10x',
-          label: 'More blog views in seven months for a developer API platform',
+          label: 'More blog views in 7 months for a developer API platform',
         },
         href: '/case-studies/developer-api-platform',
         cta: 'Read the case study',

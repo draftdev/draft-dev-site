@@ -134,7 +134,7 @@ export const animalz: Competitor = {
         stat: {
           value: '60+',
           label:
-            'Placements for one product launch, shared by developers in our network',
+            'Placements for 1 product launch, shared by developers in our network',
         },
         href: '/influencer-distribution-for-devtools',
         cta: 'See influencer distribution',
@@ -154,7 +154,7 @@ export const animalz: Competitor = {
         body: 'We write for the questions developers search for, so a single piece keeps bringing in readers long after it is published.',
         stat: {
           value: '70,000+',
-          label: 'Visitors to one article we wrote for Loft Labs',
+          label: 'Visitors to 1 article we wrote for Loft Labs',
         },
         href: '/case-studies/loft-labs',
         cta: 'Read the case study',

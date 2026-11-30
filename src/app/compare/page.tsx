@@ -2,6 +2,7 @@ import FAQ from '@/components/global/faq'
 import { CompareCard } from '@/components/page-components/compare/comparison-page'
 import {
   competitors,
+  isLive,
   type Competitor,
 } from '@/components/page-components/compare/data'
 import BookCall from '@/components/page-components/service-landing/book-call'
@@ -167,7 +168,7 @@ export default function Compare() {
               What to Check Before You Choose
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-lg text-gray-600">
-              Four questions to ask any agency, including us
+              4 questions to ask any agency, including us
             </p>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {guide.map(({ title, text, Icon }) => (
@@ -199,26 +200,45 @@ export default function Compare() {
                 General B2B content, SEO and growth agencies
               </p>
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {others.map((c) => (
-                  <Link
-                    key={c.slug}
-                    href={`/compare/${c.slug}`}
-                    className="group flex items-center justify-between rounded-2xl bg-white px-5 py-4 shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <span>
-                      <span className="font-code text-secondary block text-xs font-semibold">
-                        Draft.dev vs
+                {others.map((c) =>
+                  !isLive(c) ? (
+                    <div
+                      key={c.slug}
+                      className="flex items-center justify-between gap-x-3 rounded-2xl bg-white/70 px-5 py-4 ring-1 ring-[#5e5285]/10"
+                    >
+                      <span>
+                        <span className="font-code text-secondary block text-xs font-semibold">
+                          Draft.dev vs
+                        </span>
+                        <span className="font-code text-lg font-semibold text-gray-900">
+                          {c.name}
+                        </span>
                       </span>
-                      <span className="font-code text-lg font-semibold text-gray-900">
-                        {c.name}
+                      <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-500">
+                        Coming soon
                       </span>
-                    </span>
-                    <ArrowRightIcon
-                      aria-hidden="true"
-                      className="text-secondary size-5 shrink-0 transition group-hover:translate-x-1"
-                    />
-                  </Link>
-                ))}
+                    </div>
+                  ) : (
+                    <Link
+                      key={c.slug}
+                      href={`/compare/${c.slug}`}
+                      className="group flex items-center justify-between rounded-2xl bg-white px-5 py-4 shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-0.5 hover:shadow-md"
+                    >
+                      <span>
+                        <span className="font-code text-secondary block text-xs font-semibold">
+                          Draft.dev vs
+                        </span>
+                        <span className="font-code text-lg font-semibold text-gray-900">
+                          {c.name}
+                        </span>
+                      </span>
+                      <ArrowRightIcon
+                        aria-hidden="true"
+                        className="text-secondary size-5 shrink-0 transition group-hover:translate-x-1"
+                      />
+                    </Link>
+                  ),
+                )}
               </div>
             </div>
           </section>
@@ -288,7 +308,7 @@ export default function Compare() {
           {
             question: 'How fast can we start?',
             answer:
-              'It depends on our client roster, but we can usually start within a week or two. Your first deliverable arrives within 3 weeks of starting.',
+              'It depends on our client roster, but we can usually start within 1 or 2 weeks. Your first deliverable arrives within 3 weeks of starting.',
           },
         ]}
       />
