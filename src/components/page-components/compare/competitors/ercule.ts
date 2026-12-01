@@ -49,7 +49,7 @@ export const ercule: Competitor = {
     'You want every piece checked by an engineer who tests the code.',
     'You want paid ads and newsletter, podcast and community sponsorships alongside organic growth.',
     'You want 300 to 500 developers from our 7,000+ network lined up to share each piece.',
-    'You want an agency built for developer tools and AI platforms, at a published starting price.',
+    'You want an agency built for developer tools and AI platforms, from $9,000 a month.',
   ],
   faqs: [
     {

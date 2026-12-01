@@ -52,7 +52,7 @@ export const ritza: Competitor = {
     'You want one team for strategy, content, SEO, AI search, paid ads, Reddit and sponsorships.',
     'You want AI citations tracked every month across ChatGPT, Claude, Perplexity and Google AI Overviews.',
     'You want every piece shared on developer channels and by 300 to 500 developers from our network.',
-    'You want a published starting price and a team that has published 3,000+ pieces for 100+ companies.',
+    'You want a team that has published 3,000+ pieces for 100+ companies, from $9,000 a month.',
   ],
   faqs: [
     {

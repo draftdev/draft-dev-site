@@ -50,7 +50,7 @@ export const graphite: Competitor = {
     'You sell to developers and want every piece checked by an engineer.',
     'You want newsletter, podcast and community sponsorships plus a 7,000+ developer network.',
     'You need technical documentation or video.',
-    'You want a published starting price.',
+    'You want to see the price before the first call: from $9,000 a month.',
   ],
   faqs: [
     {

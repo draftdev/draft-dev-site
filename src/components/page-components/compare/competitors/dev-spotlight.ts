@@ -53,7 +53,7 @@ export const devSpotlight: Competitor = {
     'You want SEO, AI search and monthly AI citation tracking alongside your content.',
     'You want paid ads, sponsorships and a 7,000+ developer network.',
     'You need technical documentation or video.',
-    'You want an agency built for developer tools and AI platforms, at a published starting price.',
+    'You want an agency built for developer tools and AI platforms, from $9,000 a month.',
   ],
   faqs: [
     {

@@ -55,7 +55,7 @@ export const catchy: Competitor = {
     'You want AI search with a baseline and AI citations tracked every month.',
     'You want every piece checked by an engineer who tests the code, then polished by a technical editor.',
     'You want every piece shared on developer channels and by 300 to 500 developers from our network.',
-    'You want a published starting price, then month to month after 3 months.',
+    'You want to see the price before the first call, then go month to month after 3 months.',
   ],
   faqs: [
     {

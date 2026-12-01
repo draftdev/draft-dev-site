@@ -16,11 +16,11 @@ export const campfireLabs: Competitor = {
   category: 'Other agencies',
   tagline: 'A Campfire Labs alternative for developer tool companies',
   verdict:
-    'Draft.dev has 300+ engineers behind every developer piece. Campfire Labs is a 12-person B2B content agency offering research reports and earned media.',
+    'Draft.dev draws on 300+ engineers to write and check developer content. Campfire Labs is a 12-person B2B content agency offering research reports and earned media.',
   summary: {
     draft:
       'A GTM agency for developer tools and AI platforms since 2020, trusted by 100+ companies including Docker, JetBrains and Cloudflare.',
-    them: 'A B2B content agency founded in 2018, with 12 full-time employees. It offers content strategy, content creation, research reports and earned media, at published prices.',
+    them: 'A B2B content agency founded in 2018, with 12 full-time employees. It offers content strategy, content creation, research reports and earned media, with prices on its site.',
   },
   facts: {
     who: 'Senior strategists, ex-journalists and writers',
@@ -41,7 +41,7 @@ export const campfireLabs: Competitor = {
     revisions: null,
   },
   pickThem: [
-    'You want original research reports, from $28,000 a package.',
+    'You want original research reports, from $28,000 per report.',
     'You want earned media and byline placements.',
     'You want writers with a journalism background.',
     'You are a B2B company outside developer tools.',
@@ -88,13 +88,13 @@ export const campfireLabs: Competitor = {
       {
         label: 'Who checks the content',
         draft: 'An engineer checks every piece and tests the code',
-        them: 'Senior strategists, ex-journalists and writers',
+        them: 'Not stated; written by strategists and ex-journalists',
       },
     ],
     reasons: [
       {
         title: 'Engineers check every piece',
-        body: "Campfire Labs' team is strategists, ex-journalists and writers. At Draft.dev, an engineer checks every piece and tests the code before a technical editor polishes it.",
+        body: "Campfire Labs' team is made up of strategists, ex-journalists and writers. At Draft.dev, an engineer checks every piece and tests the code before a technical editor polishes it.",
         stat: {
           value: '17',
           label:

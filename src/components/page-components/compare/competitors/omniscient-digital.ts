@@ -32,7 +32,7 @@ export const omniscientDigital: Competitor = {
     video: null,
     aeo: 'Yes, a dedicated AEO service',
     aiTracking: 'Visibility, recommendations and citations, tied to pipeline',
-    paid: 'Not the right fit if paid media is your main need, it says',
+    paid: 'Organic growth only; not for teams that mainly need paid media',
     distribution: 'Digital PR and authority building',
     pricing: 'From $120,000 a year; most engagements $250,000 to $500,000',
     minTerm: null,
@@ -43,7 +43,7 @@ export const omniscientDigital: Competitor = {
     'You want SEO and AEO tied closely to pipeline reporting.',
     'You want digital PR and original research in the same program.',
     'You are a mid-market or enterprise B2B company with $120,000+ a year to spend.',
-    'You want an agency that does a few things that matter, not a set volume.',
+    'You want a focused program built on a few high-impact moves, not a set content volume.',
   ],
   pickDraft: [
     'You want paid ads and newsletter, podcast and community sponsorships alongside organic growth.',
@@ -82,7 +82,7 @@ export const omniscientDigital: Competitor = {
       {
         label: 'Paid channels',
         draft: 'Paid ads, plus newsletter, podcast and community sponsorships',
-        them: 'Not the right fit if paid media is your main need, it says',
+        them: 'Organic growth only; not for teams that mainly need paid media',
       },
       {
         label: 'Who checks the content',

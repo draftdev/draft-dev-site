@@ -49,7 +49,7 @@ export const nogood: Competitor = {
     'You sell to developers and want every piece checked by an engineer.',
     'You want newsletter, podcast and community sponsorships plus a 7,000+ developer network.',
     'You need technical documentation.',
-    'You want a published starting price.',
+    'You want to see the price before the first call: from $9,000 a month.',
   ],
   faqs: [
     {
@@ -104,7 +104,7 @@ export const nogood: Competitor = {
       },
       {
         title: 'Engineers check every piece',
-        body: "NoGood's content team is creators, writers and marketing specialists. At Draft.dev, an engineer checks every piece and tests the code before a technical editor polishes it.",
+        body: "NoGood's content team is made up of creators, writers and marketing specialists. At Draft.dev, an engineer checks every piece and tests the code before a technical editor polishes it.",
         stat: {
           value: '17',
           label:
