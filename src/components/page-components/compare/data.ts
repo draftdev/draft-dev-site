@@ -4,6 +4,7 @@
 
 import { animalz } from './competitors/animalz'
 import { argot } from './competitors/argot'
+import { campfireLabs } from './competitors/campfire-labs'
 import { catchy } from './competitors/catchy'
 import { devSpotlight } from './competitors/dev-spotlight'
 import { devmarklab } from './competitors/devmarklab'
@@ -11,9 +12,13 @@ import { discoveredLabs } from './competitors/discovered-labs'
 import { ercule } from './competitors/ercule'
 import { everyDeveloper } from './competitors/everydeveloper'
 import { firstPageSage } from './competitors/first-page-sage'
+import { graphite } from './competitors/graphite'
 import { hackmamba } from './competitors/hackmamba'
 import { infrasity } from './competitors/infrasity'
 import { literallyDev } from './competitors/literally-dev'
+import { nogood } from './competitors/nogood'
+import { omniscientDigital } from './competitors/omniscient-digital'
+import { optimist } from './competitors/optimist'
 import { ritza } from './competitors/ritza'
 import { studio1 } from './competitors/studio1'
 import { wizardOnDemand } from './competitors/wizard-on-demand'
@@ -172,8 +177,6 @@ const checked = 'November 2, 2026'
 // Shared Draft.dev copy, reused across comparison pages
 const draftSummary =
   'Draft.dev is a DevTool content and marketing agency. Our 300+ engineers and subject matter experts check every piece, and we run SEO, AEO, paid search, sponsorships and distribution alongside the content.'
-const draftDocsAnswer =
-  'Yes. We create documentation, API reference docs, product guides and tested code samples, each reviewed by a subject matter expert, and keep them up to date as your product changes.'
 
 // Competitors whose rebuilt page is ready. Every other competitor shows as
 // "Coming soon" on the hub, with no link and no page, until it is added here.
@@ -194,6 +197,11 @@ const live = new Set(
     animalz,
     discoveredLabs,
     firstPageSage,
+    graphite,
+    nogood,
+    omniscientDigital,
+    optimist,
+    campfireLabs,
   ].map((c) => c.slug),
 )
 export const isLive = (c: Competitor) => live.has(c.slug)
@@ -212,337 +220,11 @@ export const competitors: Competitor[] = [
   animalz,
   discoveredLabs,
   firstPageSage,
-  {
-    slug: 'graphite',
-    name: 'Graphite Growth',
-    category: 'Other agencies',
-    tagline: 'A Graphite alternative for developer tool companies',
-    verdict:
-      'Draft.dev specializes in developer audiences, with engineers checking every piece. Graphite Growth runs research-led SEO and AEO for large brands.',
-    summary: {
-      draft: draftSummary,
-      them: 'Graphite is a research-driven growth agency with 120+ team members across 15+ countries and an office in San Francisco. It focuses on SEO and AEO for category-leading brands. This page compares Draft.dev with Graphite Growth, the SEO and AEO agency at graphite.io. It is not about the Graphite code review tool.',
-    },
-    facts: {
-      who: 'Writers who specialize in your category, or planning only',
-      network: '120+ team members',
-      based: 'San Francisco, with a team in 15+ countries',
-      builtFor: 'Category-leading brands',
-      content: null,
-      docs: null,
-      video: null,
-      aeo: 'Yes, a full-service AEO team',
-      aiTracking:
-        'Citation tracking across ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews',
-      paid: null,
-      distribution:
-        'Offsite placements in publications and communities, plus Reddit',
-      pricing: 'Not published',
-      minTerm: '12 months minimum for SEO',
-      start: null,
-      revisions: null,
-    },
-    pickThem: [
-      'You are a large brand and want research-led SEO and AEO.',
-      'You want an in-house research team running statistical tests.',
-      'You want programmatic SEO or help recovering from an AI content penalty.',
-    ],
-    pickDraft: [
-      'You sell to developers and want every piece checked by an engineer.',
-      'You want paid search, sponsorships and a 7,000+ developer network alongside your content.',
-      'You need technical documentation or video.',
-      'You want first pieces about 3 weeks after kickoff.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Graphite?',
-        answer:
-          'Graphite runs research-led SEO and AEO for large brands across industries. Draft.dev focuses on developer tools: every piece is checked by an engineer, and we also run paid search, sponsorships and developer distribution.',
-      },
-      {
-        question: 'How much does Graphite cost?',
-        answer:
-          'Graphite does not publish pricing, and its SEO work has a 12-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      {
-        question: 'Does Draft.dev create technical documentation?',
-        answer: draftDocsAnswer,
-      },
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://graphite.io/',
-      'https://graphite.io/aeo',
-      'https://graphite.io/seo',
-      'https://graphite.io/careers',
-      'https://graphite.io/privacy-policy',
-    ],
-    checked,
-  },
-  {
-    slug: 'nogood',
-    name: 'NoGood',
-    category: 'Other agencies',
-    tagline: 'A NoGood alternative for developer tool companies',
-    verdict:
-      "Draft.dev starts at $9,000 a month and is built for developer audiences. NoGood's growth retainers average above $20,000 a month.",
-    summary: {
-      draft: draftSummary,
-      them: 'NoGood is a growth marketing agency headquartered in New York. It runs paid, organic and AEO programs for B2B, SaaS and eCommerce brands, on monthly retainers that average above $20,000 a month.',
-    },
-    facts: {
-      who: 'Its team of content creators, writers and content marketing specialists',
-      network:
-        'A team of growth leads, creatives, creators and data scientists',
-      based: 'New York, with offices in Miami and Dubai',
-      builtFor: 'Startups, scaleups and Fortune 100 brands',
-      content: null,
-      docs: null,
-      video: 'Yes',
-      aeo: 'Yes, a dedicated AEO service',
-      aiTracking:
-        'Visibility and citations across ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity, Claude and Copilot, with Goodie AI',
-      paid: 'Paid search and paid social',
-      distribution: null,
-      pricing: 'Average retainer above $20,000 a month (published)',
-      minTerm: 'Monthly retainers',
-      start: null,
-      revisions: null,
-    },
-    pickThem: [
-      'You want paid social, paid search and AEO from one large team.',
-      'You are a consumer or eCommerce brand as well as B2B.',
-      'You want creator and TikTok programs.',
-      'Your budget fits an average retainer above $20,000 a month.',
-    ],
-    pickDraft: [
-      'You sell to developers and want every piece checked by an engineer.',
-      'You want newsletter, podcast and community sponsorships plus a 7,000+ developer network.',
-      'You need technical documentation.',
-      'You want first pieces about 3 weeks after kickoff.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from NoGood?',
-        answer:
-          'NoGood runs full-funnel growth marketing for B2B, SaaS and eCommerce brands. Draft.dev focuses on developer tools: every piece is checked by an engineer, and we run sponsorships, documentation and developer distribution.',
-      },
-      {
-        question: 'How much does NoGood cost?',
-        answer:
-          'NoGood says its average retainer is above $20,000 a month. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      {
-        question: 'Does Draft.dev create technical documentation?',
-        answer: draftDocsAnswer,
-      },
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://nogood.io/',
-      'https://nogood.io/llms.txt',
-      'https://nogood.io/about-us/',
-      'https://nogood.io/content-marketing-services/',
-      'https://nogood.io/answer-engine-optimization-service/',
-    ],
-    checked,
-  },
-  {
-    slug: 'omniscient-digital',
-    name: 'Omniscient Digital',
-    category: 'Other agencies',
-    tagline: 'An Omniscient Digital alternative for developer tool companies',
-    verdict:
-      "Draft.dev runs paid ads alongside SEO and AI search for developers. Omniscient Digital focuses on organic growth for B2B and doesn't run paid media.",
-    summary: {
-      draft: draftSummary,
-      them: 'Omniscient Digital is an organic growth agency for B2B brands, with a remote team of 30+ people across 10 countries. It focuses on SEO, AEO, content and digital PR, and does not run paid media.',
-    },
-    facts: {
-      who: null,
-      network: '30+ people across 10 countries',
-      based: 'United States, with a remote team',
-      builtFor: 'B2B SaaS and tech companies, from startups to enterprise',
-      content:
-        "Scoped to each program; they say they aren't a content volume shop",
-      docs: null,
-      video: null,
-      aeo: 'Yes, a dedicated AEO service',
-      aiTracking:
-        'A visibility baseline, then tracking of share of voice, recommendations and citation sources',
-      paid: "No; they say they don't run paid media",
-      distribution: 'Digital PR and link building',
-      pricing: 'Full-service from $120,000 a year (published)',
-      minTerm: null,
-      start: null,
-      revisions: null,
-    },
-    pickThem: [
-      'You want SEO and AEO tied closely to pipeline reporting.',
-      'You want digital PR and link building in the same program.',
-      'You are a mid-market or enterprise B2B company with a budget of $120,000+ a year.',
-    ],
-    pickDraft: [
-      'You want paid search, sponsorships and a 7,000+ developer network alongside your content.',
-      'You want every piece checked by an engineer.',
-      'You need technical documentation or video.',
-      'You want ready-to-publish content every week.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Omniscient Digital?',
-        answer:
-          'Omniscient Digital focuses on organic growth and does not run paid media. Draft.dev is a DevTool content and marketing agency: content checked by 300+ engineers, plus SEO, AEO, paid search, sponsorships and developer distribution.',
-      },
-      {
-        question: 'How much does Omniscient Digital cost?',
-        answer:
-          'Omniscient Digital says full-service engagements typically start at $120,000 a year. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      {
-        question: 'Does Draft.dev create technical documentation?',
-        answer: draftDocsAnswer,
-      },
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://beomniscient.com/',
-      'https://beomniscient.com/about/',
-      'https://beomniscient.com/why-us/',
-      'https://beomniscient.com/ai-info/',
-      'https://beomniscient.com/services/answer-engine-optimization/',
-      'https://beomniscient.com/services/faqs/',
-    ],
-    checked,
-  },
-  {
-    slug: 'optimist',
-    name: 'Optimist',
-    category: 'Other agencies',
-    tagline: 'An Optimist alternative for developer tool companies',
-    verdict:
-      "Draft.dev's team creates the content and distributes it for you. Optimist is a founder-led SEO and AEO consultancy that relies on freelancers or your writers.",
-    summary: {
-      draft: draftSummary,
-      them: 'Optimist is a founder-led SEO and AEO consultancy for B2B tech and SaaS, based in Des Moines, Iowa. It works month to month with published entry prices, and draws on a network of freelance writers, editors and designers.',
-    },
-    facts: {
-      who: 'Founder-led strategy; a freelance network, or your own team writes from its briefs',
-      network: 'A network of freelance writers, editors and designers',
-      based: 'Des Moines, Iowa',
-      builtFor: 'B2B tech and SaaS, Series A to IPO',
-      content: 'Up to 8 projects a month on the $5,000 plan',
-      docs: null,
-      video: null,
-      aeo: 'Yes, central to the offer',
-      aiTracking:
-        'Buyer prompts benchmarked across ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews',
-      paid: null,
-      distribution: null,
-      pricing:
-        'Consulting from $3,000 a month; roadmap from $2,500 (published)',
-      minTerm: "Month to month, with 30 days' notice",
-      start: null,
-      revisions: null,
-    },
-    pickThem: [
-      'You want to work directly with the founder.',
-      'Your own team will write and needs strategy and briefs.',
-      'You want month-to-month terms and to keep everything if you cancel.',
-      'You want published entry prices.',
-    ],
-    pickDraft: [
-      'You want a team to write and publish the content for you, checked by 300+ engineers.',
-      'You want paid search, sponsorships and a 7,000+ developer network.',
-      'You need technical documentation or video.',
-      'You want ready-to-publish content every week.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Optimist?',
-        answer:
-          'Optimist is a founder-led consultancy, and on some plans your team writes from its briefs. Draft.dev is a DevTool content and marketing agency that creates the content for you and runs SEO, AEO, paid search, sponsorships and distribution.',
-      },
-      {
-        question: 'How much does Optimist cost?',
-        answer:
-          'Optimist publishes consulting from $3,000 a month and a roadmap project from $2,500. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://www.yesoptimist.com/about/',
-      'https://www.yesoptimist.com/full-service-seo/',
-      'https://www.yesoptimist.com/seo-consulting/',
-      'https://www.yesoptimist.com/terms-of-service/',
-    ],
-    checked,
-  },
-  {
-    slug: 'campfire-labs',
-    name: 'Campfire Labs',
-    category: 'Other agencies',
-    tagline: 'A Campfire Labs alternative for developer tool companies',
-    verdict:
-      'Draft.dev writes for developers, with 300+ engineers and paid channels behind it. Campfire Labs is a 12-person B2B content agency offering research reports.',
-    summary: {
-      draft: draftSummary,
-      them: 'Campfire Labs is a B2B content agency with 12 full-time employees. It offers content strategy, content creation, market research reports and earned media, with published retainer prices.',
-    },
-    facts: {
-      who: 'Senior strategists, ex-journalists and writers',
-      network: '12 full-time employees',
-      based: 'Distributed team; founder in Boulder, Colorado',
-      builtFor: 'B2B software companies',
-      content: '2, 4 or 6 pieces a month, by plan',
-      docs: null,
-      video: null,
-      aeo: 'Yes, SEO and AEO strategy',
-      aiTracking: 'AI-citation and visibility tracking on the top plan',
-      paid: null,
-      distribution: 'Earned media placements, depending on plan',
-      pricing: 'Retainers from $5k to $15k a month (published)',
-      minTerm: '3 months',
-      start: null,
-      revisions: null,
-    },
-    pickThem: [
-      'You want original research reports.',
-      'You want earned media and byline placements.',
-      'You want published retainer prices.',
-      'You are a B2B SaaS company outside developer tools.',
-    ],
-    pickDraft: [
-      'You sell to developers and want every piece checked by an engineer.',
-      'You want paid search, sponsorships and a 7,000+ developer network.',
-      'You need technical documentation or video.',
-      'You want ready-to-publish content every week.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Campfire Labs?',
-        answer:
-          'Campfire Labs serves B2B SaaS broadly, with research reports and earned media. Draft.dev focuses on developer tools: every piece is checked by an engineer, and we also run paid search, sponsorships and developer distribution.',
-      },
-      {
-        question: 'How much does Campfire Labs cost?',
-        answer:
-          'Campfire Labs publishes retainers from $5k to $15k a month, with a 3-month minimum. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://www.campfirelabs.co/',
-      'https://www.campfirelabs.co/services',
-      'https://www.campfirelabs.co/company',
-    ],
-    checked,
-  },
+  graphite,
+  nogood,
+  omniscientDigital,
+  optimist,
+  campfireLabs,
   {
     slug: 'devtools-academy',
     name: 'DevTools Academy',
