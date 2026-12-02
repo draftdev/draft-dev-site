@@ -41,12 +41,14 @@ const StripPlot = ({ pages }: { pages: CitedPage[] }) => {
   const [ref, bounds] = useMeasure()
   // Draw at a default width until measured, so the chart shows on first
   // paint; the viewBox scales it to fit until the real width is known
-  const width = bounds.width || 800
+  const width = bounds.width || 1000
   const [active, setActive] = useState<string | null>(null)
 
   const xOf = useMemo(() => {
     const inner = Math.max(width - PAD_L - PAD_R, 10)
-    return (v: number) => PAD_L + (Math.log10(v) / Math.log10(MAX)) * inner
+    // Rounded so server and browser math produce identical markup
+    return (v: number) =>
+      Math.round((PAD_L + (Math.log10(v) / Math.log10(MAX)) * inner) * 10) / 10
   }, [width])
 
   const rows = useMemo(
@@ -122,9 +124,21 @@ const StripRow = ({
   setActive: (k: string | null) => void
 }) => {
   const s = stages[stage]
-  const mid = height / 2
   const top = dots.reduce((a, b) => (b.citations > a.citations ? b : a))
   const current = dots.find((d) => d.path === active)
+  const sorted = dots.map((d) => d.citations).sort((a, b) => a - b)
+  const half = Math.floor(sorted.length / 2)
+  const median =
+    sorted.length % 2 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2
+  // Name the most-cited page when there is room; the count alone otherwise
+  const wide = width >= 640
+  // Rough label width at 14px; flip to the left of the dot when it won't fit
+  const labelWidth = (wide ? top.title.length + 6 : 4) * 7.4
+  const flip = top.x + R + 8 + labelWidth > width
+  // A label that does not fit beside its dot sits above it, ending at the dot
+  const pad = flip ? 24 : 0
+  const h = height + pad
+  const mid = pad + height / 2
 
   return (
     <div className="relative border-b border-gray-200 pt-4 first:pt-0">
@@ -135,12 +149,14 @@ const StripRow = ({
           style={{ backgroundColor: s.color }}
         />
         {s.name}
-        <span className="font-normal text-gray-600">· {dots.length} pages</span>
+        <span className="font-normal text-gray-600">
+          · {dots.length} pages · median {median}
+        </span>
       </p>
       <div className="relative">
         <svg
           width="100%"
-          viewBox={`0 0 ${width} ${height}`}
+          viewBox={`0 0 ${width} ${h}`}
           role="group"
           aria-label={`${s.name}: ${dots.length} pages`}
           className="block overflow-visible"
@@ -151,11 +167,21 @@ const StripRow = ({
               x1={xOf(t)}
               x2={xOf(t)}
               y1={4}
-              y2={height - 4}
+              y2={h - 4}
               className="stroke-gray-200"
               strokeDasharray="2 3"
             />
           ))}
+          {/* Median marker, behind the dots */}
+          <line
+            x1={xOf(median)}
+            x2={xOf(median)}
+            y1={2}
+            y2={h - 2}
+            stroke={s.color}
+            strokeWidth={2}
+            aria-hidden="true"
+          />
           {dots.map((d) => {
             const isActive = d.path === active
             return (
@@ -184,14 +210,29 @@ const StripRow = ({
               </g>
             )
           })}
-          {/* Label the most-cited page in each row with its count */}
+          {/* Label the most-cited page in each row */}
           <text
-            x={top.x + R + 6}
-            y={mid + top.dy + 4}
-            className="font-code fill-gray-900 text-sm font-semibold"
+            x={flip ? top.x + R : top.x + R + 8}
+            y={flip ? mid + top.dy - R - 10 : mid + top.dy + 5}
+            textAnchor={flip ? 'end' : 'start'}
+            className="fill-gray-900 text-sm"
             aria-hidden="true"
           >
-            {top.citations}
+            {flip ? (
+              <>
+                {wide && <tspan className="fill-gray-600">{top.title} </tspan>}
+                <tspan className="font-code font-semibold">
+                  {top.citations}
+                </tspan>
+              </>
+            ) : (
+              <>
+                <tspan className="font-code font-semibold">
+                  {top.citations}
+                </tspan>
+                {wide && <tspan className="fill-gray-600"> {top.title}</tspan>}
+              </>
+            )}
           </text>
         </svg>
         {current && (

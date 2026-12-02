@@ -26,18 +26,29 @@ export type AeoArticle = {
   // One line for the hub card
   teaser: { value: string; label: string }
   heroStats: HeroStat[]
+  // Report facts shown in the strip under the hero
+  details: { label: string; value: string }[]
   dataLine: string
+  // Short source line printed under every figure
+  source: string
   headline: string
+  // The big number shown beside the headline
+  headlineValue: string
+  // Each figure's title states its takeaway; `note` explains how to read it
+  figures: Record<
+    'share' | 'versus' | 'median' | 'strip' | 'table',
+    { title: string; note: string }
+  >
   versus: {
-    title: string
-    page: { label: string; sub: string; stage: StageKey; value: number }
-    group: { label: string; sub: string; stage: StageKey; value: number }
+    page: { label: string; stage: StageKey; value: number }
+    // Pages of this stage are drawn as one segment each
+    groupStage: StageKey
+    groupLabel: string
   }
   medianCaption: string
   tableFootnote: string
   findings: Finding[]
   implication: { title: string; text: string }
-  limits: string[]
   cta: {
     title: string
     secondary: { label: string; href: string }
@@ -81,24 +92,51 @@ const whichContentGetsCited: AeoArticle = {
         'Pages cited by AI, across ChatGPT, Claude, Perplexity and Google AI Overviews',
     },
   ],
+  details: [
+    { label: 'Data source', value: 'Scrunch' },
+    { label: 'Period', value: '31 Aug to 29 Nov 2026' },
+    {
+      label: 'AI assistants',
+      value: 'ChatGPT, Claude, Perplexity, Google AI Overviews',
+    },
+    { label: 'Pages cited', value: '27 Draft.dev blog pages' },
+  ],
   dataLine:
     'Data: Scrunch, 31 Aug to 29 Nov 2026. Non-branded buyer questions across ChatGPT, Claude, Perplexity and Google AI Overviews. 27 Draft.dev blog pages cited at least once.',
+  source: 'Source: Scrunch, 31 Aug to 29 Nov 2026. Draft.dev blog pages.',
   headline:
     'Middle-of-funnel pages earned 61% of our AI citations, from just 7 of the 27 cited pages.',
+  headlineValue: '61%',
+  figures: {
+    share: {
+      title: '26% of pages earned 61% of citations',
+      note: 'The middle of funnel is a quarter of the pages cited, but earns most of the citations.',
+    },
+    versus: {
+      title: '1 comparison page out-earned 16 thought-leadership pages',
+      note: 'Each segment in the lower bar is one top-of-funnel page.',
+    },
+    median: {
+      title: 'Tutorials: fewest citations, best typical page',
+      note: 'Total citations per stage, next to the median citations per cited page.',
+    },
+    strip: {
+      title: 'Every cited page, and the one outlier',
+      note: 'One dot per page, on a log scale. Hover or tap a dot to see the page and its count.',
+    },
+    table: {
+      title: 'All the numbers',
+      note: 'Every number in the charts above, in one table.',
+    },
+  },
   versus: {
-    title: 'One page vs a whole stage',
     page: {
       label: 'Top technical content marketing agencies',
-      sub: '1 page',
       stage: 'middle',
       value: 267,
     },
-    group: {
-      label: 'All 16 top-of-funnel pages combined',
-      sub: '16 pages',
-      stage: 'top',
-      value: 147,
-    },
+    groupStage: 'top',
+    groupLabel: 'All 16 top-of-funnel pages combined',
   },
   medianCaption:
     'Tutorials were cited least often overall, but the typical tutorial earned the most citations.',
@@ -130,12 +168,6 @@ const whichContentGetsCited: AeoArticle = {
     title: 'What this means for a developer tool',
     text: 'A few strong comparison pages, built around the questions buyers ask while shortlisting, can earn more AI citations than a large library of thought leadership. Keep them current, because a comparison page that drifts out of date stops being cited.',
   },
-  limits: [
-    'The questions we track are buyer questions about agencies, which naturally favor listicles. Client data will test whether the pattern holds beyond our own site.',
-    'It covers one quarter, and one page drives most of the middle-of-funnel total.',
-    "Service pages and the homepage are left out of the three stages. They earn citations too (the homepage appears in 563 answers), but they aren't content in this framework.",
-    "Seven cited pages that didn't fit one stage cleanly, such as our technical ebooks page (51 citations), are left out of the totals.",
-  ],
   cta: {
     title: 'Want to know which of your pages AI cites?',
     secondary: {
@@ -310,7 +342,12 @@ export type StageSummary = {
   citationShare: number // 0-100, rounded
   pageShare: number // 0-100, rounded
   median: number
+  // Share of citations divided by share of pages: above 1 means the stage
+  // earns more than its share
+  yield: number
   top: CitedPage
+  // Every page in the stage, most-cited first
+  list: CitedPage[]
 }
 
 const median = (values: number[]) => {
@@ -331,6 +368,11 @@ export const summarize = (pages: CitedPage[]): StageSummary[] => {
       citationShare: Math.round((citations / totalCitations) * 100),
       pageShare: Math.round((inStage.length / pages.length) * 100),
       median: median(inStage.map((x) => x.citations)),
+      yield:
+        Math.round(
+          (citations / totalCitations / (inStage.length / pages.length)) * 10,
+        ) / 10,
+      list: [...inStage].sort((a, b) => b.citations - a.citations),
       top: inStage.reduce((a, b) => (b.citations > a.citations ? b : a)),
     }
   })

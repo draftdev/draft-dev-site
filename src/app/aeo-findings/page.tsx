@@ -51,20 +51,30 @@ export default function AeoFindings() {
 
       <section className="bg-[#f4f1f8] py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
-          {aeoArticles.map((a) => (
+          {aeoArticles.map((a, i) => (
             <Link
               key={a.slug}
               href={`/aeo-findings/${a.slug}`}
-              className="group flex flex-col rounded-3xl bg-white p-7 shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              <p className="font-code bg-gradient-brand text-gradient text-5xl font-semibold">
-                {a.teaser.value}
-              </p>
-              <p className="mt-2 text-base text-gray-600">{a.teaser.label}</p>
-              <h2 className="font-code text-secondary mt-6 text-xl font-semibold">
+              {/* Same card top as the site's case study cards */}
+              <div className="bg-gradient-brand relative isolate overflow-hidden px-7 pt-6 pb-7">
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-16 -right-16 -z-10 h-40 w-40 rounded-full bg-amber-300/20 blur-2xl"
+                />
+                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white ring-1 ring-white/20">
+                  Report {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="font-code mt-4 text-5xl font-semibold text-amber-300">
+                  {a.teaser.value}
+                </p>
+                <p className="mt-2 text-base text-white/85">{a.teaser.label}</p>
+              </div>
+              <h2 className="font-code text-secondary px-7 pt-6 text-xl font-semibold">
                 {a.h1}
               </h2>
-              <p className="mt-auto flex items-center justify-between pt-6 text-sm">
+              <p className="mt-auto flex items-center justify-between px-7 pt-6 pb-7 text-sm">
                 <time dateTime={a.datePublished} className="text-gray-500">
                   {dayjs(a.datePublished).format('MMM D, YYYY')}
                 </time>
