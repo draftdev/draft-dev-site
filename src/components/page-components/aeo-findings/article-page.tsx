@@ -128,53 +128,54 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
         </div>
       </header>
 
-      {/* Report facts */}
-      <div className="border-b border-gray-200 bg-white">
-        <dl className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          {article.details.map((d) => (
-            <div key={d.label} className="border-l-4 border-amber-400 pl-4">
-              <dt className="text-sm font-semibold text-gray-500">{d.label}</dt>
-              <dd className="mt-1 text-base font-medium text-gray-900">
-                {d.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      {/* The size of the analysis */}
+      {/* The size of the analysis, with the report facts */}
       <section className="bg-[#2a2545] py-14 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className="font-code text-sm font-semibold tracking-wide text-amber-300 uppercase">
-            What we analyzed
-          </h2>
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="flex flex-col gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2 className="font-code shrink-0 text-2xl font-semibold whitespace-nowrap sm:text-3xl">
+              What we analyzed
+            </h2>
+            <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {article.details.map((d) => (
+                <div key={d.label} className="flex gap-x-1.5">
+                  <dt className="text-white/60">{d.label}:</dt>
+                  <dd className="font-medium text-white">{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
             {article.sample.stats.map((st) => (
-              <div key={st.label} className="border-l border-white/15 pl-4">
-                <dd className="font-code text-4xl font-semibold text-white sm:text-5xl">
+              <div
+                key={st.label}
+                className="border-l-2 border-amber-300/60 pl-4 sm:pl-5"
+              >
+                <dd className="font-code text-4xl font-semibold text-white sm:text-6xl">
                   {st.value}
                 </dd>
-                <dt className="mt-1 text-sm text-white/70">{st.label}</dt>
+                <dt className="mt-2 text-sm text-white/75 sm:text-base">
+                  {st.label}
+                </dt>
               </div>
             ))}
           </dl>
-          <ol
-            aria-label="From all answers to our cited pages"
-            className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-          >
+          <h3 className="mt-14 text-sm font-semibold text-white/60">
+            {article.sample.zoomTitle}
+          </h3>
+          <ol className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
             {article.sample.zoom.map((z, i) => (
               <li
                 key={z.label}
-                className="relative flex items-center gap-x-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10"
+                className="relative flex items-center gap-x-4 rounded-2xl bg-white/5 px-5 py-4 ring-1 ring-white/10"
               >
-                <span className="font-code text-3xl font-semibold text-amber-300">
+                <span className="font-code shrink-0 text-3xl font-semibold text-amber-300">
                   {z.value}
                 </span>
                 <span className="text-sm text-white/80">{z.label}</span>
                 {i < article.sample.zoom.length - 1 && (
                   <ChevronRightIcon
                     aria-hidden="true"
-                    className="absolute top-1/2 -right-3 z-10 hidden size-5 -translate-y-1/2 text-white/40 lg:block"
+                    className="absolute top-1/2 -right-3 z-10 hidden size-5 -translate-y-1/2 text-white/50 lg:block"
                   />
                 )}
               </li>
@@ -310,10 +311,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               note={figures.questions.note}
               source={article.source}
             >
-              <QuestionCards
-                groups={article.questions}
-                totalQuestions={71}
-              />
+              <QuestionCards groups={article.questions} totalQuestions={71} />
             </Figure>
 
             {/* Accessible fallback for every chart above */}

@@ -41,13 +41,15 @@ const QuestionCards = ({
                 {g.questions}
               </span>
               <span className="text-sm text-gray-600">
-                of {totalQuestions} questions cited it
+                of {totalQuestions} questions led to a citation
               </span>
             </p>
             <ol className="mt-5 space-y-4 border-t border-gray-200 pt-4">
               {g.top.map((t) => (
                 <li key={t.q}>
-                  <p className="text-sm text-gray-800">&ldquo;{t.q.trim()}&rdquo;</p>
+                  <p className="text-sm text-gray-800">
+                    &ldquo;{t.q.trim()}&rdquo;
+                  </p>
                   <div className="mt-1.5 flex items-center gap-x-2">
                     <span
                       className="h-2 rounded-r-[4px]"

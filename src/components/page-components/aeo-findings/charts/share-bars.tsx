@@ -18,19 +18,19 @@ const Bar = ({
   solid: boolean
   text: string
 }) => (
+  // The bar uses at most 70% of the track, so its label always fits
+  // right after it
   <div className="flex items-center gap-x-3">
-    <div className="h-7 min-w-0 flex-1 sm:h-8">
-      <div
-        className="h-full rounded-r-md"
-        style={{
-          width: `${value}%`,
-          minWidth: 4,
-          backgroundColor: color,
-          opacity: solid ? 1 : 0.35,
-        }}
-      />
-    </div>
-    <p className="w-32 shrink-0 text-sm text-gray-700 sm:w-40">
+    <div
+      className="h-7 shrink-0 rounded-r-md sm:h-8"
+      style={{
+        width: `${value * 0.7}%`,
+        minWidth: 4,
+        backgroundColor: color,
+        opacity: solid ? 1 : 0.35,
+      }}
+    />
+    <p className="min-w-0 text-sm whitespace-nowrap text-gray-700">
       <span className="font-code text-base font-semibold text-gray-900">
         {value}%
       </span>{' '}

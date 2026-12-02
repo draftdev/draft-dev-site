@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 const title = 'AEO Findings: What AI Assistants Cite | Draft.dev'
 const description =
-  'Data-driven findings on which content ChatGPT, Claude, Perplexity and Google AI Overviews cite, from our own pages and client data.'
+  'Data-driven findings on which content AI assistants like ChatGPT, Perplexity and Google AI Overviews cite, from our own pages and client data.'
 const url = 'https://draft.dev/aeo-findings'
 const image = '/draft/og/aeo_geo_og_draft_dev.jpg'
 

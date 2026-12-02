@@ -6,8 +6,18 @@ import { stageOrder, stages } from '../stages'
 // scale. The scale stops at `cap` so the small pages stay readable; a page
 // above it runs the full width with a break mark and its real count.
 
-const PageBars = ({ rows, cap = 50 }: { rows: StageSummary[]; cap?: number }) => {
+// The scale uses 88% of the track so a count fits after the longest bar
+const SPAN = 88
+
+const PageBars = ({
+  rows,
+  cap = 50,
+}: {
+  rows: StageSummary[]
+  cap?: number
+}) => {
   const ordered = stageOrder.map((k) => rows.find((r) => r.stage === k)!)
+  const outlier = rows.flatMap((r) => r.list).find((p) => p.citations > cap)
   const ticks = [0, 10, 20, 30, 40, 50].filter((t) => t <= cap)
 
   return (
@@ -30,50 +40,49 @@ const PageBars = ({ rows, cap = 50 }: { rows: StageSummary[]; cap?: number }) =>
                 {r.median}
               </span>
             </p>
-            <ol className="mt-3 space-y-2.5">
+            <ol className="mt-3 space-y-4 sm:space-y-2.5">
               {r.list.map((pg) => {
                 const over = pg.citations > cap
-                const width = (Math.min(pg.citations, cap) / cap) * 100
+                const width = (Math.min(pg.citations, cap) / cap) * SPAN
                 return (
                   <li
                     key={pg.path}
-                    className="grid grid-cols-1 gap-1 sm:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] sm:items-center sm:gap-4"
+                    className="grid grid-cols-1 gap-1 sm:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] sm:items-center sm:gap-4"
                   >
                     <Link
                       href={pg.path}
-                      className="truncate text-sm text-gray-700 hover:text-primary hover:underline"
+                      className="hover:text-primary text-sm leading-snug text-gray-700 hover:underline"
                       title={pg.title}
                     >
                       {pg.title}
                     </Link>
-                    <div className="flex items-center gap-x-2">
-                      <div className="relative h-5 min-w-0 flex-1">
-                        {/* light gridlines */}
-                        {ticks.slice(1).map((t) => (
-                          <span
-                            key={t}
-                            aria-hidden="true"
-                            className="absolute inset-y-0 w-px bg-gray-100"
-                            style={{ left: `${(t / cap) * 100}%` }}
-                          />
-                        ))}
-                        <div
-                          className="relative h-full rounded-r-[4px]"
-                          style={{
-                            width: `${width}%`,
-                            minWidth: 3,
-                            backgroundColor: s.color,
-                          }}
+                    <div className="relative flex h-5 items-center">
+                      {/* light gridlines */}
+                      {ticks.slice(1).map((t) => (
+                        <span
+                          key={t}
+                          aria-hidden="true"
+                          className="absolute inset-y-0 w-px bg-gray-100"
+                          style={{ left: `${(t / cap) * SPAN}%` }}
                         />
-                        {over && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-y-[-3px] right-6 w-2 skew-x-[-20deg] bg-white"
-                          />
-                        )}
-                      </div>
+                      ))}
+                      <div
+                        className="relative h-full shrink-0 rounded-r-[4px]"
+                        style={{
+                          width: `${width}%`,
+                          minWidth: 3,
+                          backgroundColor: s.color,
+                        }}
+                      />
+                      {over && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-[-3px] w-2 skew-x-[-20deg] bg-white"
+                          style={{ left: `calc(${SPAN}% - 1.75rem)` }}
+                        />
+                      )}
                       <span
-                        className={`font-code w-10 shrink-0 text-right text-sm font-semibold ${
+                        className={`font-code relative ml-2 text-sm font-semibold ${
                           over ? 'text-primary' : 'text-gray-900'
                         }`}
                       >
@@ -89,10 +98,13 @@ const PageBars = ({ rows, cap = 50 }: { rows: StageSummary[]; cap?: number }) =>
       })}
 
       {/* Axis */}
-      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] sm:gap-4">
         <span className="hidden sm:block" />
-        <div className="flex items-center gap-x-2">
-          <div className="relative h-5 flex-1 border-t border-gray-300 text-xs text-gray-500">
+        <div className="relative h-5">
+          <div
+            className="absolute inset-y-0 left-0 border-t border-gray-300 text-xs text-gray-500"
+            style={{ width: `${SPAN}%` }}
+          >
             {ticks.map((t) => (
               <span
                 key={t}
@@ -103,12 +115,12 @@ const PageBars = ({ rows, cap = 50 }: { rows: StageSummary[]; cap?: number }) =>
               </span>
             ))}
           </div>
-          <span className="w-10 shrink-0" />
         </div>
       </div>
       <p className="-mt-4 text-sm text-gray-500">
-        AI citations per page. The scale stops at {cap}; the bar with a break
-        runs past it.
+        AI citations per page.
+        {outlier &&
+          ` The axis stops at ${cap}, so the ${outlier.citations} bar is cut to fit.`}
       </p>
     </div>
   )

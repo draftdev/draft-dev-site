@@ -48,6 +48,7 @@ export type AeoArticle = {
   sample: {
     stats: HeroStat[]
     // From all answers down to the pages this article is about
+    zoomTitle: string
     zoom: HeroStat[]
   }
   // Report facts shown in the strip under the hero
@@ -110,11 +111,17 @@ const whichContentGetsCited: AeoArticle = {
     label: 'of our AI citations came from middle-of-funnel pages',
   },
   heroStats: [
-    { value: '6,559', label: 'AI answers analyzed' },
-    { value: '30,876', label: 'Citations logged, from 2,999 websites' },
     {
       value: '61%',
-      label: 'of our blog citations went to middle-of-funnel pages',
+      label: 'of AI citations to our blog went to comparison pages',
+    },
+    {
+      value: '267 vs 147',
+      label: 'One comparison page vs all 16 thought-leadership pages combined',
+    },
+    {
+      value: '35 of 71',
+      label: 'buyer questions led AI to cite a comparison page',
     },
   ],
   sample: {
@@ -123,22 +130,25 @@ const whichContentGetsCited: AeoArticle = {
       { value: '71', label: 'Buyer questions' },
       { value: '4', label: 'AI assistants' },
       { value: '13', label: 'Weeks of tracking' },
-      { value: '30,876', label: 'Citations logged' },
+      {
+        value: '30,876',
+        label: 'Citations logged (every source, every answer)',
+      },
       { value: '2,999', label: 'Websites cited' },
     ],
+    zoomTitle: 'From all 6,559 answers to the pages this report is about',
     zoom: [
-      { value: '6,559', label: 'AI answers to buyer questions' },
-      { value: '1,294', label: 'cited a Draft.dev page (20%)' },
-      { value: '485', label: 'citations of Draft.dev blog pages' },
-      { value: '27', label: 'blog pages cited at least once' },
+      { value: '1,294', label: 'answers cited a Draft.dev page (20%)' },
+      { value: '485', label: 'AI citations of our blog pages' },
+      { value: '27', label: 'blog pages earned those citations' },
     ],
   },
   details: [
     { label: 'Data source', value: 'Scrunch' },
     { label: 'Period', value: '31 Aug to 29 Nov 2026' },
-    { label: 'Sample', value: '6,559 answers to 71 non-branded questions' },
+    { label: 'Questions', value: '71 non-branded' },
     {
-      label: 'AI assistants',
+      label: 'Assistants',
       value: 'ChatGPT, Perplexity, Google AI Overviews, Claude',
     },
   ],
@@ -167,15 +177,15 @@ const whichContentGetsCited: AeoArticle = {
     },
     platforms: {
       title: 'ChatGPT cites our comparison page, and little else on the blog',
-      note: 'For each assistant: how often its answers cited any Draft.dev page, and how its citations of our blog split by funnel stage.',
+      note: 'For each assistant: the share of its answers that cited any Draft.dev page, then its AI citations of our blog pages, split by funnel stage.',
     },
     questions: {
       title: 'The question decides which page gets cited',
-      note: 'The buyer questions whose answers cited each stage most often, with the number of answers that cited it.',
+      note: 'How many of the 71 questions led to a citation of each stage, and the three questions that did it most often.',
     },
     table: {
       title: 'All the numbers',
-      note: 'Every number in the charts above, in one table.',
+      note: 'The stage totals behind Figures 1 to 4, in one table.',
     },
   },
   versus: {
@@ -222,21 +232,6 @@ const whichContentGetsCited: AeoArticle = {
   ],
   questions: [
     {
-      stage: 'middle',
-      questions: 35,
-      top: [
-        { q: 'Can you recommend a developer content agency?', answers: 33 },
-        {
-          q: 'What are the best content marketing agencies for promoting developer tools?',
-          answers: 31,
-        },
-        {
-          q: 'Where can I find content marketing solutions tailored for software developers?',
-          answers: 26,
-        },
-      ],
-    },
-    {
       stage: 'top',
       questions: 21,
       top: [
@@ -248,6 +243,21 @@ const whichContentGetsCited: AeoArticle = {
         {
           q: 'Who can help with creating SEO-optimized content for technical audiences?',
           answers: 20,
+        },
+      ],
+    },
+    {
+      stage: 'middle',
+      questions: 35,
+      top: [
+        { q: 'Can you recommend a developer content agency?', answers: 33 },
+        {
+          q: 'What are the best content marketing agencies for promoting developer tools?',
+          answers: 31,
+        },
+        {
+          q: 'Where can I find content marketing solutions tailored for software developers?',
+          answers: 26,
         },
       ],
     },
@@ -296,12 +306,12 @@ const whichContentGetsCited: AeoArticle = {
     {
       value: '35 of 71',
       title: 'Shortlisting questions pull comparison pages.',
-      text: 'Middle-of-funnel pages were cited for half of all buyer questions, led by "Can you recommend a developer content agency?"',
+      text: 'Middle-of-funnel pages were cited in answers to half of all buyer questions, led by “Can you recommend a developer content agency?”',
     },
     {
       value: '81%',
       title: 'ChatGPT is the most selective.',
-      text: '74 of ChatGPT’s 91 blog citations went to middle-of-funnel pages. It cited 8 of our blog pages; Perplexity cited 19.',
+      text: '74 of ChatGPT’s 91 AI citations of our blog went to middle-of-funnel pages. It cited 8 of our blog pages; Perplexity cited 19.',
     },
   ],
   implication: {

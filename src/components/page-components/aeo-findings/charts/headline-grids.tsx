@@ -38,8 +38,8 @@ const Row = ({
   children: React.ReactNode
 }) => (
   <div>
-    <p className="flex items-baseline gap-x-3">
-      <span className="font-code text-4xl font-semibold text-amber-300 sm:text-5xl">
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span className="font-code text-4xl font-semibold whitespace-nowrap text-amber-300 sm:text-5xl">
         {value}
       </span>
       <span className="text-base text-white/85">{caption}</span>
@@ -60,14 +60,17 @@ const HeadlineGrids = ({
   share: number
 }) => (
   <div className="space-y-7 rounded-2xl bg-white/10 p-6 ring-1 ring-white/20 sm:p-7">
-    <Row value={`${pagesLit} of ${pagesTotal}`} caption="pages cited">
+    <Row
+      value={`${pagesLit} of ${pagesTotal}`}
+      caption={`cited pages are ${stageName.toLowerCase()}`}
+    >
       <Cells
         total={pagesTotal}
         lit={pagesLit}
         label={`${pagesLit} of ${pagesTotal} cited pages are ${stageName.toLowerCase()} pages`}
       />
     </Row>
-    <Row value={`${share}%`} caption="of AI citations">
+    <Row value={`${share}%`} caption="of the AI citations went to them">
       <Cells
         total={100}
         lit={share}

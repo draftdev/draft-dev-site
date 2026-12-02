@@ -34,7 +34,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
           return (
             <li
               key={p.name}
-              className="grid grid-cols-1 gap-4 rounded-2xl bg-gray-50 p-4 sm:grid-cols-[11rem_9rem_minmax(0,1fr)] sm:items-center sm:p-5"
+              className="grid grid-cols-1 gap-4 rounded-2xl bg-gray-50 p-4 sm:grid-cols-[10rem_10rem_minmax(0,1fr)] sm:items-center sm:p-5"
             >
               <div>
                 <p className="text-base font-semibold text-gray-900">
@@ -50,7 +50,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                   {rate}%
                 </p>
                 <p className="text-xs text-gray-500">
-                  of answers cited Draft.dev
+                  of its answers cited any Draft.dev page
                 </p>
               </div>
 
@@ -58,7 +58,10 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                 <div>
                   <div
                     className="flex h-8"
-                    style={{ width: `${(blog / maxBlog) * 100}%`, minWidth: 120 }}
+                    style={{
+                      width: `${(blog / maxBlog) * 100}%`,
+                      minWidth: 120,
+                    }}
                     role="img"
                     aria-label={`${p.name}: ${blog} blog citations. ${stageOrder
                       .map((k) => `${stages[k].name} ${p.blog[k]}`)
@@ -84,7 +87,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                     <span className="font-code font-semibold text-gray-900">
                       {blog}
                     </span>{' '}
-                    blog citations across {p.pagesCited} pages ·{' '}
+                    AI citations of {p.pagesCited} blog pages ·{' '}
                     <span className="text-primary font-semibold">
                       {pct(p.blog.middle, blog)}% middle of funnel
                     </span>
