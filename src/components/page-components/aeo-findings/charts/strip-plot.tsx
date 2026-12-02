@@ -38,7 +38,10 @@ const swarm = (pages: CitedPage[], xOf: (v: number) => number): Placed[] => {
 }
 
 const StripPlot = ({ pages }: { pages: CitedPage[] }) => {
-  const [ref, { width }] = useMeasure()
+  const [ref, bounds] = useMeasure()
+  // Draw at a default width until measured, so the chart shows on first
+  // paint; the viewBox scales it to fit until the real width is known
+  const width = bounds.width || 800
   const [active, setActive] = useState<string | null>(null)
 
   const xOf = useMemo(() => {
@@ -61,39 +64,42 @@ const StripPlot = ({ pages }: { pages: CitedPage[] }) => {
 
   return (
     <div ref={ref} className="relative">
-      {width > 0 &&
-        rows.map(({ stage, dots, height }) => (
-          <StripRow
-            key={stage}
-            stage={stage}
-            dots={dots}
-            height={height}
-            width={width}
-            xOf={xOf}
-            active={active}
-            setActive={setActive}
-          />
-        ))}
-      {width > 0 && (
-        <>
-          <svg width={width} height={20} aria-hidden="true">
-            {TICKS.map((t) => (
-              <text
-                key={t}
-                x={xOf(t)}
-                y={14}
-                textAnchor="middle"
-                className="fill-gray-600 text-xs"
-              >
-                {t}
-              </text>
-            ))}
-          </svg>
-          <p className="mt-1 text-center text-sm text-gray-600">
-            AI citations per page (log scale)
-          </p>
-        </>
-      )}
+      {rows.map(({ stage, dots, height }) => (
+        <StripRow
+          key={stage}
+          stage={stage}
+          dots={dots}
+          height={height}
+          width={width}
+          xOf={xOf}
+          active={active}
+          setActive={setActive}
+        />
+      ))}
+
+      <>
+        <svg
+          width="100%"
+          viewBox={`0 0 ${width} 20`}
+          aria-hidden="true"
+          className="block"
+        >
+          {TICKS.map((t) => (
+            <text
+              key={t}
+              x={xOf(t)}
+              y={14}
+              textAnchor="middle"
+              className="fill-gray-600 text-xs"
+            >
+              {t}
+            </text>
+          ))}
+        </svg>
+        <p className="mt-1 text-center text-sm text-gray-600">
+          AI citations per page (log scale)
+        </p>
+      </>
     </div>
   )
 }
@@ -133,8 +139,8 @@ const StripRow = ({
       </p>
       <div className="relative">
         <svg
-          width={width}
-          height={height}
+          width="100%"
+          viewBox={`0 0 ${width} ${height}`}
           role="group"
           aria-label={`${s.name}: ${dots.length} pages`}
           className="block overflow-visible"
@@ -163,7 +169,7 @@ const StripRow = ({
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(d.path)}
                 onBlur={() => setActive(null)}
-                onClick={() => setActive(isActive ? null : d.path)}
+                onClick={() => setActive(d.path)}
               >
                 {/* Larger invisible hit target */}
                 <circle cx={d.x} cy={mid + d.dy} r={R + 5} fill="transparent" />

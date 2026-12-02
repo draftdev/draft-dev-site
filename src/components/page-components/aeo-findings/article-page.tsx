@@ -58,13 +58,13 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               {article.subhead}
             </p>
           </div>
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {article.heroStats.map((s) => (
               <div
                 key={s.value}
                 className="row-span-2 grid grid-rows-subgrid gap-y-0 rounded-3xl bg-white/10 p-7 ring-1 ring-white/20"
               >
-                <p className="font-code text-5xl font-semibold whitespace-nowrap text-amber-300">
+                <p className="font-code text-4xl font-semibold whitespace-nowrap text-amber-300 xl:text-5xl">
                   {s.value}
                 </p>
                 <p className="mt-3 text-base text-white/90">{s.label}</p>
@@ -111,7 +111,9 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
             {article.headline}
           </p>
 
-          <h2 className={`${h2} mt-14`}>The data</h2>
+          <div className="mt-14">
+            <h2 className={h2}>The data</h2>
+          </div>
           <div className="mt-8 space-y-6">
             <ChartCard
               title="Share of citations vs share of pages"
