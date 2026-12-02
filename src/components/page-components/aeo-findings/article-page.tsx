@@ -162,7 +162,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
           <h3 className="mt-16 text-sm font-semibold text-white/60">
             {article.sample.zoomTitle}
           </h3>
-          <ol className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
+          <ol className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-10">
             {article.sample.zoom.map((z, i) => (
               <li
                 key={z.label}
@@ -173,10 +173,13 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
                 </span>
                 <span className="text-sm text-white/80">{z.label}</span>
                 {i < article.sample.zoom.length - 1 && (
-                  <ChevronRightIcon
+                  // Centered in the 40px gap: half the gap plus half the badge
+                  <span
                     aria-hidden="true"
-                    className="absolute top-1/2 -right-3 z-10 hidden size-5 -translate-y-1/2 text-white/50 lg:block"
-                  />
+                    className="absolute top-1/2 -right-[34px] z-10 hidden size-7 -translate-y-1/2 items-center justify-center rounded-full bg-[#2a2545] ring-1 ring-white/20 lg:flex"
+                  >
+                    <ChevronRightIcon className="size-4 text-amber-300" />
+                  </span>
                 )}
               </li>
             ))}
