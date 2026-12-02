@@ -6,23 +6,29 @@ import { animalz } from './competitors/animalz'
 import { argot } from './competitors/argot'
 import { campfireLabs } from './competitors/campfire-labs'
 import { catchy } from './competitors/catchy'
+import { codecontent } from './competitors/codecontent'
+import { codeless } from './competitors/codeless'
+import { contentTurbine } from './competitors/content-turbine'
 import { devSpotlight } from './competitors/dev-spotlight'
 import { devmarklab } from './competitors/devmarklab'
+import { devtoolsAcademy } from './competitors/devtools-academy'
 import { discoveredLabs } from './competitors/discovered-labs'
 import { ercule } from './competitors/ercule'
 import { everyDeveloper } from './competitors/everydeveloper'
 import { firstPageSage } from './competitors/first-page-sage'
 import { graphite } from './competitors/graphite'
+import { growAndConvert } from './competitors/grow-and-convert'
+import { growthx } from './competitors/growthx'
 import { hackmamba } from './competitors/hackmamba'
 import { infrasity } from './competitors/infrasity'
 import { literallyDev } from './competitors/literally-dev'
+import { manicule } from './competitors/manicule'
 import { nogood } from './competitors/nogood'
 import { omniscientDigital } from './competitors/omniscient-digital'
 import { optimist } from './competitors/optimist'
 import { ritza } from './competitors/ritza'
 import { studio1 } from './competitors/studio1'
 import { wizardOnDemand } from './competitors/wizard-on-demand'
-import { draftAiAnswer, draftWhoAnswer } from './shared'
 
 export type FactKey =
   | 'who'
@@ -172,12 +178,6 @@ export type Competitor = {
   }
 }
 
-const checked = 'November 2, 2026'
-
-// Shared Draft.dev copy, reused across comparison pages
-const draftSummary =
-  'Draft.dev is a DevTool content and marketing agency. Our 300+ engineers and subject matter experts check every piece, and we run SEO, AEO, paid search, sponsorships and distribution alongside the content.'
-
 // Competitors whose rebuilt page is ready. Every other competitor shows as
 // "Coming soon" on the hub, with no link and no page, until it is added here.
 const live = new Set(
@@ -202,6 +202,13 @@ const live = new Set(
     omniscientDigital,
     optimist,
     campfireLabs,
+    devtoolsAcademy,
+    manicule,
+    codecontent,
+    contentTurbine,
+    growthx,
+    growAndConvert,
+    codeless,
   ].map((c) => c.slug),
 )
 export const isLive = (c: Competitor) => live.has(c.slug)
@@ -225,436 +232,13 @@ export const competitors: Competitor[] = [
   omniscientDigital,
   optimist,
   campfireLabs,
-  {
-    slug: 'devtools-academy',
-    name: 'DevTools Academy',
-    category: 'More DevTool agencies',
-    tagline: 'A DevTools Academy alternative for developer tool companies',
-    verdict:
-      'Draft.dev creates the content and runs SEO and AI search, from $9,000 a month. DevTools Academy runs creator programs; most clients budget $100K a month.',
-    summary: {
-      draft: draftSummary,
-      them: 'DevTools Academy is a creator-led GTM agency for DevTools, developer platform and AI companies. It runs programs with a network of 1,000+ technical creators across YouTube, X, LinkedIn, Reddit and newsletters.',
-    },
-    facts: {
-      who: 'Independent technical creators from its network',
-      network: '1,000+ technical creators',
-      based: 'Houston, Texas',
-      builtFor:
-        'DevTools, developer platform and AI companies, usually Seed to Series D',
-      content: null,
-      docs: null,
-      video: 'Yes, creator videos',
-      aeo: null,
-      aiTracking: null,
-      paid: 'Paid creator programs, with zero margin on creator payments',
-      distribution:
-        'Creators on YouTube, X, LinkedIn, Reddit, Hacker News and newsletters',
-      pricing:
-        'Fee not published; most clients budget $100K a month all-in, including creators',
-      minTerm: 'At least a quarter',
-      start:
-        'Creator shortlist in 4–5 working days; first creator content in week 1–2',
-      revisions: null,
-    },
-    pickThem: [
-      'You want to reach developers through technical creators and influencers.',
-      'You want creator payments passed through with zero margin.',
-      'You want a creator strategy within a week of signing.',
-    ],
-    pickDraft: [
-      'You want technical content, docs and tutorials checked by 300+ engineers.',
-      'You want SEO, AEO and monthly AI citation tracking.',
-      'You want paid search and newsletter sponsorships.',
-      'You want unlimited revisions.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from DevTools Academy?',
-        answer:
-          'DevTools Academy reaches developers through technical creators. Draft.dev creates the content itself, checked by 300+ engineers, and runs SEO, AEO, paid search, sponsorships and distribution through a 7,000+ developer network.',
-      },
-      {
-        question: 'How much does DevTools Academy cost?',
-        answer:
-          'DevTools Academy does not publish its own fee. It says most clients budget $100K a month all-in, split between its retainer and the creator budget. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://www.devtoolsacademy.com/',
-      'https://www.devtoolsacademy.com/services',
-      'https://www.devtoolsacademy.com/terms-of-service',
-    ],
-    checked,
-  },
+  devtoolsAcademy,
   studio1,
   devmarklab,
-  {
-    slug: 'manicule',
-    name: 'Manicule',
-    category: 'More DevTool agencies',
-    tagline: 'A Manicule alternative for developer tool companies',
-    verdict:
-      'Draft.dev runs your whole go-to-market, from content to paid ads and sponsorships. Manicule specializes in AI search visibility and sells its own tracking app.',
-    summary: {
-      draft: draftSummary,
-      them: 'Manicule helps developer tools get found in AI search and used by AI agents. Its team writes docs and technical content, and it also sells a self-serve AI visibility tracking app.',
-    },
-    facts: {
-      who: null,
-      network: null,
-      based: null,
-      builtFor: 'Developer tools',
-      content: null,
-      docs: 'Yes, rebuilt and checked against your live API',
-      video: null,
-      aeo: 'Yes, the core service',
-      aiTracking:
-        'Its own app checks ChatGPT, Gemini and AI Overviews every day',
-      paid: null,
-      distribution: 'X, LinkedIn and Reddit',
-      pricing: 'Agency pricing not published; tracking app sold separately',
-      minTerm: null,
-      start: 'Docs rebuilt in 14 days',
-      revisions: null,
-    },
-    pickThem: [
-      'You want AI-search visibility as the main goal.',
-      'You want a self-serve app to track how AI assistants mention you.',
-      'You want your docs rebuilt and tested against your live API.',
-    ],
-    pickDraft: [
-      'You want a full content and marketing team, checked by 300+ engineers.',
-      'You want paid search plus newsletter, podcast and community sponsorships.',
-      'You want your content shared by a 7,000+ developer network.',
-      'You want ready-to-publish content every week.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Manicule?',
-        answer:
-          'Manicule focuses on AI-search visibility and sells its own tracking app. Draft.dev is a DevTool content and marketing agency: content checked by 300+ engineers, plus SEO, AEO, paid search, sponsorships and distribution.',
-      },
-      {
-        question: 'How much does Manicule cost?',
-        answer:
-          'Manicule does not publish agency pricing and sells its tracking app separately. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://manicule.com/',
-      'https://manicule.com/services',
-      'https://manicule.com/agent-visibility',
-      'https://manicule.com/case-studies/devrel',
-    ],
-    checked,
-  },
-  {
-    slug: 'codecontent',
-    name: 'CodeContent',
-    category: 'More DevTool agencies',
-    tagline: 'A CodeContent alternative for developer tool companies',
-    verdict:
-      'Draft.dev runs SEO, AI search and distribution around engineer-checked content. CodeContent is a small agency selling engineer-written tutorials.',
-    summary: {
-      draft: draftSummary,
-      them: 'CodeContent is a small technical content agency that pairs engineer-writers with devtools companies. It publishes its prices and starts every engagement with a paid pilot article.',
-    },
-    facts: {
-      who: 'Software engineers who run the code before writing',
-      network: null,
-      based: null,
-      builtFor: 'Devtools and developer-first companies',
-      content: '4 technical blogs a month on the starter plan',
-      docs: null,
-      video: null,
-      aeo: null,
-      aiTracking: null,
-      paid: null,
-      distribution: null,
-      pricing: 'From $1,250 a month (published)',
-      minTerm: null,
-      start: 'A paid pilot article first',
-      revisions: '1 review round',
-    },
-    pickThem: [
-      'You want lower, published prices for technical blogs and tutorials.',
-      'You want a paid pilot article before committing.',
-      'You mainly need tutorials written by software engineers.',
-    ],
-    pickDraft: [
-      'You want SEO, AEO and monthly AI citation tracking alongside your content.',
-      'You want paid search, sponsorships and a 7,000+ developer network.',
-      'You need technical documentation or video.',
-      'You want unlimited revisions.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from CodeContent?',
-        answer:
-          'CodeContent focuses on tutorials and technical blogs from a small team of engineers. Draft.dev is a DevTool content and marketing agency: content checked by 300+ engineers, plus SEO, AEO, paid search, sponsorships and distribution.',
-      },
-      {
-        question: 'How much does CodeContent cost?',
-        answer:
-          'CodeContent publishes plans from $1,250 a month. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://codecontent.net/',
-      'https://codecontent.net/about',
-      'https://codecontent.net/services',
-      'https://codecontent.net/pricing',
-      'https://codecontent.net/work',
-    ],
-    checked,
-  },
-  {
-    slug: 'content-turbine',
-    name: 'Content Turbine',
-    category: 'More DevTool agencies',
-    tagline: 'A Content Turbine alternative for developer tool companies',
-    verdict:
-      'Draft.dev pairs its content with paid ads, sponsorships and a 7,000+ developer network. Content Turbine creates expert-sourced content, docs and sample apps.',
-    summary: {
-      draft: draftSummary,
-      them: 'Content Turbine is a technical content agency for B2B software and developer-tool companies. It creates expert-sourced content, docs and sample apps, and optimizes for search and AI answer engines.',
-    },
-    facts: {
-      who: 'Expert-sourced and human-reviewed',
-      network: '300+ technical content experts',
-      based: null,
-      builtFor: 'Technical B2B and developer-tool companies',
-      content: null,
-      docs: 'Yes: quickstarts, tutorials, API docs and sample apps',
-      video: null,
-      aeo: 'Yes',
-      aiTracking: 'Covers Google AI Overviews, ChatGPT, Perplexity and Claude',
-      paid: null,
-      distribution: null,
-      pricing: 'Not published; sold as packages',
-      minTerm: null,
-      start: 'First pieces within weeks, they say',
-      revisions: null,
-    },
-    pickThem: [
-      'You want technical content and AEO from an expert-sourced network.',
-      'You want quickstarts, API docs and sample apps written by engineers.',
-      'You want to start with a free discovery call.',
-    ],
-    pickDraft: [
-      'You want paid search plus newsletter, podcast and community sponsorships.',
-      'You want your content shared by a 7,000+ developer network.',
-      'You want a baseline and monthly AI citation report.',
-      'You want unlimited revisions.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Content Turbine?',
-        answer:
-          'Content Turbine focuses on technical content and AEO. Draft.dev is a DevTool content and marketing agency: content checked by 300+ engineers, plus SEO, AEO, paid search, sponsorships and distribution.',
-      },
-      {
-        question: 'How much does Content Turbine cost?',
-        answer:
-          'Content Turbine does not publish prices; it sells packages. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: ['https://www.contentturbine.com/llms.txt'],
-    checked,
-  },
-  {
-    slug: 'growthx',
-    name: 'GrowthX',
-    category: 'Other agencies',
-    tagline: 'A GrowthX alternative for developer tool companies',
-    verdict:
-      "Draft.dev's content is checked by engineers who test the code. GrowthX sells an AI content platform, with services built on AI workflows.",
-    summary: {
-      draft: draftSummary,
-      them: 'GrowthX sells an AI growth platform plus professional services: strategy, editorial and content production. It says it treats services like software, with AI workflows refined by experts. It has 100+ customers and a fully remote team.',
-    },
-    facts: {
-      who: 'AI workflows, refined by its experts',
-      network: null,
-      based: 'Fully remote team',
-      builtFor: null,
-      content: null,
-      docs: null,
-      video: null,
-      aeo: 'Yes, SEO and AI visibility in one platform',
-      aiTracking: 'AI visibility and reporting in its own platform',
-      paid: null,
-      distribution: null,
-      pricing: 'Not published',
-      minTerm: 'Set in each order form',
-      start: null,
-      revisions: null,
-    },
-    pickThem: [
-      'You want an AI content platform your team can use, with services on top.',
-      'You want SEO, AI visibility, content workflows and reporting in one platform.',
-    ],
-    pickDraft: [
-      'You sell to developers and want every piece checked by an engineer.',
-      'You want paid search, sponsorships and a 7,000+ developer network.',
-      'You need technical documentation or video.',
-      'You want unlimited revisions.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from GrowthX?',
-        answer:
-          'GrowthX sells an AI growth platform plus professional services. Draft.dev focuses on developer tools: every piece is checked by an engineer, and we also run paid search, sponsorships and developer distribution.',
-      },
-      {
-        question: 'How much does GrowthX cost?',
-        answer:
-          'GrowthX does not publish pricing, and terms are set in each order form. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://growthx.ai/',
-      'https://growthx.ai/about',
-      'https://growthx.ai/book-demo',
-      'https://growthx.ai/legal/master-service-agreement',
-    ],
-    checked: 'November 4, 2026',
-  },
-  {
-    slug: 'grow-and-convert',
-    name: 'Grow and Convert',
-    category: 'Other agencies',
-    tagline: 'A Grow and Convert alternative for developer tool companies',
-    verdict:
-      'Draft.dev starts at $9,000 a month, with engineers and a 7,000+ developer network. Grow and Convert starts at $10,000 for 3–5 B2B SaaS articles a month.',
-    summary: {
-      draft: draftSummary,
-      them: 'Grow and Convert is a content marketing, SEO and GEO agency for B2B SaaS, with a remote team of around 20 writers and strategists across the US and Europe. It builds articles from interviews with your experts, and prices start at $10,000 a month.',
-    },
-    facts: {
-      who: 'Its own trained writers, from interviews with your experts',
-      network: 'Around 20 writers and strategists',
-      based: 'Remote, across the US and Europe',
-      builtFor: 'B2B SaaS, from startups to public companies',
-      content: '3–5 articles a month',
-      docs: null,
-      video: null,
-      aeo: 'Yes, SEO and GEO, plus AI citation outreach',
-      aiTracking:
-        'Its own tool, Traqer.ai, across ChatGPT, Perplexity and Google AI Overviews',
-      paid: 'Paid search',
-      distribution: 'Link building and AI citation outreach',
-      pricing: 'From $10,000 a month (published)',
-      minTerm: null,
-      start: 'Strategy in 4–6 weeks; each article then takes 3–4 weeks',
-      revisions: null,
-    },
-    pickThem: [
-      'You want 3–5 deep, interview-based articles a month.',
-      'You want to work directly with strategists.',
-      'You want AI visibility tracking included.',
-    ],
-    pickDraft: [
-      'You sell to developers and want every piece checked by an engineer.',
-      'You want newsletter, podcast and community sponsorships and a 7,000+ developer network.',
-      'You need technical documentation or video.',
-      'You want first pieces about 3 weeks after kickoff.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Grow and Convert?',
-        answer:
-          'Grow and Convert writes a few interview-based articles a month for B2B SaaS. Draft.dev focuses on developer tools: every piece is checked by an engineer, and we also run sponsorships, documentation and developer distribution.',
-      },
-      {
-        question: 'How much does Grow and Convert cost?',
-        answer:
-          'Grow and Convert publishes a starting price of $10,000 a month. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://www.growandconvert.com/about/',
-      'https://www.growandconvert.com/seo-geo-service/',
-      'https://www.growandconvert.com/b2b-saas-geo-agency/',
-      'https://www.growandconvert.com/services/saas-content-writing/',
-      'https://www.growandconvert.com/services/seo-content-strategy/',
-      'https://www.growandconvert.com/services/ai-seo/',
-      'https://www.growandconvert.com/paid-search-service-agency/',
-    ],
-    checked: 'November 4, 2026',
-  },
-  {
-    slug: 'codeless',
-    name: 'Codeless',
-    category: 'Other agencies',
-    tagline: 'A Codeless alternative for developer tool companies',
-    verdict:
-      'Draft.dev specializes in developer content, checked by engineers. Codeless builds high-volume content systems for SaaS brands, then hands them to your team.',
-    summary: {
-      draft: draftSummary,
-      them: 'Codeless builds content and growth systems for growth-stage and enterprise SaaS companies, runs them, then hands them to your team. It says it has served 200+ brands over 10+ years and is based in Koloa, Hawaii.',
-    },
-    facts: {
-      who: 'Its team of strategists, editors and writer managers',
-      network: null,
-      based: 'Koloa, Hawaii',
-      builtFor: 'SaaS companies with $10M–$500M+ ARR',
-      content: '20–30 pilot pieces, then 50–100+ a month',
-      docs: null,
-      video: 'Yes, video scripts',
-      aeo: 'Yes, LLM citations as part of SEO',
-      aiTracking: null,
-      paid: 'Yes, paid campaigns and paid promotion',
-      distribution: 'Email, social, paid promotion and partnerships',
-      pricing: '$1,000 diagnostic; retainer not published',
-      minTerm: null,
-      start: 'Diagnostic in weeks 1–4, pilot content in months 2–4',
-      revisions: null,
-    },
-    pickThem: [
-      'You want a content system built, run, then handed to your team.',
-      "You're a SaaS company with $10M–$500M+ ARR.",
-      'You need 50–100+ pieces a month.',
-    ],
-    pickDraft: [
-      'You sell to developers and want every piece checked by an engineer.',
-      'You want newsletter, podcast and community sponsorships and a 7,000+ developer network.',
-      'You need technical documentation.',
-      'You want first pieces about 3 weeks after kickoff.',
-    ],
-    faqs: [
-      {
-        question: 'How is Draft.dev different from Codeless?',
-        answer:
-          'Codeless builds high-volume content systems for SaaS companies and hands them to your team. Draft.dev focuses on developer tools: every piece is checked by an engineer, and we also run sponsorships, documentation and developer distribution.',
-      },
-      {
-        question: 'How much does Codeless cost?',
-        answer:
-          'Codeless publishes a $1,000 diagnostic but not its retainer pricing. Draft.dev starts at $9,000 a month, with a 3-month minimum, then month to month.',
-      },
-      draftAiAnswer,
-      draftWhoAnswer,
-    ],
-    sources: [
-      'https://codeless.io/',
-      'https://codeless.io/about',
-      'https://codeless.io/services',
-      'https://codeless.io/methodology',
-    ],
-    checked: 'November 4, 2026',
-  },
+  manicule,
+  codecontent,
+  contentTurbine,
+  growthx,
+  growAndConvert,
+  codeless,
 ]
