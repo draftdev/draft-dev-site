@@ -2,7 +2,7 @@ import type { Platform } from '../data'
 import { stageOrder, stages } from '../stages'
 
 // One row per AI assistant. Left: the share of its answers that cited any
-// Draft.dev page. Right: its citations of our blog as one bar split by
+// Draft.dev page. Right: its citations of the cited pages as one bar split by
 // stage, with the middle-stage share called out. Every segment is labelled
 // with its count, so nothing depends on color alone.
 
@@ -50,7 +50,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                   {rate}%
                 </p>
                 <p className="text-xs text-gray-500">
-                  of its answers cited any Draft.dev page
+                  of its answers cited a sample page
                 </p>
               </div>
 
@@ -63,7 +63,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                       minWidth: 120,
                     }}
                     role="img"
-                    aria-label={`${p.name}: ${blog} AI citations of our blog. ${stageOrder
+                    aria-label={`${p.name}: ${blog} AI citations. ${stageOrder
                       .map((k) => `${stages[k].name} ${p.blog[k]}`)
                       .join(', ')}.`}
                   >
@@ -87,7 +87,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                     <span className="font-code font-semibold text-gray-900">
                       {blog}
                     </span>{' '}
-                    AI citations of {p.pagesCited} blog pages ·{' '}
+                    AI citations of {p.pagesCited} pages ·{' '}
                     <span className="text-primary font-semibold">
                       {pct(p.blog.middle, blog)}% middle of funnel
                     </span>

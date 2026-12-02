@@ -16,7 +16,7 @@ export type HeroStat = { value: string; label: string }
 export type Finding = { value: string; title: string; text: string }
 
 // One AI assistant: how often it cited any Draft.dev page, and how its
-// citations of the cited blog pages split across stages
+// citations of the cited pages split across stages
 export type Platform = {
   name: string
   answers: number
@@ -100,7 +100,7 @@ const whichContentGetsCited: AeoArticle = {
   slug: 'which-content-gets-cited-by-ai',
   title: 'Which Content Gets Cited by AI? AEO Findings | Draft.dev',
   description:
-    'We analyzed 6,559 AI answers to 71 buyer questions. Comparison pages earned 61% of our AI citations, from 7 of the 27 pages cited.',
+    'We analyzed 6,559 AI answers to 71 buyer questions. Comparison pages earned 61% of AI citations, from 7 of the 27 pages cited.',
   h1: 'Which content gets cited by AI? What 6,559 AI answers show',
   subhead:
     'For 13 weeks we asked four AI assistants 71 real buyer questions and logged every source they cited. Comparison pages won, by a wide margin.',
@@ -108,12 +108,12 @@ const whichContentGetsCited: AeoArticle = {
   dateModified: '2026-12-02',
   teaser: {
     value: '61%',
-    label: 'of our AI citations came from middle-of-funnel pages',
+    label: 'of AI citations went to middle-of-funnel pages',
   },
   heroStats: [
     {
       value: '61%',
-      label: 'of AI citations to our blog went to comparison pages',
+      label: 'of AI citations went to comparison pages',
     },
     {
       value: '267 vs 147',
@@ -138,9 +138,9 @@ const whichContentGetsCited: AeoArticle = {
     ],
     zoomTitle: 'From all 6,559 answers to the pages this report is about',
     zoom: [
-      { value: '1,294', label: 'answers cited a Draft.dev page (20%)' },
-      { value: '485', label: 'AI citations of our blog pages' },
-      { value: '27', label: 'blog pages earned those citations' },
+      { value: '1,294', label: 'answers cited a page in the sample (20%)' },
+      { value: '485', label: 'AI citations of individual pages' },
+      { value: '27', label: 'pages earned those citations' },
     ],
   },
   details: [
@@ -156,7 +156,7 @@ const whichContentGetsCited: AeoArticle = {
     'Data: Scrunch, 31 Aug to 29 Nov 2026. 6,559 answers to 71 non-branded buyer questions. Citations come from ChatGPT, Perplexity and Google AI Overviews; Claude cited no web sources.',
   source: 'Source: Scrunch, 31 Aug to 29 Nov 2026.',
   headline:
-    'Middle-of-funnel pages earned 61% of our AI citations, from just 7 of the 27 cited pages.',
+    'Middle-of-funnel pages earned 61% of AI citations, from just 7 of the 27 cited pages.',
   headlineStage: 'middle',
   figures: {
     share: {
@@ -176,8 +176,8 @@ const whichContentGetsCited: AeoArticle = {
       note: 'One bar per page, grouped by funnel stage.',
     },
     platforms: {
-      title: 'ChatGPT cites our comparison page, and little else on the blog',
-      note: 'For each assistant: the share of its answers that cited any Draft.dev page, then its AI citations of our blog pages, split by funnel stage.',
+      title: 'ChatGPT cites comparison pages, and little else',
+      note: 'For each assistant: the share of its answers that cited a page in the sample, then how its AI citations split by funnel stage.',
     },
     questions: {
       title: 'The question decides which page gets cited',
@@ -285,13 +285,13 @@ const whichContentGetsCited: AeoArticle = {
   findings: [
     {
       value: '267',
-      title: 'One comparison page beats our whole top of funnel.',
-      text: 'Our list of top technical content marketing agencies was cited in 267 answers, more than all 16 top-of-funnel pages combined (147).',
+      title: 'One comparison page beats the whole top of funnel.',
+      text: 'A list of top technical content marketing agencies was cited in 267 answers, more than all 16 top-of-funnel pages combined (147).',
     },
     {
       value: '~5',
       title: 'But the middle of funnel depends on that one page.',
-      text: 'Without it, our other six middle-of-funnel pages average about 5 citations each.',
+      text: 'Without it, the other six middle-of-funnel pages average about 5 citations each.',
     },
     {
       value: '6',
@@ -301,7 +301,7 @@ const whichContentGetsCited: AeoArticle = {
     {
       value: '9 of 16',
       title: "Top-of-funnel volume doesn't add up to citations.",
-      text: '9 of our 16 cited top-of-funnel pages were cited 3 times or fewer.',
+      text: '9 of the 16 cited top-of-funnel pages were cited 3 times or fewer.',
     },
     {
       value: '35 of 71',
@@ -311,7 +311,7 @@ const whichContentGetsCited: AeoArticle = {
     {
       value: '81%',
       title: 'ChatGPT is the most selective.',
-      text: '74 of ChatGPT’s 91 AI citations of our blog went to middle-of-funnel pages. It cited 8 of our blog pages; Perplexity cited 19.',
+      text: '74 of ChatGPT’s 91 AI citations went to middle-of-funnel pages. It cited 8 of the 27 pages; Perplexity cited 19.',
     },
   ],
   implication: {
