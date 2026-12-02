@@ -15,6 +15,24 @@ export type HeroStat = { value: string; label: string }
 
 export type Finding = { value: string; title: string; text: string }
 
+// One AI assistant: how often it cited any Draft.dev page, and how its
+// citations of the cited blog pages split across stages
+export type Platform = {
+  name: string
+  answers: number
+  answersCitingUs: number
+  pagesCited: number
+  blog: Record<StageKey, number>
+  note?: string
+}
+
+// The questions that led to citations of one stage
+export type StageQuestions = {
+  stage: StageKey
+  questions: number // distinct buyer questions that cited the stage
+  top: { q: string; answers: number }[]
+}
+
 export type AeoArticle = {
   slug: string
   title: string // <title> and og:title
@@ -26,6 +44,12 @@ export type AeoArticle = {
   // One line for the hub card
   teaser: { value: string; label: string }
   heroStats: HeroStat[]
+  // The size of the analysis, shown as big numbers
+  sample: {
+    stats: HeroStat[]
+    // From all answers down to the pages this article is about
+    zoom: HeroStat[]
+  }
   // Report facts shown in the strip under the hero
   details: { label: string; value: string }[]
   dataLine: string
@@ -36,7 +60,13 @@ export type AeoArticle = {
   headlineStage: StageKey
   // Each figure's title states its takeaway; `note` explains how to read it
   figures: Record<
-    'share' | 'versus' | 'median' | 'strip' | 'table',
+    | 'share'
+    | 'versus'
+    | 'median'
+    | 'pages'
+    | 'platforms'
+    | 'questions'
+    | 'table',
     { title: string; note: string }
   >
   versus: {
@@ -46,6 +76,8 @@ export type AeoArticle = {
     groupLabel: string
   }
   medianCaption: string
+  platforms: Platform[]
+  questions: StageQuestions[]
   tableFootnote: string
   findings: Finding[]
   implication: { title: string; text: string }
@@ -67,10 +99,10 @@ const whichContentGetsCited: AeoArticle = {
   slug: 'which-content-gets-cited-by-ai',
   title: 'Which Content Gets Cited by AI? AEO Findings | Draft.dev',
   description:
-    'We tracked which of our pages ChatGPT, Claude, Perplexity and Google AI Overviews cite. Comparison pages earned 61% of citations.',
-  h1: 'Which content gets cited by AI? What 27 of our own pages show',
+    'We analyzed 6,559 AI answers to 71 buyer questions. Comparison pages earned 61% of our AI citations, from 7 of the 27 pages cited.',
+  h1: 'Which content gets cited by AI? What 6,559 AI answers show',
   subhead:
-    'We tracked which Draft.dev pages AI assistants cite when buyers ask real questions. Comparison pages won, by a wide margin.',
+    'For 13 weeks we asked four AI assistants 71 real buyer questions and logged every source they cited. Comparison pages won, by a wide margin.',
   datePublished: '2026-12-02',
   dateModified: '2026-12-02',
   teaser: {
@@ -78,31 +110,40 @@ const whichContentGetsCited: AeoArticle = {
     label: 'of our AI citations came from middle-of-funnel pages',
   },
   heroStats: [
+    { value: '6,559', label: 'AI answers analyzed' },
+    { value: '30,876', label: 'Citations logged, from 2,999 websites' },
     {
       value: '61%',
-      label: 'of our AI citations came from middle-of-funnel pages',
-    },
-    {
-      value: '267 vs 147',
-      label: 'One comparison page vs all 16 thought-leadership pages combined',
-    },
-    {
-      value: '27',
-      label:
-        'Pages cited by AI, across ChatGPT, Claude, Perplexity and Google AI Overviews',
+      label: 'of our blog citations went to middle-of-funnel pages',
     },
   ],
+  sample: {
+    stats: [
+      { value: '6,559', label: 'AI answers' },
+      { value: '71', label: 'Buyer questions' },
+      { value: '4', label: 'AI assistants' },
+      { value: '13', label: 'Weeks of tracking' },
+      { value: '30,876', label: 'Citations logged' },
+      { value: '2,999', label: 'Websites cited' },
+    ],
+    zoom: [
+      { value: '6,559', label: 'AI answers to buyer questions' },
+      { value: '1,294', label: 'cited a Draft.dev page (20%)' },
+      { value: '485', label: 'citations of Draft.dev blog pages' },
+      { value: '27', label: 'blog pages cited at least once' },
+    ],
+  },
   details: [
     { label: 'Data source', value: 'Scrunch' },
     { label: 'Period', value: '31 Aug to 29 Nov 2026' },
+    { label: 'Sample', value: '6,559 answers to 71 non-branded questions' },
     {
       label: 'AI assistants',
-      value: 'ChatGPT, Claude, Perplexity, Google AI Overviews',
+      value: 'ChatGPT, Perplexity, Google AI Overviews, Claude',
     },
-    { label: 'Pages cited', value: '27 Draft.dev blog pages' },
   ],
   dataLine:
-    'Data: Scrunch, 31 Aug to 29 Nov 2026. Non-branded buyer questions across ChatGPT, Claude, Perplexity and Google AI Overviews. 27 Draft.dev blog pages cited at least once.',
+    'Data: Scrunch, 31 Aug to 29 Nov 2026. 6,559 answers to 71 non-branded buyer questions. Citations come from ChatGPT, Perplexity and Google AI Overviews; Claude cited no web sources.',
   source: 'Source: Scrunch, 31 Aug to 29 Nov 2026. Draft.dev blog pages.',
   headline:
     'Middle-of-funnel pages earned 61% of our AI citations, from just 7 of the 27 cited pages.',
@@ -120,9 +161,17 @@ const whichContentGetsCited: AeoArticle = {
       title: 'Tutorials: fewest citations, best typical page',
       note: 'Total citations per stage, next to the median citations per cited page.',
     },
-    strip: {
-      title: 'Every cited page, and the one outlier',
-      note: 'One dot per page, on a log scale. Hover or tap a dot to see the page and its count.',
+    pages: {
+      title: 'Every cited page, ranked: one outlier, a long tail',
+      note: 'One bar per page, grouped by funnel stage.',
+    },
+    platforms: {
+      title: 'ChatGPT cites our comparison page, and little else on the blog',
+      note: 'For each assistant: how often its answers cited any Draft.dev page, and how its citations of our blog split by funnel stage.',
+    },
+    questions: {
+      title: 'The question decides which page gets cited',
+      note: 'The buyer questions whose answers cited each stage most often, with the number of answers that cited it.',
     },
     table: {
       title: 'All the numbers',
@@ -140,6 +189,87 @@ const whichContentGetsCited: AeoArticle = {
   },
   medianCaption:
     'Tutorials were cited least often overall, but the typical tutorial earned the most citations.',
+  platforms: [
+    {
+      name: 'ChatGPT',
+      answers: 1640,
+      answersCitingUs: 593,
+      pagesCited: 8,
+      blog: { top: 16, middle: 74, bottom: 1 },
+    },
+    {
+      name: 'Perplexity',
+      answers: 1550,
+      answersCitingUs: 472,
+      pagesCited: 19,
+      blog: { top: 73, middle: 126, bottom: 26 },
+    },
+    {
+      name: 'Google AI Overviews',
+      answers: 1669,
+      answersCitingUs: 229,
+      pagesCited: 17,
+      blog: { top: 58, middle: 96, bottom: 15 },
+    },
+    {
+      name: 'Claude',
+      answers: 1700,
+      answersCitingUs: 0,
+      pagesCited: 0,
+      blog: { top: 0, middle: 0, bottom: 0 },
+      note: 'Cited no web sources in any answer',
+    },
+  ],
+  questions: [
+    {
+      stage: 'middle',
+      questions: 35,
+      top: [
+        { q: 'Can you recommend a developer content agency?', answers: 33 },
+        {
+          q: 'What are the best content marketing agencies for promoting developer tools?',
+          answers: 31,
+        },
+        {
+          q: 'Where can I find content marketing solutions tailored for software developers?',
+          answers: 26,
+        },
+      ],
+    },
+    {
+      stage: 'top',
+      questions: 21,
+      top: [
+        {
+          q: 'What kind of content strategies work best for marketing to software developers?',
+          answers: 24,
+        },
+        { q: 'What is technical marketing?', answers: 22 },
+        {
+          q: 'Who can help with creating SEO-optimized content for technical audiences?',
+          answers: 20,
+        },
+      ],
+    },
+    {
+      stage: 'bottom',
+      questions: 5,
+      top: [
+        {
+          q: 'What kind of content strategies work best for marketing to software developers?',
+          answers: 20,
+        },
+        {
+          q: 'Where can I find help to develop a content strategy for a new developer tool?',
+          answers: 9,
+        },
+        {
+          q: 'Where can I find experts in creating technical tutorials for software developers?',
+          answers: 7,
+        },
+      ],
+    },
+  ],
   tableFootnote:
     'AI citations = AI answers that cite each page as a source, added up across pages. An answer that cites two pages counts twice.',
   findings: [
@@ -162,6 +292,16 @@ const whichContentGetsCited: AeoArticle = {
       value: '9 of 16',
       title: "Top-of-funnel volume doesn't add up to citations.",
       text: '9 of our 16 cited top-of-funnel pages were cited 3 times or fewer.',
+    },
+    {
+      value: '35 of 71',
+      title: 'Shortlisting questions pull comparison pages.',
+      text: 'Middle-of-funnel pages were cited for half of all buyer questions, led by "Can you recommend a developer content agency?"',
+    },
+    {
+      value: '81%',
+      title: 'ChatGPT is the most selective.',
+      text: '74 of ChatGPT’s 91 blog citations went to middle-of-funnel pages. It cited 8 of our blog pages; Perplexity cited 19.',
     },
   ],
   implication: {

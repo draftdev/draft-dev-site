@@ -2,6 +2,7 @@ import BookCall from '@/components/page-components/service-landing/book-call'
 import {
   ArrowDownIcon,
   ArrowRightIcon,
+  ChevronRightIcon,
   CircleStackIcon,
   LightBulbIcon,
 } from '@heroicons/react/24/outline'
@@ -9,8 +10,10 @@ import dayjs from 'dayjs'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import HeadlineGrids from './charts/headline-grids'
+import PageBars from './charts/page-bars'
+import PlatformBars from './charts/platform-bars'
+import QuestionCards from './charts/question-cards'
 import ShareBars from './charts/share-bars'
-import StripPlot from './charts/strip-plot'
 import TotalVsMedian from './charts/total-vs-median'
 import VersusBars from './charts/versus-bars'
 import { summarize, type AeoArticle } from './data'
@@ -139,6 +142,47 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
         </dl>
       </div>
 
+      {/* The size of the analysis */}
+      <section className="bg-[#2a2545] py-14 text-white sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className="font-code text-sm font-semibold tracking-wide text-amber-300 uppercase">
+            What we analyzed
+          </h2>
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+            {article.sample.stats.map((st) => (
+              <div key={st.label} className="border-l border-white/15 pl-4">
+                <dd className="font-code text-4xl font-semibold text-white sm:text-5xl">
+                  {st.value}
+                </dd>
+                <dt className="mt-1 text-sm text-white/70">{st.label}</dt>
+              </div>
+            ))}
+          </dl>
+          <ol
+            aria-label="From all answers to our cited pages"
+            className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {article.sample.zoom.map((z, i) => (
+              <li
+                key={z.label}
+                className="relative flex items-center gap-x-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10"
+              >
+                <span className="font-code text-3xl font-semibold text-amber-300">
+                  {z.value}
+                </span>
+                <span className="text-sm text-white/80">{z.label}</span>
+                {i < article.sample.zoom.length - 1 && (
+                  <ChevronRightIcon
+                    aria-hidden="true"
+                    className="absolute top-1/2 -right-3 z-10 hidden size-5 -translate-y-1/2 text-white/40 lg:block"
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* 2. Method, the same in every article */}
       <section className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
@@ -244,11 +288,32 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
 
             <Figure
               label="Figure 4"
-              title={figures.strip.title}
-              note={figures.strip.note}
+              title={figures.pages.title}
+              note={figures.pages.note}
               source={article.source}
             >
-              <StripPlot pages={article.pages} />
+              <PageBars rows={rows} />
+            </Figure>
+
+            <Figure
+              label="Figure 5"
+              title={figures.platforms.title}
+              note={figures.platforms.note}
+              source={article.source}
+            >
+              <PlatformBars platforms={article.platforms} />
+            </Figure>
+
+            <Figure
+              label="Figure 6"
+              title={figures.questions.title}
+              note={figures.questions.note}
+              source={article.source}
+            >
+              <QuestionCards
+                groups={article.questions}
+                totalQuestions={71}
+              />
             </Figure>
 
             {/* Accessible fallback for every chart above */}
@@ -367,7 +432,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
           <div className="text-center">
             <h2 className={h2}>What we found</h2>
           </div>
-          <ol className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <ol className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {article.findings.map((f, i) => (
               <li
                 key={f.title}
