@@ -26,13 +26,11 @@ const PageBars = ({
         const s = stages[r.stage]
         return (
           <section key={r.stage} aria-label={s.name}>
-            <p className="flex flex-wrap items-baseline gap-x-2 border-b border-gray-200 pb-2">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-[#5e5285]/10 pb-3">
               <span
-                aria-hidden="true"
-                className="size-3 shrink-0 translate-y-0.5 rounded-sm"
-                style={{ backgroundColor: s.color }}
-              />
-              <span className="text-base font-semibold text-gray-900">
+                className="rounded-full px-3 py-1 text-sm font-semibold"
+                style={{ backgroundColor: s.color, color: s.onColor }}
+              >
                 {s.name}
               </span>
               <span className="text-sm text-gray-500">

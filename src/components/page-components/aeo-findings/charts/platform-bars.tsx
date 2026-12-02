@@ -34,7 +34,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
           return (
             <li
               key={p.name}
-              className="grid grid-cols-1 gap-4 rounded-2xl bg-gray-50 p-4 sm:grid-cols-[10rem_10rem_minmax(0,1fr)] sm:items-center sm:p-5"
+              className="grid grid-cols-1 gap-4 rounded-2xl bg-[#f8f6fb] p-4 ring-1 ring-[#5e5285]/10 sm:grid-cols-[10rem_10rem_minmax(0,1fr)] sm:items-center sm:p-5"
             >
               <div>
                 <p className="text-base font-semibold text-gray-900">
@@ -71,7 +71,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                       p.blog[k] ? (
                         <span
                           key={k}
-                          className="flex items-center justify-center border-r-2 border-gray-50 text-xs font-semibold last:rounded-r-[4px] last:border-r-0"
+                          className="flex items-center justify-center border-r-2 border-[#f8f6fb] text-xs font-semibold last:rounded-r-[4px] last:border-r-0"
                           style={{
                             width: `${(p.blog[k] / blog) * 100}%`,
                             backgroundColor: stages[k].color,

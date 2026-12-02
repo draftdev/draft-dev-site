@@ -68,7 +68,7 @@ export type AeoArticle = {
     | 'platforms'
     | 'questions'
     | 'table',
-    { title: string; note: string }
+    { title: string; note: string; stat?: HeroStat }
   >
   versus: {
     page: { label: string; stage: StageKey; value: number }
@@ -162,26 +162,50 @@ const whichContentGetsCited: AeoArticle = {
     share: {
       title: '26% of pages earned 61% of citations',
       note: 'For each stage, its share of the pages cited (light bar) next to its share of the citations (solid bar).',
+      stat: {
+        value: '2.4x',
+        label: 'citation yield for middle-of-funnel pages',
+      },
     },
     versus: {
       title: '1 comparison page out-earned 16 thought-leadership pages',
       note: 'Each segment in the lower bar is one top-of-funnel page.',
+      stat: {
+        value: '1.8x',
+        label: 'the citations, from 1 page instead of 16',
+      },
     },
     median: {
       title: 'Tutorials: fewest citations, best typical page',
       note: 'Total citations per stage, next to the median citations per cited page.',
+      stat: {
+        value: '6',
+        label: 'citations for the typical tutorial, the most of any stage',
+      },
     },
     pages: {
       title: 'Every cited page, ranked: one outlier, a long tail',
       note: 'One bar per page, grouped by funnel stage.',
+      stat: {
+        value: '267',
+        label: 'citations for the top page, 5.8x the next one',
+      },
     },
     platforms: {
       title: 'ChatGPT cites comparison pages, and little else',
       note: 'For each assistant: the share of its answers that cited a page in the sample, then how its AI citations split by funnel stage.',
+      stat: {
+        value: '81%',
+        label: 'of ChatGPT’s citations went to middle-of-funnel pages',
+      },
     },
     questions: {
       title: 'The question decides which page gets cited',
       note: 'How many of the 71 questions led to a citation of each stage, and the three questions that did it most often.',
+      stat: {
+        value: '35 of 71',
+        label: 'questions led to a middle-of-funnel citation',
+      },
     },
     table: {
       title: 'All the numbers',

@@ -47,7 +47,8 @@ const TotalVsMedian = ({
     <div>
       <table className="w-full table-fixed border-collapse text-left">
         <caption className="sr-only">
-          Total citations and median citations per cited page, by stage
+          Total citations and median citations per cited page, by stage.{' '}
+          {caption}
         </caption>
         <thead>
           <tr className="text-sm text-gray-500">
@@ -109,9 +110,6 @@ const TotalVsMedian = ({
           })}
         </tbody>
       </table>
-      <p className="mt-6 rounded-xl bg-[#f4f1f8] px-4 py-3 text-sm text-gray-700">
-        {caption}
-      </p>
     </div>
   )
 }

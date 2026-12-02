@@ -22,29 +22,55 @@ import { methodIntro, stages } from './stages'
 
 const h2 = 'subheader-mobile-gradient sm:subheader-gradient'
 
-// A numbered figure: the title states the takeaway, the note says how to
-// read it, and the source sits under every chart
+// A numbered figure, built like the finding cards: a brand-gradient header
+// with the takeaway title and its key number, the chart on white, and the
+// source on a tinted strip. The header stacks its number under the title
+// when the card is narrow (container query).
 const Figure = ({
   label,
   title,
   note,
+  stat,
   source,
   children,
 }: {
   label: string
   title: string
   note: string
+  stat?: { value: string; label: string }
   source: string
   children: ReactNode
 }) => (
-  <figure className="flex h-full flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-[#5e5285]/10 sm:p-8">
-    <p className="text-primary text-sm font-semibold">{label}</p>
-    <h3 className="font-code text-secondary mt-1 text-xl font-semibold text-balance sm:text-2xl">
-      {title}
-    </h3>
-    <p className="mt-2 text-base text-gray-600">{note}</p>
-    <div className="mt-8 flex-1">{children}</div>
-    <figcaption className="mt-8 border-t border-gray-100 pt-4 text-xs text-gray-500">
+  <figure className="@container flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10">
+    <div className="bg-gradient-brand relative isolate overflow-hidden px-6 py-6 sm:px-8 sm:py-7">
+      <div
+        aria-hidden="true"
+        className="absolute -top-16 -right-16 -z-10 h-48 w-48 rounded-full bg-amber-300/20 blur-2xl"
+      />
+      <div className="flex flex-col gap-5 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-10">
+        <div className="min-w-0">
+          <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white ring-1 ring-white/20">
+            {label}
+          </span>
+          <h3 className="font-code mt-3 text-xl font-semibold text-balance text-white sm:text-2xl">
+            {title}
+          </h3>
+          <p className="mt-2 text-base text-white/80">{note}</p>
+        </div>
+        {stat && (
+          <p className="flex shrink-0 items-baseline gap-x-3 border-t border-white/20 pt-4 @2xl:block @2xl:border-t-0 @2xl:border-l @2xl:pt-0 @2xl:pl-8">
+            <span className="font-code block text-4xl font-semibold whitespace-nowrap text-amber-300 sm:text-5xl">
+              {stat.value}
+            </span>
+            <span className="block text-sm text-white/80 @2xl:mt-1 @2xl:max-w-[11rem]">
+              {stat.label}
+            </span>
+          </p>
+        )}
+      </div>
+    </div>
+    <div className="flex-1 p-6 sm:p-8">{children}</div>
+    <figcaption className="border-t border-[#5e5285]/10 bg-[#f8f6fb] px-6 py-3 text-xs text-gray-500 sm:px-8">
       {source}
     </figcaption>
   </figure>
@@ -260,6 +286,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               label="Figure 1"
               title={figures.share.title}
               note={figures.share.note}
+              stat={figures.share.stat}
               source={article.source}
             >
               <ShareBars rows={rows} totals={totals} />
@@ -270,6 +297,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
                 label="Figure 2"
                 title={figures.versus.title}
                 note={figures.versus.note}
+                stat={figures.versus.stat}
                 source={article.source}
               >
                 <VersusBars
@@ -282,6 +310,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
                 label="Figure 3"
                 title={figures.median.title}
                 note={figures.median.note}
+                stat={figures.median.stat}
                 source={article.source}
               >
                 <TotalVsMedian rows={rows} caption={article.medianCaption} />
@@ -292,6 +321,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               label="Figure 4"
               title={figures.pages.title}
               note={figures.pages.note}
+              stat={figures.pages.stat}
               source={article.source}
             >
               <PageBars rows={rows} />
@@ -301,6 +331,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               label="Figure 5"
               title={figures.platforms.title}
               note={figures.platforms.note}
+              stat={figures.platforms.stat}
               source={article.source}
             >
               <PlatformBars platforms={article.platforms} />
@@ -310,6 +341,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               label="Figure 6"
               title={figures.questions.title}
               note={figures.questions.note}
+              stat={figures.questions.stat}
               source={article.source}
             >
               <QuestionCards groups={article.questions} totalQuestions={71} />
@@ -325,8 +357,11 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
                 <table className="w-full min-w-[44rem] text-left text-sm sm:text-base">
                   <thead>
-                    <tr className="border-b-2 border-gray-200 text-sm text-gray-500">
-                      <th scope="col" className="py-3 pr-4 font-semibold">
+                    <tr className="text-primary bg-[#f4f1f8] text-sm">
+                      <th
+                        scope="col"
+                        className="rounded-l-xl py-3 pr-4 pl-4 font-semibold"
+                      >
                         Funnel stage
                       </th>
                       <th
@@ -353,7 +388,10 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
                       >
                         Typical page (median)
                       </th>
-                      <th scope="col" className="py-3 pl-3 font-semibold">
+                      <th
+                        scope="col"
+                        className="rounded-r-xl py-3 pr-4 pl-3 font-semibold"
+                      >
                         Most-cited page
                       </th>
                     </tr>

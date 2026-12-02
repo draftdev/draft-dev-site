@@ -15,7 +15,6 @@ const VersusBars = ({
 }) => {
   const groupTotal = groupPages.reduce((n, p) => n + p.citations, 0)
   const max = Math.max(page.value, groupTotal)
-  const ratio = (page.value / groupTotal).toFixed(1)
   const ps = stages[page.stage]
   const gs = stages[groupPages[0].stage]
 
@@ -73,12 +72,6 @@ const VersusBars = ({
           </div>
         </div>
       </div>
-      <p className="mt-6 flex items-center gap-x-3 rounded-xl bg-[#f4f1f8] px-4 py-3 text-sm text-gray-700">
-        <span className="font-code text-primary text-2xl font-semibold">
-          {ratio}x
-        </span>
-        <span>the citations, from 1 page instead of {groupPages.length}</span>
-      </p>
     </div>
   )
 }

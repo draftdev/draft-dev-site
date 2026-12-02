@@ -21,16 +21,18 @@ const QuestionCards = ({
           <div
             key={g.stage}
             className={`rounded-2xl p-5 ${
-              on ? 'bg-[#f4f1f8] ring-2 ring-[#544b84]' : 'bg-gray-50'
+              on
+                ? 'bg-[#f4f1f8] ring-2 ring-[#544b84]'
+                : 'bg-[#f8f6fb] ring-1 ring-[#5e5285]/10'
             }`}
           >
-            <p className="flex items-center gap-x-2 text-base font-semibold text-gray-900">
+            <p>
               <span
-                aria-hidden="true"
-                className="size-3 rounded-sm"
-                style={{ backgroundColor: s.color }}
-              />
-              {s.name}
+                className="inline-block rounded-full px-3 py-1 text-sm font-semibold"
+                style={{ backgroundColor: s.color, color: s.onColor }}
+              >
+                {s.name}
+              </span>
             </p>
             <p className="mt-3 flex items-baseline gap-x-2">
               <span

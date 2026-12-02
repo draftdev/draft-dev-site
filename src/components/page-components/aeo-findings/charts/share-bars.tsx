@@ -54,12 +54,15 @@ const ShareBars = ({
         <span className="flex items-center gap-x-2">
           <span
             aria-hidden="true"
-            className="h-3 w-6 rounded-sm bg-gray-500 opacity-35"
+            className="h-3 w-6 rounded-sm bg-[#544b84] opacity-35"
           />
           Share of the {totals.pages} pages cited
         </span>
         <span className="flex items-center gap-x-2">
-          <span aria-hidden="true" className="h-3 w-6 rounded-sm bg-gray-500" />
+          <span
+            aria-hidden="true"
+            className="h-3 w-6 rounded-sm bg-[#544b84]"
+          />
           Share of the {totals.citations} AI citations
         </span>
       </div>
@@ -73,16 +76,18 @@ const ShareBars = ({
               key={r.stage}
               aria-label={`${s.name}: ${r.pageShare}% of pages, ${r.citationShare}% of citations, citation yield ${r.yield}x`}
               className={`grid grid-cols-1 gap-4 rounded-2xl p-4 sm:grid-cols-[9rem_minmax(0,1fr)_6rem] sm:items-center sm:p-5 ${
-                on ? 'bg-[#f4f1f8] ring-2 ring-[#544b84]' : 'bg-gray-50'
+                on
+                  ? 'bg-[#f4f1f8] ring-2 ring-[#544b84]'
+                  : 'bg-[#f8f6fb] ring-1 ring-[#5e5285]/10'
               }`}
             >
-              <p className="flex items-center gap-x-2 text-base font-semibold text-gray-900">
+              <p>
                 <span
-                  aria-hidden="true"
-                  className="size-3 shrink-0 rounded-sm"
-                  style={{ backgroundColor: s.color }}
-                />
-                {s.name}
+                  className="inline-block rounded-full px-3 py-1 text-sm font-semibold"
+                  style={{ backgroundColor: s.color, color: s.onColor }}
+                >
+                  {s.name}
+                </span>
               </p>
               <div className="space-y-2">
                 <Bar
