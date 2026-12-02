@@ -53,7 +53,7 @@ export const argot: Competitor = {
     'You want video, paid campaigns and community distribution from the team that writes your content.',
     'You want AI citations tracked every month across ChatGPT, Claude, Perplexity and Google AI Overviews.',
     'You want a network of 300+ engineers that can scale with your plan.',
-    'You want a published starting price.',
+    'You want to see the price before the first call: from $9,000 a month.',
   ],
   faqs: [
     {

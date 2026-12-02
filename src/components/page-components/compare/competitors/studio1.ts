@@ -49,7 +49,7 @@ export const studio1: Competitor = {
     'You want paid ads and newsletter, podcast and community sponsorships alongside content.',
     'You want AI citations tracked every month across ChatGPT, Claude, Perplexity and Google AI Overviews.',
     'You want 300 to 500 developers from our 7,000+ network lined up to share each piece.',
-    'You want a team that has worked with 100+ companies since 2020, at a published starting price.',
+    'You want a team that has worked with 100+ companies since 2020, from $9,000 a month.',
   ],
   faqs: [
     {
