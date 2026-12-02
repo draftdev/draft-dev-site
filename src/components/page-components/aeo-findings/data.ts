@@ -154,7 +154,7 @@ const whichContentGetsCited: AeoArticle = {
   ],
   dataLine:
     'Data: Scrunch, 31 Aug to 29 Nov 2026. 6,559 answers to 71 non-branded buyer questions. Citations come from ChatGPT, Perplexity and Google AI Overviews; Claude cited no web sources.',
-  source: 'Source: Scrunch, 31 Aug to 29 Nov 2026. Draft.dev blog pages.',
+  source: 'Source: Scrunch, 31 Aug to 29 Nov 2026.',
   headline:
     'Middle-of-funnel pages earned 61% of our AI citations, from just 7 of the 27 cited pages.',
   headlineStage: 'middle',
