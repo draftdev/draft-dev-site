@@ -74,7 +74,19 @@ const TotalVsMedian = ({
                   scope="row"
                   className="py-2 pr-2 text-sm font-semibold text-gray-900"
                 >
-                  {s.short}
+                  <span className="flex items-center gap-x-2">
+                    <span
+                      aria-hidden="true"
+                      className="size-3 shrink-0 rounded-sm"
+                      style={{ backgroundColor: s.color }}
+                    />
+                    <span className="leading-tight">
+                      {s.short}
+                      <span className="block text-xs font-normal text-gray-500">
+                        of funnel
+                      </span>
+                    </span>
+                  </span>
                 </th>
                 <td className="py-2 pr-4">
                   <MiniBar

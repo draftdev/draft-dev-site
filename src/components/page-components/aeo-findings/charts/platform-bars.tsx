@@ -63,7 +63,7 @@ const PlatformBars = ({ platforms }: { platforms: Platform[] }) => {
                       minWidth: 120,
                     }}
                     role="img"
-                    aria-label={`${p.name}: ${blog} blog citations. ${stageOrder
+                    aria-label={`${p.name}: ${blog} AI citations of our blog. ${stageOrder
                       .map((k) => `${stages[k].name} ${p.blog[k]}`)
                       .join(', ')}.`}
                   >

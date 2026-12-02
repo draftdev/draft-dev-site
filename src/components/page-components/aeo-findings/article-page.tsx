@@ -132,7 +132,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
       <section className="bg-[#2a2545] py-14 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="font-code shrink-0 text-2xl font-semibold whitespace-nowrap sm:text-3xl">
+            <h2 className="subheader-mobile-light sm:subheader-light shrink-0">
               What we analyzed
             </h2>
             <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -150,7 +150,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
                 key={st.label}
                 className="border-l-2 border-amber-300/60 pl-4 sm:pl-5"
               >
-                <dd className="font-code text-4xl font-semibold text-white sm:text-6xl">
+                <dd className="font-code text-4xl font-semibold text-amber-300 sm:text-6xl">
                   {st.value}
                 </dd>
                 <dt className="mt-2 text-sm text-white/75 sm:text-base">
@@ -159,7 +159,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               </div>
             ))}
           </dl>
-          <h3 className="mt-14 text-sm font-semibold text-white/60">
+          <h3 className="mt-16 text-sm font-semibold text-white/60">
             {article.sample.zoomTitle}
           </h3>
           <ol className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
@@ -168,7 +168,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
                 key={z.label}
                 className="relative flex items-center gap-x-4 rounded-2xl bg-white/5 px-5 py-4 ring-1 ring-white/10"
               >
-                <span className="font-code shrink-0 text-3xl font-semibold text-amber-300">
+                <span className="font-code shrink-0 text-3xl font-semibold text-white">
                   {z.value}
                 </span>
                 <span className="text-sm text-white/80">{z.label}</span>
@@ -186,10 +186,10 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
 
       {/* 2. Method, the same in every article */}
       <section className="py-14 sm:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div>
             <h2 className={h2}>How we analyze AEO performance</h2>
-            <div className="mt-6 space-y-5 text-lg text-gray-600">
+            <div className="mt-10 space-y-5 text-lg text-gray-600">
               <p>{methodIntro.lead}</p>
               <ul className="space-y-3">
                 {methodIntro.stages.map((s) => (
@@ -220,7 +220,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
         id="the-data"
         className="scroll-mt-24 bg-[#f4f1f8] py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="bg-gradient-brand relative isolate overflow-hidden rounded-3xl p-8 shadow-xl sm:p-12">
             <div
               aria-hidden="true"
@@ -251,10 +251,8 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
             </div>
           </div>
 
-          <div className="mt-14 text-center">
-            <h2 className={h2}>The data</h2>
-          </div>
-          <div className="mt-8 space-y-6">
+          <h2 className={`${h2} mt-16 sm:mt-20`}>The data</h2>
+          <div className="mt-10 space-y-6">
             <Figure
               label="Figure 1"
               title={figures.share.title}
@@ -426,11 +424,9 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
 
       {/* 6. What we found */}
       <section className="py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="text-center">
-            <h2 className={h2}>What we found</h2>
-          </div>
-          <ol className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h2 className={h2}>What we found</h2>
+          <ol className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {article.findings.map((f, i) => (
               <li
                 key={f.title}
@@ -459,7 +455,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
           </ol>
 
           {/* 7. What this means */}
-          <aside className="mt-12 grid grid-cols-1 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <aside className="mt-16 grid grid-cols-1 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className="bg-gradient-brand flex flex-col justify-center gap-y-4 p-8 sm:p-10">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-white/15">
                 <LightBulbIcon
@@ -479,7 +475,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
       </section>
 
       {/* 8. CTA */}
-      <section className="bg-gradient-brand relative isolate overflow-hidden py-14 sm:py-16">
+      <section className="bg-gradient-brand relative isolate overflow-hidden py-14 sm:py-20">
         <div
           aria-hidden="true"
           className="absolute -top-24 -left-24 -z-10 h-80 w-80 rounded-full bg-amber-300/15 blur-3xl"

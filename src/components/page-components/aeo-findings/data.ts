@@ -132,7 +132,7 @@ const whichContentGetsCited: AeoArticle = {
       { value: '13', label: 'Weeks of tracking' },
       {
         value: '30,876',
-        label: 'Citations logged (every source, every answer)',
+        label: 'Citations logged',
       },
       { value: '2,999', label: 'Websites cited' },
     ],
