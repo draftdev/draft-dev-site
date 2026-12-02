@@ -8,6 +8,7 @@ import {
 import dayjs from 'dayjs'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import HeadlineGrids from './charts/headline-grids'
 import ShareBars from './charts/share-bars'
 import StripPlot from './charts/strip-plot'
 import TotalVsMedian from './charts/total-vs-median'
@@ -53,6 +54,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
     citations: article.pages.reduce((n, p) => n + p.citations, 0),
   }
   const { figures, versus } = article
+  const headlineRow = rows.find((r) => r.stage === article.headlineStage)!
   const groupPages = rows.find((r) => r.stage === versus.groupStage)!.list
 
   return (
@@ -179,23 +181,28 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
               aria-hidden="true"
               className="absolute -top-24 -right-24 -z-10 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl"
             />
-            <p className="flex items-start gap-x-2 text-sm text-white/75">
-              <CircleStackIcon
-                aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0"
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+              <div>
+                <span className="rounded-full bg-amber-400 px-3 py-1 text-sm font-semibold text-gray-900">
+                  The headline finding
+                </span>
+                <h2 className="font-code mt-6 text-2xl leading-snug font-semibold text-balance text-white sm:text-3xl">
+                  {article.headline}
+                </h2>
+                <p className="mt-6 flex items-start gap-x-2 border-t border-white/15 pt-5 text-sm text-white/75">
+                  <CircleStackIcon
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0"
+                  />
+                  {article.dataLine}
+                </p>
+              </div>
+              <HeadlineGrids
+                stageName={stages[headlineRow.stage].name}
+                pagesLit={headlineRow.pages}
+                pagesTotal={totals.pages}
+                share={headlineRow.citationShare}
               />
-              {article.dataLine}
-            </p>
-            <div className="mt-8 grid grid-cols-1 items-center gap-6 md:grid-cols-[auto_1fr] md:gap-10">
-              <p
-                aria-hidden="true"
-                className="font-code text-7xl leading-none font-semibold text-amber-300 sm:text-8xl"
-              >
-                {article.headlineValue}
-              </p>
-              <h2 className="font-code text-2xl leading-snug font-semibold text-balance text-white sm:text-3xl">
-                {article.headline}
-              </h2>
             </div>
           </div>
 

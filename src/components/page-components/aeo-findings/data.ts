@@ -32,8 +32,8 @@ export type AeoArticle = {
   // Short source line printed under every figure
   source: string
   headline: string
-  // The big number shown beside the headline
-  headlineValue: string
+  // The stage the headline is about, drawn as grids beside it
+  headlineStage: StageKey
   // Each figure's title states its takeaway; `note` explains how to read it
   figures: Record<
     'share' | 'versus' | 'median' | 'strip' | 'table',
@@ -106,11 +106,11 @@ const whichContentGetsCited: AeoArticle = {
   source: 'Source: Scrunch, 31 Aug to 29 Nov 2026. Draft.dev blog pages.',
   headline:
     'Middle-of-funnel pages earned 61% of our AI citations, from just 7 of the 27 cited pages.',
-  headlineValue: '61%',
+  headlineStage: 'middle',
   figures: {
     share: {
       title: '26% of pages earned 61% of citations',
-      note: 'The middle of funnel is a quarter of the pages cited, but earns most of the citations.',
+      note: 'For each stage, its share of the pages cited (light bar) next to its share of the citations (solid bar).',
     },
     versus: {
       title: '1 comparison page out-earned 16 thought-leadership pages',
