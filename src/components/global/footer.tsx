@@ -39,36 +39,45 @@ function CallToAction() {
 
 // Footer link columns: service landing pages first, then navigation
 const sitemap = [
-  // Content services first, then marketing, with the same labels as the nav
+  // Same labels as the nav. Two columns of six, read top to bottom.
   {
     title: 'DevTool Services',
     split: true,
     links: [
       { name: 'Content Strategy', href: '/content-strategy-services' },
       { name: 'Content Production', href: '/content-production' },
-      { name: 'Content Distribution', href: '/content-distribution' },
+      {
+        name: 'Technical Documentation',
+        href: '/technical-documentation-for-devtools',
+      },
       {
         name: 'Search Engine Optimization',
         href: '/seo-services-for-devtools',
       },
       {
-        name: 'Generative Engine Optimization',
+        name: 'Answer Engine Optimization',
         href: '/aeo-geo-services-for-devtools',
       },
-      { name: 'Video Marketing', href: '/video-marketing-for-devtools' },
-      { name: 'Pay-Per-Click Advertising', href: '/ppc-for-devtools' },
-      { name: 'Reddit Marketing', href: '/reddit-marketing-for-devtools' },
+      { name: 'Content Distribution', href: '/content-distribution' },
       {
         name: 'Influencer Distribution',
         href: '/influencer-distribution-for-devtools',
       },
+      {
+        name: 'Developer Newsletters',
+        href: '/newsletter-services-for-devtools',
+      },
+      { name: 'Reddit Marketing', href: '/reddit-marketing-for-devtools' },
+      { name: 'Video Marketing', href: '/video-marketing-for-devtools' },
       { name: 'Paid Sponsorships', href: '/paid-sponsorships-for-devtools' },
+      { name: 'Pay-Per-Click Advertising', href: '/ppc-for-devtools' },
     ],
   },
   {
     title: 'Resources',
     links: [
       { name: 'Blog', href: '/learn' },
+      { name: 'AEO Findings', href: '/aeo-geo-for-devtools' },
       { name: 'Guides and Templates', href: '/resources' },
       { name: 'Newsletter', href: '/newsletter' },
       { name: 'For Marketers', href: '/for-marketers' },
@@ -107,7 +116,7 @@ function Sitemap() {
       {sitemap.map((column) => (
         <div
           key={column.title}
-          // The services list runs in two lists of five under one heading
+          // The services list runs in two lists of six under one heading
           className={clsx('split' in column && 'col-span-2')}
         >
           <h3 className="font-code text-base/6 font-semibold text-white">
@@ -117,7 +126,7 @@ function Sitemap() {
             className={clsx(
               'mt-4 text-[15px]/6 xl:whitespace-nowrap',
               'split' in column
-                ? 'space-y-2.5 sm:grid sm:grid-flow-col sm:grid-rows-5 sm:space-y-0 sm:gap-x-8 sm:gap-y-2.5'
+                ? 'space-y-2.5 sm:grid sm:grid-flow-col sm:grid-rows-6 sm:space-y-0 sm:gap-x-8 sm:gap-y-2.5'
                 : 'space-y-2.5',
             )}
           >
@@ -144,7 +153,7 @@ function NewsletterSignup() {
     <div className="flex w-full flex-col gap-4 rounded-2xl bg-white/10 px-6 py-5 ring-1 ring-white/20 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:max-w-2xl">
       <div>
         <h3 className="font-code text-base font-semibold text-white">
-          Get our monthly newsletter
+          Get our weekly newsletter
         </h3>
         <p className="mt-1 text-[15px]/6 text-white/75">
           Resources, tips and case studies to help you reach developers. Join

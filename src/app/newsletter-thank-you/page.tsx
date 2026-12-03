@@ -23,7 +23,7 @@ export default function ThankYou() {
         <div className="my-16 bg-white px-6 py-32 lg:px-8">
           <div className="mx-auto max-w-4xl text-base leading-7">
             <h1 className="header-gradient mt-2 text-center text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              Thank you for subscribing to our monthly newsletter!
+              Thank you for subscribing to our weekly newsletter!
             </h1>
             <div className="mx-auto my-6 max-w-2xl text-center">
               <p>

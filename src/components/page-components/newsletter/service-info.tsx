@@ -10,7 +10,7 @@ const ServiceInfo = () => {
           </h1>
           <h3 className="paragraph-dark">
             Resources, tips, and case studies to help you reach developers.
-            Delivered to your inbox every month.
+            Delivered to your inbox every week.
           </h3>
           <FormNewsletter />
         </div>

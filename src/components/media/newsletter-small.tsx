@@ -17,7 +17,7 @@ export default function NewsletterSmall() {
                 <div className="mt-6 text-base text-white/90">
                   Join over 3,000 subscribers and get our resources, tips, and
                   case studies to help you reach developers. Delivered to your
-                  inbox every month.
+                  inbox every week.
                 </div>
 
                 <div className="mt-6">

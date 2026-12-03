@@ -177,7 +177,7 @@ export default function NewsletterServices() {
           summary="Our own newsletter covers technical content, AI search and developer marketing news for DevRel and developer marketing teams. Yours follows the same format, built around your niche and your brand."
           stats={[
             { value: '30%', label: 'Average open rate' },
-            { value: '8,500+', label: 'Sends' },
+            { value: '8,500+', label: 'Total emails sent' },
           ]}
           href="/newsletter"
           ctaText="See our newsletter"
