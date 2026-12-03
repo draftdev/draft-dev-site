@@ -139,7 +139,7 @@ export const servicesPromos: Promo[] = [
     label: 'Case study',
     title: 'How a developer API platform won 72% of its AI citations',
     href: '/case-studies/developer-api-platform',
-    image: '/site/med-portrait/developers_draft_dev.jpg',
+    image: '/draft/og/case_studies_og_draft_dev.jpg',
   },
 ]
 
