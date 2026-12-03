@@ -79,11 +79,6 @@ export const serviceSteps: ServiceStep[] = [
     tagline: 'Get in front of developers',
     items: [
       {
-        name: 'Content Distribution',
-        href: '/content-distribution',
-        description: 'Every piece shared where developers are',
-      },
-      {
         name: 'Influencer Distribution',
         href: '/influencer-distribution-for-devtools',
         description: 'Developers who share your content',
@@ -92,6 +87,11 @@ export const serviceSteps: ServiceStep[] = [
         name: 'Reddit Marketing',
         href: '/reddit-marketing-for-devtools',
         description: 'Join the conversations developers trust',
+      },
+      {
+        name: 'Developer Newsletters',
+        href: '/newsletter-services-for-devtools',
+        description: 'News roundups that keep you top of mind',
       },
       {
         name: 'Paid Sponsorships',
@@ -118,11 +118,30 @@ export const serviceSteps: ServiceStep[] = [
   },
 ]
 
-// Shown at the bottom of the Services menu
-export const servicesPromo = {
-  text: 'See how a developer API platform won 72% of its AI citations',
-  href: '/case-studies/developer-api-platform',
+// Shown at the bottom of the Services menu, side by side, each with a small
+// image. Same shape for both so the bar stays balanced.
+export type Promo = {
+  label: string
+  title: string
+  href: string
+  image: string
 }
+
+export const servicesPromos: Promo[] = [
+  {
+    label: 'Report',
+    title: '2026 Developer Marketing Survey',
+    href: '/2026-developer-marketing-survey',
+    image:
+      '/site/med-landscape/2026_developer_marketing_survey_og_draftdev.jpg',
+  },
+  {
+    label: 'Case study',
+    title: 'How a developer API platform won 72% of its AI citations',
+    href: '/case-studies/developer-api-platform',
+    image: '/site/med-portrait/developers_draft_dev.jpg',
+  },
+]
 
 export const callHref = '/call'
 export const caseStudiesHref = '/case-studies'

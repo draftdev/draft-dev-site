@@ -7,11 +7,12 @@ import {
   PopoverPanel,
 } from '@headlessui/react'
 import { ArrowRightIcon, ChevronDownIcon } from '@heroicons/react/20/solid'
+import Image from 'next/image'
 import { Link } from '../link'
 import {
   callHref,
   serviceSteps,
-  servicesPromo,
+  servicesPromos,
   type NavItem,
 } from './nav-config'
 
@@ -46,7 +47,8 @@ const ItemLink = ({
   )
 
 // Services: the full flow in one panel, plan → create → get found →
-// distribute → convert, with a case study and the call button at the bottom
+// distribute → convert, with the survey, a case study and the call button at
+// the bottom
 export function ServicesMenu() {
   return (
     <Popover className="group">
@@ -57,9 +59,9 @@ export function ServicesMenu() {
 
       <PopoverPanel
         transition
-        className="absolute inset-x-0 top-full z-50 border-t border-black/5 bg-white shadow-xl transition duration-150 data-closed:-translate-y-1 data-closed:opacity-0"
+        className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-black/5 bg-white shadow-xl transition duration-150 data-closed:-translate-y-1 data-closed:opacity-0"
       >
-        <div className="mx-auto max-w-7xl px-6 py-8 lg:px-8">
+        <div className="mx-auto max-w-7xl px-6 py-6 lg:px-8">
           <ol className="grid grid-cols-5 gap-x-6 xl:gap-x-8">
             {serviceSteps.map((step, i) => (
               <li key={step.name}>
@@ -77,7 +79,7 @@ export function ServicesMenu() {
                     <li key={item.href}>
                       <ItemLink
                         item={item}
-                        className="-mx-2 block rounded-lg px-2 py-2 transition hover:bg-[#f4f1f8]"
+                        className="-mx-2 block rounded-lg px-2 py-1.5 transition hover:bg-[#f4f1f8]"
                       >
                         <span className="block text-sm font-semibold text-gray-900">
                           {item.name}
@@ -94,19 +96,37 @@ export function ServicesMenu() {
           </ol>
         </div>
 
+        {/* Bottom bar: 2 promos with small images, then the call button */}
         <div className="border-t border-black/5 bg-[#f8f7fb]">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 px-6 py-4 lg:px-8">
-            <CloseButton
-              as={Link}
-              href={servicesPromo.href}
-              className="group/promo text-primary inline-flex items-center gap-x-1.5 text-sm font-semibold hover:text-gray-900"
-            >
-              {servicesPromo.text}
-              <ArrowRightIcon
-                aria-hidden="true"
-                className="size-4 transition group-hover/promo:translate-x-0.5"
-              />
-            </CloseButton>
+          <div className="mx-auto grid max-w-7xl grid-cols-[1fr_1fr_auto] items-center gap-x-6 px-6 py-4 lg:px-8">
+            {servicesPromos.map((promo) => (
+              <CloseButton
+                key={promo.href}
+                as={Link}
+                href={promo.href}
+                className="group/promo -mx-2 flex items-center gap-x-4 rounded-lg p-2 transition hover:bg-white"
+              >
+                <Image
+                  src={promo.image}
+                  alt=""
+                  width={96}
+                  height={54}
+                  className="aspect-video w-24 shrink-0 rounded-md object-cover ring-1 ring-black/5"
+                />
+                <span className="min-w-0">
+                  <span className="font-code text-primary block text-xs font-semibold">
+                    {promo.label}
+                  </span>
+                  <span className="mt-0.5 flex items-center gap-x-1.5 text-sm font-semibold text-gray-900">
+                    {promo.title}
+                    <ArrowRightIcon
+                      aria-hidden="true"
+                      className="text-primary size-4 shrink-0 transition group-hover/promo:translate-x-0.5"
+                    />
+                  </span>
+                </span>
+              </CloseButton>
+            ))}
             <CloseButton
               as={Link}
               href={callHref}

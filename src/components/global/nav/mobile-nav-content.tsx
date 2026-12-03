@@ -1,6 +1,7 @@
 'use client'
 
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React, { memo, useCallback } from 'react'
 import { Link } from '../link'
@@ -9,6 +10,7 @@ import {
   caseStudiesHref,
   menus,
   serviceSteps,
+  servicesPromos,
   type NavItem,
 } from './nav-config'
 
@@ -86,6 +88,34 @@ function MobileNavContent({ onNavigate }: { onNavigate?: () => void }) {
               </div>
             </details>
           ))}
+
+          {/* Same 2 promos as the desktop menu, with small images */}
+          <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
+            {servicesPromos.map((promo) => (
+              <Link
+                key={promo.href}
+                href={promo.href}
+                className="flex items-center gap-x-3 rounded-md p-2 hover:bg-[#f4f1f8]"
+                onClick={(e) => go(e, promo.href)}
+              >
+                <Image
+                  src={promo.image}
+                  alt=""
+                  width={80}
+                  height={45}
+                  className="aspect-video w-20 shrink-0 rounded-md object-cover ring-1 ring-black/5"
+                />
+                <span className="min-w-0">
+                  <span className="font-code text-primary block text-xs font-semibold">
+                    {promo.label}
+                  </span>
+                  <span className="block text-sm font-semibold text-gray-900">
+                    {promo.title}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </details>
 
