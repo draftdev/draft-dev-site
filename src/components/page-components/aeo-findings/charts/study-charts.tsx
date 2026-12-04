@@ -30,40 +30,23 @@ const LABEL = 'text-sm font-semibold text-gray-700'
 // Light bars get a hairline so they hold their edge on the tinted card
 const EDGE = 'ring-1 ring-[#5e5285]/10 ring-inset'
 
-// The frame every chart sits in, in the site card style: a brand-gradient
-// header with the figure label, title and subtitle, the chart on white, then
-// the source and the draft.dev mark on a lavender footer
+// The frame every chart sits in: a plain white card with a short title,
+// the chart, and the source underneath
 export const ChartCard = ({
-  label,
   title,
-  subtitle,
   children,
   footer = SOURCE,
 }: {
-  label: string
   title: string
-  subtitle: string
   children: ReactNode
   footer?: string
 }) => (
-  <figure className="my-12 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10 lg:-mx-12">
-    <div className="bg-gradient-brand relative isolate overflow-hidden px-6 py-6 sm:px-10 sm:py-7">
-      <div
-        aria-hidden="true"
-        className="absolute -top-16 -right-16 -z-10 h-48 w-48 rounded-full bg-amber-300/20 blur-2xl"
-      />
-      <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white ring-1 ring-white/20">
-        {label}
-      </span>
-      <p className="font-code mt-3 text-xl font-semibold text-balance text-white sm:text-2xl">
-        {title}
-      </p>
-      <p className="mt-1.5 text-sm text-white/80 sm:text-base">{subtitle}</p>
-    </div>
-    <div className="px-6 py-8 sm:px-10">{children}</div>
-    <figcaption className="flex items-center justify-between gap-x-4 border-t border-[#5e5285]/10 bg-[#f8f6fb] px-6 py-3 sm:px-10">
+  <figure className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-[#5e5285]/10 sm:p-8">
+    <p className="font-code text-lg font-semibold text-gray-900">{title}</p>
+    <div className="mt-6">{children}</div>
+    <figcaption className="mt-8 flex items-center justify-between gap-x-4 border-t border-gray-100 pt-4">
       <span className="text-xs text-gray-500">{footer}</span>
-      <span className="font-code text-primary shrink-0 text-sm font-semibold">
+      <span className="font-code text-primary shrink-0 text-xs font-semibold">
         draft.dev
       </span>
     </figcaption>
@@ -318,55 +301,40 @@ const framework = [
 ]
 
 export const FrameworkCards = () => (
-  <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+  <ol className="space-y-3">
     {framework.map((f) => {
       const on = f.color === PURPLE
       return (
         <li
           key={f.stage}
-          className={`flex flex-col rounded-xl p-5 ${
-            on
-              ? 'bg-[#544b84] text-white shadow-md'
-              : 'bg-[#f8f6fb] ring-1 ring-[#5e5285]/10'
+          className={`rounded-xl px-5 py-4 ${
+            on ? 'bg-[#544b84]' : 'bg-[#f8f6fb] ring-1 ring-[#5e5285]/10'
           }`}
         >
-          <p className="flex items-center gap-x-2">
-            <span
-              aria-hidden="true"
-              className={`size-3 shrink-0 rounded-sm ${on ? 'ring-1 ring-white/60' : EDGE}`}
-              style={{ backgroundColor: f.color }}
-            />
-            <span
-              className={`text-xs font-semibold tracking-wide uppercase ${
-                on ? 'text-amber-300' : 'text-secondary'
-              }`}
-            >
-              {f.stage}
-            </span>
+          <p
+            className={`text-xs font-semibold ${on ? 'text-amber-300' : 'text-secondary'}`}
+          >
+            {f.stage}
           </p>
           <p
-            className={`font-code mt-3 text-lg font-semibold ${
+            className={`font-code mt-1 text-base font-semibold ${
               on ? 'text-white' : 'text-gray-900'
             }`}
           >
             {f.name}
-          </p>
-          <p
-            className={`mt-1 mb-4 text-sm ${on ? 'text-white/85' : 'text-gray-600'}`}
-          >
-            {f.content}
-          </p>
-          <p
-            className={`mt-auto border-t pt-3 text-sm ${
-              on
-                ? 'border-white/20 text-white/85'
-                : 'border-gray-200 text-gray-600'
-            }`}
-          >
-            <span className={on ? 'text-white/60' : 'text-gray-500'}>
-              Example:{' '}
+            <span
+              className={`font-sans text-sm font-normal ${
+                on ? 'text-white/80' : 'text-gray-600'
+              }`}
+            >
+              {' '}
+              · {f.content}
             </span>
-            &ldquo;{f.example}&rdquo;
+          </p>
+          <p
+            className={`mt-1 text-sm ${on ? 'text-white/70' : 'text-gray-500'}`}
+          >
+            e.g. &ldquo;{f.example}&rdquo;
           </p>
         </li>
       )
