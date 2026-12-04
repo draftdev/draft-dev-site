@@ -203,14 +203,6 @@ const assistants = [
   { name: 'Perplexity', pct: 56, of: '126 of 225 citations' },
 ]
 
-const Half = () => (
-  <span
-    aria-hidden="true"
-    className="absolute -inset-y-1.5 border-l border-dashed border-gray-500"
-    style={{ left: `${50 * TRACK}%` }}
-  />
-)
-
 export const AssistantShare = () => (
   <div>
     <ul className="space-y-6">
@@ -221,7 +213,6 @@ export const AssistantShare = () => (
         >
           <p className={LABEL}>{a.name}</p>
           <div className="relative mt-2 flex items-center gap-x-3">
-            <Half />
             <div
               className={`aeo-reveal-x shrink-0 rounded-r-md ${BAR}`}
               style={{
@@ -236,22 +227,7 @@ export const AssistantShare = () => (
           </div>
         </li>
       ))}
-      <li>
-        <p className={LABEL}>Claude</p>
-        <p
-          className={`mt-2 flex w-full items-center rounded-md border border-dashed border-gray-400 px-4 text-sm text-gray-600 sm:w-[72%] ${BAR}`}
-        >
-          No web sources cited in 1,700 answers
-        </p>
-      </li>
     </ul>
-    <p className="mt-6 flex items-center gap-x-2 text-xs text-gray-500 sm:text-sm">
-      <span
-        aria-hidden="true"
-        className="h-4 border-l border-dashed border-gray-500"
-      />
-      Dashed line marks 50%
-    </p>
   </div>
 )
 

@@ -1,4 +1,5 @@
 import BookCall from '@/components/page-components/service-landing/book-call'
+import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import dayjs from 'dayjs'
 import Link from 'next/link'
@@ -52,6 +53,46 @@ const keyFindings = [
   },
 ]
 
+// Example comparison pages a devtool or AI platform could publish,
+// one per format, shown in the hero
+const examples = [
+  {
+    type: 'Listicle',
+    url: 'yourcompany.com/blog/best-vector-databases',
+    title: 'Best Vector Databases for RAG Apps in 2026',
+    line: '7 options tested on latency, cost and filtering',
+  },
+  {
+    type: 'X vs Y',
+    url: 'yourcompany.com/blog/serverless-vs-containers',
+    title: 'Serverless vs Containers for AI Inference',
+    line: 'Cold starts, GPU access and cost per request',
+  },
+  {
+    type: 'Roundup',
+    url: 'yourcompany.com/blog/llm-observability-tools',
+    title: 'LLM Observability Tools Compared',
+    line: 'Tracing, evals and pricing side by side',
+  },
+]
+
+// Example shortlisting questions a devtool or AI platform's buyers ask,
+// each with the comparison page format that answers it
+const buyerQuestions = [
+  {
+    q: 'What is the best vector database for a RAG app?',
+    format: 'Listicle',
+  },
+  {
+    q: 'Serverless or containers for AI inference?',
+    format: 'X vs Y',
+  },
+  {
+    q: 'Which LLM observability tools support OpenTelemetry?',
+    format: 'Roundup',
+  },
+]
+
 const Note = ({ children }: { children: ReactNode }) => (
   <p className="border-l-2 border-[#544b84] pl-4 text-base leading-7 text-gray-600">
     {children}
@@ -96,7 +137,7 @@ const Finding = ({
           {insight}
         </p>
       </div>
-      {chart}
+      <div className="lg:sticky lg:top-28">{chart}</div>
     </div>
   </section>
 )
@@ -111,28 +152,64 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
         className="absolute -top-32 -right-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/20 blur-3xl"
       />
       <div className={`${WRAP} pt-12 pb-12 sm:pt-16 sm:pb-16`}>
-        <div className="max-w-4xl">
-          <Link
-            href="/aeo-findings"
-            className="text-sm font-semibold text-amber-300 hover:text-amber-200"
-          >
-            AEO Findings
-          </Link>
-          <h1 className="font-code mt-4 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
-            {article.h1}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/90">
-            Between 31 August and 29 November 2026, we asked ChatGPT,
-            Perplexity, Google AI Overviews and Claude the same 71 buyer
-            questions about developer marketing, then sorted every page they
-            cited by funnel stage.
-          </p>
-          <p className="mt-6 text-sm text-white/70">
-            By Draft.dev ·{' '}
-            <time dateTime={article.datePublished}>
-              {dayjs(article.datePublished).format('MMMM D, YYYY')}
-            </time>
-          </p>
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Link
+              href="/aeo-findings"
+              className="text-sm font-semibold text-amber-300 hover:text-amber-200"
+            >
+              AEO Findings
+            </Link>
+            <h1 className="font-code mt-4 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
+              {article.h1}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg text-white/90">
+              Between 31 August and 29 November 2026, we asked ChatGPT,
+              Perplexity, Google AI Overviews and Claude the same 71 buyer
+              questions about developer marketing, then sorted every page they
+              cited by funnel stage.
+            </p>
+            <p className="mt-6 text-sm text-white/70">
+              By Draft.dev ·{' '}
+              <time dateTime={article.datePublished}>
+                {dayjs(article.datePublished).format('MMMM D, YYYY')}
+              </time>
+            </p>
+          </div>
+          <figure>
+            <div className="space-y-4">
+              {examples.map((e) => (
+                <div
+                  key={e.url}
+                  className="overflow-hidden rounded-xl bg-white shadow-2xl ring-1 shadow-black/25 ring-white/20"
+                >
+                  <div className="flex items-center gap-x-3 border-b border-gray-100 bg-gray-50 px-4 py-2.5">
+                    <span aria-hidden="true" className="flex gap-x-1.5">
+                      <span className="size-2.5 rounded-full bg-gray-300" />
+                      <span className="size-2.5 rounded-full bg-gray-300" />
+                      <span className="size-2.5 rounded-full bg-gray-300" />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate rounded-md bg-white px-3 py-1 text-xs text-gray-500 ring-1 ring-gray-200">
+                      {e.url}
+                    </span>
+                    <span className="shrink-0 rounded-full bg-amber-300 px-2.5 py-0.5 text-xs font-semibold text-gray-900">
+                      {e.type}
+                    </span>
+                  </div>
+                  <div className="px-5 py-4">
+                    <p className="font-code text-lg leading-snug font-semibold text-gray-900 sm:text-xl">
+                      {e.title}
+                    </p>
+                    <p className="mt-1 text-sm text-gray-500">{e.line}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <figcaption className="mt-4 text-sm text-white/75">
+              The kind of comparison pages AI cites, written for a devtool or AI
+              platform.
+            </figcaption>
+          </figure>
         </div>
         <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-4">
           {facts.map((f) => (
@@ -269,27 +346,23 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
       </p>
       <div className="rounded-xl bg-white p-5 ring-1 ring-[#5e5285]/10">
         <p className="text-sm font-semibold text-gray-900">
-          Questions that cited comparison pages most
+          Shortlisting questions a devtool or AI platform&rsquo;s buyers ask
         </p>
         <p className="mt-0.5 text-sm text-gray-500">
-          With the number of AI answers that cited one
+          With the comparison page that answers each
         </p>
         <ul className="mt-3 divide-y divide-gray-100">
-          {article.questions
-            .find((g) => g.stage === 'middle')!
-            .top.map((t) => (
-              <li
-                key={t.q}
-                className="flex items-baseline justify-between gap-x-4 py-2.5 text-base leading-6"
-              >
-                <span className="text-gray-700">
-                  &ldquo;{t.q.trim()}&rdquo;
-                </span>
-                <span className="font-code text-primary shrink-0 text-sm font-semibold">
-                  {t.answers} answers
-                </span>
-              </li>
-            ))}
+          {buyerQuestions.map((t) => (
+            <li
+              key={t.q}
+              className="flex items-baseline justify-between gap-x-4 py-2.5 text-base leading-6"
+            >
+              <span className="text-gray-700">&ldquo;{t.q}&rdquo;</span>
+              <span className="shrink-0 rounded-full bg-[#f4f1f8] px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-[#544b84]">
+                {t.format}
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
     </Finding>
@@ -410,13 +483,31 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
             </li>
           ))}
         </ul>
-        <div className="mt-12 flex flex-col gap-5 border-t border-white/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xl text-white">
-            Want to know which of your pages AI cites?
-          </p>
+        <div className="relative isolate mt-12 flex flex-col gap-6 overflow-hidden rounded-3xl bg-white p-6 shadow-2xl ring-1 shadow-black/20 ring-white/30 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:p-10">
+          <div
+            aria-hidden="true"
+            className="absolute -right-16 -bottom-20 -z-10 h-56 w-56 rounded-full bg-amber-200/40 blur-3xl"
+          />
+          <div className="flex items-start gap-x-5">
+            <span className="bg-gradient-brand flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-md">
+              <MagnifyingGlassIcon
+                aria-hidden="true"
+                className="size-6 text-amber-300"
+              />
+            </span>
+            <div>
+              <p className="font-code text-xl font-semibold text-gray-900 sm:text-2xl">
+                Want to know which of your pages AI cites?
+              </p>
+              <p className="mt-2 text-base text-gray-600">
+                We&rsquo;ll map your buyer questions, track the citations and
+                show where comparison pages would win.
+              </p>
+            </div>
+          </div>
           <a
             href="#book-a-call"
-            className="shrink-0 self-start rounded-md bg-amber-400 px-6 py-3.5 text-base font-semibold text-gray-900 shadow-lg shadow-black/20 transition hover:bg-amber-300 sm:self-auto"
+            className="shrink-0 self-start rounded-md bg-amber-400 px-6 py-3.5 text-base font-semibold text-gray-900 shadow-lg shadow-amber-900/20 transition hover:bg-amber-300 sm:self-auto"
           >
             Book a Discovery Call
           </a>
