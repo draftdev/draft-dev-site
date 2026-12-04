@@ -78,10 +78,10 @@ const Finding = ({
 }) => (
   <section
     id={id}
-    className={`scroll-mt-24 py-16 sm:py-20 ${tinted ? 'bg-[#f8f6fb]' : ''}`}
+    className={`scroll-mt-24 py-14 sm:py-16 ${tinted ? 'bg-[#f8f6fb]' : ''}`}
   >
     <div
-      className={`${WRAP} grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16`}
+      className={`${WRAP} grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16`}
     >
       <div>
         <p className="text-secondary text-sm font-semibold">Finding {n}</p>
@@ -104,16 +104,14 @@ const Finding = ({
 const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
   <article>
     <ChartMotion />
-    {/* Hero: what we did on the left, the size of the study on the right */}
+    {/* Hero: what we did, then the size of the study in one row */}
     <header className="bg-gradient-brand relative isolate overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute -top-32 -right-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/20 blur-3xl"
       />
-      <div
-        className={`${WRAP} grid grid-cols-1 items-center gap-10 pt-12 pb-14 sm:pt-16 sm:pb-20 lg:grid-cols-[1.4fr_1fr] lg:gap-16`}
-      >
-        <div>
+      <div className={`${WRAP} pt-12 pb-12 sm:pt-16 sm:pb-16`}>
+        <div className="max-w-4xl">
           <Link
             href="/aeo-findings"
             className="text-sm font-semibold text-amber-300 hover:text-amber-200"
@@ -136,13 +134,12 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
             </time>
           </p>
         </div>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 ring-1 ring-white/15">
+        <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-4">
           {facts.map((f) => (
-            <div
-              key={f.label}
-              className="flex flex-col-reverse bg-[#5a4f86]/60 px-6 py-6"
-            >
-              <dt className="mt-1 text-sm text-white/80">{f.label}</dt>
+            <div key={f.label} className="flex flex-col-reverse">
+              <dt className="mt-1 text-sm text-white/80 sm:text-base">
+                {f.label}
+              </dt>
               <dd className="font-code text-3xl font-semibold text-amber-300 sm:text-4xl">
                 {f.value}
               </dd>
@@ -158,16 +155,20 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
         <h2 id="summary" className="text-sm font-semibold text-gray-500">
           What we found
         </h2>
-        <ul className="mt-5 grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
-          {keyFindings.map((k) => (
+        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {keyFindings.map((k, i) => (
             <li key={k.id}>
-              <a href={`#${k.id}`} className="group block">
-                <span className="font-code text-primary block text-3xl font-semibold sm:text-4xl">
+              <a
+                href={`#${k.id}`}
+                className="flex h-full flex-col rounded-2xl bg-[#f8f6fb] p-5 ring-1 ring-[#5e5285]/10 transition hover:ring-[#544b84]/40"
+              >
+                <span className="text-secondary text-xs font-semibold">
+                  Finding {i + 1}
+                </span>
+                <span className="font-code text-primary mt-2 text-3xl font-semibold">
                   {k.value}
                 </span>
-                <span className="mt-1 block text-base text-gray-600 group-hover:text-gray-900">
-                  {k.text}
-                </span>
+                <span className="mt-1 text-base text-gray-600">{k.text}</span>
               </a>
             </li>
           ))}
@@ -193,8 +194,8 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
       </p>
       <p>
         Thought leadership was the opposite: 59% of the pages, but only 30% of
-        the citations. All of them answered the same questions in the same
-        assistants, so the type of page made the difference.
+        the citations. All three types were cited for the same questions, in the
+        same assistants, so the type of page made the difference.
       </p>
     </Finding>
 
@@ -216,9 +217,9 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
         times.
       </p>
       <p>
-        The other six comparison pages averaged about 5 citations each. AI cites
-        the best answer to a question, not just any answer, so one strong page
-        beats many average ones.
+        The other six comparison pages averaged about 5 citations each. To win,
+        a comparison page has to be the best answer to the question, not just
+        one of the answers.
       </p>
     </Finding>
 
@@ -235,9 +236,9 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
     >
       <p>
         Every assistant that cited sources sent at least half its citations to
-        comparison pages. ChatGPT went furthest, and it was also the most
-        selective: it cited only 8 pages, against 19 for Perplexity and 17 for
-        Google AI Overviews.
+        comparison pages. ChatGPT went furthest, at 81%, and it was also the
+        most selective: it cited only 8 pages, against 19 for Perplexity and 17
+        for Google AI Overviews.
       </p>
       <Note>
         Claude cited no web sources in 1,700 answers. That likely reflects how
@@ -270,6 +271,9 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
         <p className="text-sm font-semibold text-gray-900">
           Questions that cited comparison pages most
         </p>
+        <p className="mt-0.5 text-sm text-gray-500">
+          With the number of AI answers that cited one
+        </p>
         <ul className="mt-3 divide-y divide-gray-100">
           {article.questions
             .find((g) => g.stage === 'middle')!
@@ -291,7 +295,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
     </Finding>
 
     {/* How to check your own pages */}
-    <section id="how-to-check" className="scroll-mt-24 py-16 sm:py-20">
+    <section id="how-to-check" className="scroll-mt-24 py-14 sm:py-16">
       <div className={WRAP}>
         <p className="text-secondary text-sm font-semibold">How to</p>
         <h2 className="font-code mt-2 text-2xl font-semibold text-gray-900 sm:text-3xl">
@@ -344,10 +348,10 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
     {/* Methodology */}
     <section
       id="methodology"
-      className="scroll-mt-24 bg-[#f8f6fb] py-16 sm:py-20"
+      className="scroll-mt-24 bg-[#f8f6fb] py-14 sm:py-16"
     >
       <div
-        className={`${WRAP} grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16`}
+        className={`${WRAP} grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16`}
       >
         <div>
           <p className="text-secondary text-sm font-semibold">Methodology</p>
@@ -378,7 +382,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
     </section>
 
     {/* Takeaways and call to action */}
-    <section className="bg-gradient-brand relative isolate overflow-hidden py-16 sm:py-20">
+    <section className="bg-gradient-brand relative isolate overflow-hidden py-14 sm:py-16">
       <div
         aria-hidden="true"
         className="absolute -top-24 -left-24 -z-10 h-80 w-80 rounded-full bg-amber-300/15 blur-3xl"

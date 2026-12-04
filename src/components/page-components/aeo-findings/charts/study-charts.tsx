@@ -20,8 +20,7 @@ export const TYPES = {
   bottom: 'Tutorials',
 }
 
-export const SOURCE =
-  'Source: Scrunch data, 71 buyer questions and 6,559 AI answers, 31 Aug to 29 Nov 2026'
+export const SOURCE = 'Source: Scrunch, 31 Aug to 29 Nov 2026'
 
 const BAR = 'h-12 sm:h-14'
 
