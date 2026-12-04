@@ -1,4 +1,5 @@
 import BookCall from '@/components/page-components/service-landing/book-call'
+import { LightBulbIcon } from '@heroicons/react/24/outline'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import dayjs from 'dayjs'
 import Link from 'next/link'
@@ -13,20 +14,13 @@ import {
 } from './charts/study-charts'
 import type { AeoArticle } from './data'
 
-// A research article in the format of data-study blogs: a narrow reading
-// column, one H2 per finding with its chart, sidenotes for the working,
-// then methodology, final thoughts and takeaways. A sticky contents list
-// sits beside the column on large screens.
+// AEO Findings article in the Draft.dev style: a centered brand-gradient
+// hero, one centered reading column, numbered findings each with a figure,
+// sidenote cards, then method, takeaways and the call to action. Figures
+// break out of the column by the same amount on both sides (lg:-mx-12), so
+// the page stays symmetric.
 
-const toc = [
-  { id: 'citations-by-stage', label: 'Comparison pages earn 61%' },
-  { id: 'one-page', label: 'One page earned 55%' },
-  { id: 'by-assistant', label: 'ChatGPT sends 81%' },
-  { id: 'by-question', label: 'Half of all buyer questions' },
-  { id: 'how-to-check', label: 'Find which pages AI cites' },
-  { id: 'methodology', label: 'Methodology' },
-  { id: 'final-thoughts', label: 'Final thoughts' },
-]
+const COLUMN = 'mx-auto max-w-3xl px-6 lg:px-8'
 
 const facts = [
   { value: '6,559', label: 'AI answers' },
@@ -35,19 +29,47 @@ const facts = [
   { value: '3', label: 'Months of tracking' },
 ]
 
-const H2 = ({ id, children }: { id: string; children: ReactNode }) => (
-  <h2
-    id={id}
-    className="font-code mt-16 scroll-mt-28 text-2xl leading-snug font-semibold text-balance text-gray-900 sm:text-3xl"
-  >
-    {children}
-  </h2>
-)
+const keyFindings = [
+  {
+    id: 'finding-1',
+    value: '61%',
+    text: 'of AI citations went to comparison pages, from 26% of the pages',
+  },
+  {
+    id: 'finding-2',
+    value: '55%',
+    text: 'of all citations went to a single comparison page',
+  },
+  {
+    id: 'finding-3',
+    value: '81%',
+    text: 'of ChatGPT’s citations went to comparison pages',
+  },
+  {
+    id: 'finding-4',
+    value: '35 of 71',
+    text: 'buyer questions led AI to cite a comparison page',
+  },
+]
 
-const H3 = ({ children }: { children: ReactNode }) => (
-  <h3 className="font-code mt-10 text-xl font-semibold text-gray-900">
-    {children}
-  </h3>
+// Section heading with an eyebrow: "Finding 1", "How to", "Method"
+const Heading = ({
+  id,
+  eyebrow,
+  children,
+}: {
+  id: string
+  eyebrow: string
+  children: ReactNode
+}) => (
+  <header id={id} className="mt-20 scroll-mt-28">
+    <span className="text-primary inline-flex rounded-full bg-[#f4f1f8] px-3 py-1 text-xs font-semibold tracking-wide uppercase ring-1 ring-[#544b84]/15">
+      {eyebrow}
+    </span>
+    <h2 className="font-code mt-4 text-2xl leading-snug font-semibold text-balance text-gray-900 sm:text-3xl">
+      {children}
+    </h2>
+  </header>
 )
 
 const P = ({ children }: { children: ReactNode }) => (
@@ -72,28 +94,24 @@ const Sidenote = ({
   title,
   children,
 }: {
-  title?: string
+  title: string
   children: ReactNode
 }) => (
-  <aside className="mt-8 rounded-2xl border-l-4 border-[#544b84] bg-[#f4f1f8] px-6 py-5 sm:px-7">
-    <p className="font-code text-base font-semibold text-gray-900">
-      <span className="text-primary">Sidenote</span>
-      {title && <span className="text-gray-900">: {title}</span>}
-    </p>
-    <div className="mt-2 space-y-3 text-base leading-7 text-gray-700">
-      {children}
+  <aside className="mt-10 flex flex-col gap-4 rounded-2xl bg-[#f4f1f8] p-6 ring-1 ring-[#5e5285]/10 sm:flex-row sm:gap-x-5 sm:p-7 lg:-mx-12">
+    <span className="bg-gradient-brand flex size-10 shrink-0 items-center justify-center rounded-xl">
+      <LightBulbIcon aria-hidden="true" className="size-5 text-amber-300" />
+    </span>
+    <div className="min-w-0">
+      <p className="font-code text-lg font-semibold text-gray-900">{title}</p>
+      <div className="mt-2 space-y-4 text-base leading-7 text-gray-700">
+        {children}
+      </div>
     </div>
   </aside>
 )
 
-const A = ({ href, children }: { href: string; children: ReactNode }) => (
-  <Link
-    href={href}
-    className="text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4"
-  >
-    {children}
-  </Link>
-)
+const linkClass =
+  'text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4'
 
 const B = ({ children }: { children: ReactNode }) => (
   <strong className="font-semibold text-gray-900">{children}</strong>
@@ -101,23 +119,31 @@ const B = ({ children }: { children: ReactNode }) => (
 
 const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
   <article>
-    {/* Header: label, title, byline, then the size of the study */}
+    {/* Hero: centered title and byline, then four equal stat tiles */}
     <header className="bg-gradient-brand relative isolate overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute -top-32 -right-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/20 blur-3xl"
       />
-      <div className="mx-auto max-w-4xl px-6 pt-12 pb-10 sm:pt-16 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-40 -left-32 -z-10 h-[24rem] w-[24rem] rounded-full bg-white/10 blur-3xl"
+      />
+      <div className="mx-auto max-w-4xl px-6 pt-14 pb-14 text-center sm:pt-20 sm:pb-20 lg:px-8">
         <Link
           href="/aeo-findings"
-          className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-amber-300 ring-1 ring-white/20 transition hover:bg-white/15"
+          className="inline-flex items-center gap-x-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/15"
         >
-          AEO Findings
+          <span className="text-amber-300">AEO Findings</span>
+          <span aria-hidden="true" className="text-white/40">
+            ·
+          </span>
+          Study 01
         </Link>
-        <h1 className="font-code mt-6 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
+        <h1 className="font-code mx-auto mt-6 max-w-3xl text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
           {article.h1}
         </h1>
-        <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/75">
+        <p className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-white/75">
           <span>
             By <span className="font-semibold text-white">Draft.dev</span>
           </span>
@@ -128,13 +154,14 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
           <span aria-hidden="true">·</span>
           <span>6 min read</span>
         </p>
-      </div>
-      <div className="border-t border-white/15 bg-black/10">
-        <dl className="mx-auto grid max-w-4xl grid-cols-2 gap-y-5 px-6 py-6 sm:grid-cols-4 lg:px-8">
+        <dl className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {facts.map((f) => (
-            <div key={f.label} className="flex flex-col-reverse">
-              <dt className="text-sm text-white/75">{f.label}</dt>
-              <dd className="font-code text-3xl font-semibold text-amber-300">
+            <div
+              key={f.label}
+              className="flex flex-col-reverse rounded-2xl bg-white/10 px-4 py-5 ring-1 ring-white/20"
+            >
+              <dt className="mt-1 text-sm text-white/80">{f.label}</dt>
+              <dd className="font-code text-3xl font-semibold text-amber-300 sm:text-4xl">
                 {f.value}
               </dd>
             </div>
@@ -143,332 +170,368 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
       </div>
     </header>
 
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-12 px-6 py-12 sm:py-16 lg:grid-cols-[13rem_minmax(0,48rem)] lg:justify-center lg:px-8 xl:grid-cols-[13rem_minmax(0,48rem)_13rem]">
-      {/* Contents */}
-      <nav aria-label="Contents" className="hidden lg:block">
-        <div className="sticky top-28">
-          <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
-            Contents
-          </p>
-          <ol className="mt-4 space-y-1 border-l border-gray-200">
-            {toc.map((t) => (
-              <li key={t.id}>
-                <a
-                  href={`#${t.id}`}
-                  className="hover:text-primary -ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-gray-600 hover:border-[#544b84]"
-                >
-                  {t.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </nav>
+    <div className={`${COLUMN} py-14 sm:py-20`}>
+      {/* Intro */}
+      <p className="text-xl leading-9 text-gray-800">
+        Between 31 August and 29 November 2026, we asked ChatGPT, Perplexity,
+        Google AI Overviews and Claude the same 71 buyer questions about
+        developer marketing. They gave us 6,559 answers, and we logged every
+        page those answers cited and sorted each one by funnel stage.
+      </p>
 
-      <div className="min-w-0">
-        {/* Intro */}
-        <p className="text-xl leading-9 text-gray-800">
-          Between 31 August and 29 November 2026, we asked ChatGPT, Perplexity,
-          Google AI Overviews and Claude the same 71 buyer questions about
-          developer marketing. That gave us 6,559 AI answers. We logged every
-          page they cited and sorted each one by funnel stage.
-        </p>
-
-        <ChartCard
-          title="Comparison pages earn 61% of AI citations from 26% of the pages"
-          subtitle="Share of AI citations and share of cited pages, by type of page."
+      {/* Key findings, each linking to its section */}
+      <section aria-labelledby="key-findings" className="mt-12 lg:-mx-12">
+        <h2
+          id="key-findings"
+          className="text-center text-xs font-semibold tracking-wide text-gray-500 uppercase"
         >
-          <ShareStack />
-        </ChartCard>
-
-        <P>
-          Above, you can see how lopsided it is: comparison pages made up 26% of
-          the cited pages, but earned 61% of the citations. The type of page
-          matters more than the number of pages.
-        </P>
-        <P>
-          If you&rsquo;re new to how AI search picks its sources, our{' '}
-          <A href="/aeo-geo-for-devtools">
-            AEO and GEO guide for developer tools
-          </A>{' '}
-          covers the basics.
-        </P>
-
-        <H2 id="citations-by-stage">
-          Comparison pages earn 61% of AI citations, thought leadership earns
-          30%
-        </H2>
-        <P>
-          Comparison pages, meaning listicles, roundups and &ldquo;X vs Y&rdquo;
-          pages, earn more than twice their share of citations.
-        </P>
-        <Bullets
-          items={[
-            <>
-              <B>Comparison pages</B> were 26% of the cited pages and earned 61%
-              of the citations.
-            </>,
-            <>
-              <B>Thought leadership</B> pages were 59% of the cited pages and
-              earned 30%.
-            </>,
-            <>
-              <B>Tutorials</B> were 15% of the cited pages and earned 9%.
-            </>,
-          ]}
-        />
-        <P>
-          Between 26% and 61%, there&rsquo;s a 35-point gap. All three groups
-          answered the same questions, in the same assistants, over the same 3
-          months. What separates them is the type of page.
-        </P>
-        <Sidenote title="How we worked out “citation yield”">
-          <p>
-            Citation yield is a stage&rsquo;s share of citations divided by its
-            share of pages.
-          </p>
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {[
-              ['Comparison pages', '61% ÷ 26%', '2.4x'],
-              ['Thought leadership', '30% ÷ 59%', '0.5x'],
-              ['Tutorials', '9% ÷ 15%', '0.6x'],
-            ].map(([name, sum, x]) => (
-              <li
-                key={name}
-                className="rounded-xl bg-white px-4 py-3 ring-1 ring-[#5e5285]/10"
+          Key findings
+        </h2>
+        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {keyFindings.map((k, i) => (
+            <li key={k.id}>
+              <a
+                href={`#${k.id}`}
+                className="group flex h-full items-center gap-x-5 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-[#5e5285]/10 transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <span className="block text-sm text-gray-500">{name}</span>
-                <span className="font-code text-sm text-gray-500">
-                  {sum} ={' '}
+                <span className="bg-gradient-brand font-code flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-white">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <span
-                  className={`font-code text-xl font-semibold ${
-                    x === '2.4x' ? 'text-primary' : 'text-gray-900'
-                  }`}
-                >
-                  {x}
+                <span className="min-w-0">
+                  <span className="font-code text-primary block text-2xl font-semibold">
+                    {k.value}
+                  </span>
+                  <span className="block text-sm text-gray-600">{k.text}</span>
                 </span>
-              </li>
-            ))}
-          </ul>
-          <p>
-            Above 1x, a stage earns more than its share of citations. Only
-            comparison pages do.
-          </p>
-        </Sidenote>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <H2 id="one-page">One comparison page earned 55% of all citations</H2>
-        <P>
-          A single comparison listicle was cited in 267 AI answers. That&rsquo;s
-          55% of the 485 citations in the study.
-        </P>
+      <P>
+        If you&rsquo;re new to how AI search picks its sources, our{' '}
+        <Link href="/aeo-geo-for-devtools" className={linkClass}>
+          AEO and GEO guide for developer tools
+        </Link>{' '}
+        covers the basics.
+      </P>
 
-        <ChartCard
-          title="One comparison page earned more citations than 16 thought leadership pages combined"
-          subtitle="AI citations, all four assistants."
-        >
-          <OneVsAll />
-        </ChartCard>
+      {/* Finding 1 */}
+      <Heading id="finding-1" eyebrow="Finding 1">
+        Comparison pages earn 61% of AI citations, thought leadership earns 30%
+      </Heading>
+      <P>
+        By comparison pages, we mean listicles, roundups and &ldquo;X vs
+        Y&rdquo; pages. They made up only 26% of the cited pages, yet they
+        earned 61% of the citations.
+      </P>
 
-        <P>
-          All 16 thought leadership pages combined were cited 147 times. Without
-          that one page, the other six comparison pages averaged about 5
-          citations each.
-        </P>
-        <P>
-          So the winning page takes most of the citations. A comparison page has
-          to be the best answer to the question, not just one of the answers.
-        </P>
+      <ChartCard
+        label="Figure 1"
+        title="Share of AI citations vs share of cited pages"
+        subtitle="485 citations of 27 pages, by type of page."
+      >
+        <ShareStack />
+      </ChartCard>
 
-        <H2 id="by-assistant">
-          ChatGPT sends 81% of its citations to comparison pages
-        </H2>
-        <P>We also looked at how each assistant split its citations.</P>
+      <P>
+        Comparison pages earned more than twice their share of citations, while
+        the other two types earned less than theirs:
+      </P>
+      <Bullets
+        items={[
+          <>
+            <B>Comparison pages</B> were 26% of the cited pages and earned 61%
+            of the citations.
+          </>,
+          <>
+            <B>Thought leadership</B> was 59% of the cited pages and earned 30%.
+          </>,
+          <>
+            <B>Tutorials</B> were 15% of the cited pages and earned 9%.
+          </>,
+        ]}
+      />
+      <P>
+        That leaves a 35-point gap between 26% and 61%. All three types answered
+        the same questions, in the same assistants, over the same 3 months, so
+        the one thing that separates them is the type of page.
+      </P>
+      <Sidenote title="How we worked out citation yield">
+        <p>
+          Citation yield is a page type&rsquo;s share of citations divided by
+          its share of pages.
+        </p>
+        <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+          {[
+            ['Comparison pages', '61% ÷ 26%', '2.4x'],
+            ['Thought leadership', '30% ÷ 59%', '0.5x'],
+            ['Tutorials', '9% ÷ 15%', '0.6x'],
+          ].map(([name, sum, x]) => (
+            <li
+              key={name}
+              className="flex flex-col rounded-xl bg-white px-3 py-3 text-center ring-1 ring-[#5e5285]/10 sm:px-4"
+            >
+              <span
+                className={`font-code text-xl font-semibold sm:text-2xl ${
+                  x === '2.4x' ? 'text-primary' : 'text-gray-900'
+                }`}
+              >
+                {x}
+              </span>
+              <span className="font-code text-xs text-gray-500">{sum}</span>
+              <span className="mt-2 text-xs font-semibold text-gray-700 sm:text-sm">
+                {name}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          A yield above 1x means a type earns more than its share of citations.
+          Only comparison pages clear that bar.
+        </p>
+      </Sidenote>
 
-        <ChartCard
-          title="Every assistant that cited pages sent at least half to comparison pages"
-          subtitle="Share of each assistant’s citations that went to comparison pages."
-        >
-          <AssistantShare />
-        </ChartCard>
+      {/* Finding 2 */}
+      <Heading id="finding-2" eyebrow="Finding 2">
+        One comparison page earns 55% of all citations
+      </Heading>
+      <P>
+        The gap grows when you look at single pages. One comparison listicle was
+        cited in 267 AI answers, which is 55% of the 485 citations in the study.
+      </P>
 
-        <Bullets
-          items={[
-            <>
-              <B>ChatGPT</B> sent 74 of its 91 citations (81%) to comparison
-              pages.
-            </>,
-            <>
-              <B>Google AI Overviews</B> sent 57% of its 169 citations.
-            </>,
-            <>
-              <B>Perplexity</B> sent 56% of its 225 citations.
-            </>,
-            <>
-              <B>Claude</B> cited no web sources in 1,700 answers.
-            </>,
-          ]}
+      <ChartCard
+        label="Figure 2"
+        title="One comparison page vs all thought leadership pages"
+        subtitle="AI citations across all four assistants."
+      >
+        <OneVsAll />
+      </ChartCard>
+
+      <P>
+        That one page earned more than all 16 thought leadership pages put
+        together, which were cited 147 times. Take it out, and the other six
+        comparison pages averaged about 5 citations each.
+      </P>
+      <P>
+        So the winning page takes most of the citations. To get there, a
+        comparison page has to be the best answer to the question, not just one
+        of the answers.
+      </P>
+
+      {/* Finding 3 */}
+      <Heading id="finding-3" eyebrow="Finding 3">
+        ChatGPT sends 81% of its citations to comparison pages
+      </Heading>
+      <P>
+        The pattern held in every assistant that cited sources, though some
+        leaned on comparison pages harder than others.
+      </P>
+
+      <ChartCard
+        label="Figure 3"
+        title="Share of citations that went to comparison pages, by assistant"
+        subtitle="Each assistant’s citations of the 27 pages in the study."
+      >
+        <AssistantShare />
+      </ChartCard>
+
+      <Bullets
+        items={[
+          <>
+            <B>ChatGPT</B> sent 74 of its 91 citations (81%) to comparison
+            pages.
+          </>,
+          <>
+            <B>Google AI Overviews</B> sent 57% of its 169 citations.
+          </>,
+          <>
+            <B>Perplexity</B> sent 56% of its 225 citations.
+          </>,
+          <>
+            <B>Claude</B> cited no web sources in 1,700 answers.
+          </>,
+        ]}
+      />
+      <P>
+        No assistant that cited pages sent less than half its citations to
+        comparison pages. ChatGPT was also the most selective: it cited only 8
+        pages in total, against 19 for Perplexity and 17 for Google AI
+        Overviews.
+      </P>
+      <Sidenote title="Why Claude shows zero">
+        <p>
+          Claude&rsquo;s answers in this study didn&rsquo;t cite any web
+          sources. That likely reflects how the answers were collected rather
+          than how Claude ranks pages, so don&rsquo;t read it as Claude ignoring
+          your content.
+        </p>
+      </Sidenote>
+
+      {/* Finding 4 */}
+      <Heading id="finding-4" eyebrow="Finding 4">
+        Comparison pages get cited for half of all buyer questions
+      </Heading>
+      <P>
+        Next, we checked how widely each type of page was cited, by counting how
+        many of the 71 questions led AI to cite it at least once.
+      </P>
+
+      <ChartCard
+        label="Figure 4"
+        title="Buyer questions that led AI to cite each type of page"
+        subtitle="Out of 71 questions. A question counts once per type of page."
+      >
+        <QuestionColumns />
+      </ChartCard>
+
+      <Bullets
+        items={[
+          <>
+            <B>Comparison pages</B> were cited for 35 of the 71 questions.
+          </>,
+          <>
+            <B>Thought leadership</B> was cited for 21.
+          </>,
+          <>
+            <B>Tutorials</B> were cited for 5.
+          </>,
+        ]}
+      />
+      <P>
+        Comparison pages showed up for shortlisting questions, the kind a buyer
+        asks when choosing between options. Tutorials were cited for far fewer
+        questions, but they did well when they were: the typical tutorial earned
+        6 citations, against 4 for a comparison page and 2.5 for a thought
+        leadership page.
+      </P>
+
+      {/* How to */}
+      <Heading id="how-to-check" eyebrow="How to">
+        Find which of your pages AI cites
+      </Heading>
+      <P>You can check your own split in two steps.</P>
+      <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:-mx-12">
+        {[
+          {
+            title: 'List the questions buyers ask AI',
+            text: 'Write down 20 to 50 questions your buyers ask while choosing a tool like yours. Go beyond “what is X” and include the “best X for Y” and “X vs Y” questions that come up during evaluation.',
+          },
+          {
+            title: 'Check which of your pages get cited',
+            text: 'Run those questions in ChatGPT, Perplexity, Google AI Overviews and Claude, or track them with an AI visibility tool such as Scrunch or Ahrefs Brand Radar. Note every page of yours that gets cited, then group the pages by funnel stage.',
+          },
+        ].map((s, i) => (
+          <li
+            key={s.title}
+            className="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-[#5e5285]/10 sm:p-7"
+          >
+            <span className="bg-gradient-brand font-code flex size-11 items-center justify-center rounded-xl text-sm font-semibold text-white">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 className="font-code mt-5 text-lg font-semibold text-balance text-gray-900">
+              {s.title}
+            </h3>
+            <p className="mt-2 text-base leading-7 text-gray-600">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <P>
+        If most of your cited pages turn out to be thought leadership, you
+        likely have a gap in the middle of the funnel.
+      </P>
+      <Sidenote title="One study isn’t a prediction">
+        <p>
+          Your category, your competitors and your existing pages all change the
+          split. Use these numbers to decide what to prioritize, not to forecast
+          results.
+        </p>
+      </Sidenote>
+
+      {/* Methodology */}
+      <Heading id="methodology" eyebrow="Method">
+        How we ran the study
+      </Heading>
+      <P>
+        We tracked 71 non-branded buyer questions about developer marketing
+        between 31 August and 29 November 2026. Each question ran in ChatGPT,
+        Perplexity, Google AI Overviews and Claude, which produced 6,559
+        answers. We then sorted every cited page into one of three funnel
+        stages.
+      </P>
+
+      <ChartCard
+        label="Figure 5"
+        title="How we sorted cited pages"
+        subtitle="For each stage, we counted how often AI assistants cited those pages when answering buyer questions."
+        footer="Framework: Draft.dev content funnel"
+      >
+        <FrameworkCards />
+      </ChartCard>
+
+      <P>
+        An AI citation is one answer that links to a page as a source, so an
+        answer that cites two pages counts twice. In total, 27 pages were cited
+        at least once, for 485 citations. We left out service pages, homepages
+        and pages that didn&rsquo;t fit a single stage.
+      </P>
+
+      {/* Final thoughts */}
+      <Heading id="final-thoughts" eyebrow="Final thoughts">
+        Comparison pages are where to start
+      </Heading>
+      <P>
+        Over 3 months of AI answers, comparison pages earned 61% of the
+        citations from just 26% of the pages.
+      </P>
+
+      <section
+        aria-labelledby="takeaways"
+        className="bg-gradient-brand relative isolate mt-10 overflow-hidden rounded-3xl p-6 shadow-lg sm:p-10 lg:-mx-12"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -top-16 -right-16 -z-10 h-56 w-56 rounded-full bg-amber-300/20 blur-2xl"
         />
-        <P>
-          No assistant that cited pages sent less than half its citations to
-          comparison pages.
-        </P>
-        <P>
-          ChatGPT is the most selective. It cited only 8 pages in total, against
-          19 for Perplexity and 17 for Google AI Overviews.
-        </P>
-        <Sidenote title="Why Claude shows zero">
-          <p>
-            Claude&rsquo;s answers in this study didn&rsquo;t cite any web
-            sources. That likely reflects how the answers were collected rather
-            than how Claude ranks pages, so don&rsquo;t read it as Claude
-            ignoring your content.
-          </p>
-        </Sidenote>
-
-        <H2 id="by-question">
-          Comparison pages get cited for half of all buyer questions
-        </H2>
-        <P>
-          Next, we counted how many of the 71 questions led AI to cite each type
-          of page.
-        </P>
-
-        <ChartCard
-          title="Comparison pages were cited for 35 of the 71 buyer questions"
-          subtitle="Buyer questions, out of 71, that led AI to cite each type of page at least once."
+        <h3
+          id="takeaways"
+          className="font-code text-center text-2xl font-semibold text-white"
         >
-          <QuestionColumns />
-        </ChartCard>
-
-        <Bullets
-          items={[
-            <>
-              <B>Comparison pages</B> were cited for 35 of the 71 questions.
-            </>,
-            <>
-              <B>Thought leadership</B> was cited for 21.
-            </>,
-            <>
-              <B>Tutorials</B> were cited for 5.
-            </>,
-          ]}
-        />
-        <P>
-          The questions that pulled comparison pages were shortlisting
-          questions, the kind a buyer asks when choosing between options.
-        </P>
-        <P>
-          Tutorials were cited less often, but they earned more per page when
-          they were: the typical tutorial earned 6 citations, against 4 for a
-          comparison page and 2.5 for a thought leadership page.
-        </P>
-
-        <H2 id="how-to-check">How to find which of your pages AI cites</H2>
-        <P>You can check your own split in two steps.</P>
-        <H3>List the questions buyers ask AI</H3>
-        <P>
-          Write down 20 to 50 questions buyers ask while choosing a tool like
-          yours. Include &ldquo;best X for Y&rdquo; and &ldquo;X vs Y&rdquo;
-          questions, not just &ldquo;what is X&rdquo;.
-        </P>
-        <H3>Check which of your pages get cited</H3>
-        <P>
-          Run the questions in ChatGPT, Perplexity, Google AI Overviews and
-          Claude, or track them with an AI visibility tool such as Scrunch or
-          Ahrefs Brand Radar.
-        </P>
-        <P>
-          Note every page of yours that gets cited, then group the pages by
-          funnel stage.
-        </P>
-        <P>
-          If most of your cited pages are thought leadership, you likely have a
-          gap in the middle of the funnel.
-        </P>
-        <Sidenote>
-          <p>
-            One study isn&rsquo;t a prediction. Your category, your competitors
-            and your existing pages all change the split. Use these numbers to
-            prioritize, not to forecast.
+          The takeaways
+        </h3>
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {[
+            'Expect comparison pages to earn the most AI citations, at more than twice their share of pages.',
+            'One strong comparison page can earn more than a whole library of thought leadership.',
+            'Every assistant that cited pages sent at least half its citations to comparison pages, and ChatGPT sent 81%.',
+            'You can measure your own split before you plan new content: list buyer questions, track citations and group pages by stage.',
+          ].map((t) => (
+            <li
+              key={t}
+              className="flex gap-x-3 rounded-2xl bg-white/10 p-5 text-base leading-7 text-white/90 ring-1 ring-white/15"
+            >
+              <CheckCircleIcon
+                aria-hidden="true"
+                className="mt-1 size-5 shrink-0 text-amber-300"
+              />
+              {t}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 border-t border-white/15 pt-8 text-center">
+          <p className="text-lg text-white">
+            Want to know which of your pages AI cites?
           </p>
-        </Sidenote>
-
-        <H2 id="methodology">Methodology</H2>
-        <P>
-          We tracked 71 non-branded buyer questions about developer marketing
-          between 31 August and 29 November 2026.
-        </P>
-        <P>
-          Each question ran in ChatGPT, Perplexity, Google AI Overviews and
-          Claude, producing 6,559 answers.
-        </P>
-        <P>We sorted every cited page into one of three funnel stages.</P>
-
-        <ChartCard
-          title="How we sorted cited pages"
-          footer="For each stage, we counted how often AI assistants cited those pages when answering buyer questions."
-        >
-          <FrameworkCards />
-        </ChartCard>
-
-        <P>
-          An AI citation is one answer that links to a page as a source. An
-          answer that cites two pages counts twice.
-        </P>
-        <P>
-          27 pages were cited at least once, for 485 citations in total. Service
-          pages, homepages and pages that didn&rsquo;t fit one stage were left
-          out.
-        </P>
-
-        <H2 id="final-thoughts">Final thoughts</H2>
-        <P>
-          Over 3 months of AI answers, comparison pages earned 61% of the
-          citations from 26% of the pages.
-        </P>
-
-        <div className="bg-gradient-brand relative isolate mt-8 overflow-hidden rounded-2xl p-6 shadow-lg sm:p-8">
-          <div
-            aria-hidden="true"
-            className="absolute -top-16 -right-16 -z-10 h-48 w-48 rounded-full bg-amber-300/20 blur-2xl"
-          />
-          <h3 className="font-code text-xl font-semibold text-white">
-            The takeaways
-          </h3>
-          <ul className="mt-5 space-y-4 text-base leading-7 text-white/90 sm:text-lg">
-            {[
-              'Expect comparison pages to earn the most AI citations, more than twice their share of pages.',
-              'One strong comparison page can earn more than a whole library of thought leadership.',
-              'Every assistant that cited pages sent at least half its citations to comparison pages. ChatGPT sent 81%.',
-              'You can measure your own split before you plan new content: list buyer questions, track citations, group pages by stage.',
-            ].map((t) => (
-              <li key={t} className="flex gap-x-3">
-                <CheckCircleIcon
-                  aria-hidden="true"
-                  className="mt-1 size-5 shrink-0 text-amber-300"
-                />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <P>
-          If AI search is part of your plan, comparison pages are where to
-          start.
-        </P>
-        <P>
-          Want to know which of your pages AI cites?{' '}
           <a
             href="#book-a-call"
-            className="text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4"
+            className="mt-5 inline-flex rounded-md bg-amber-400 px-6 py-3.5 text-base font-semibold text-gray-900 shadow-lg shadow-black/20 transition hover:bg-amber-300"
           >
-            Book a discovery call
+            Book a Discovery Call
           </a>
-          .
-        </P>
-      </div>
+        </div>
+      </section>
     </div>
     <BookCall />
   </article>
