@@ -24,6 +24,27 @@ export const SOURCE =
   'Source: Scrunch data, 71 buyer questions and 6,559 AI answers, 31 Aug to 29 Nov 2026'
 
 const BAR = 'h-12 sm:h-14'
+
+// Bars reveal as the chart scrolls into view. CSS only: browsers without
+// scroll-driven animations, and readers who prefer reduced motion, see the
+// finished chart straight away. clip-path keeps the labels undistorted.
+export const ChartMotion = () => (
+  <style>{`
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .aeo-reveal-x, .aeo-reveal-y {
+      animation: linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    .aeo-reveal-x { animation-name: aeo-reveal-x; }
+    .aeo-reveal-y { animation-name: aeo-reveal-y; }
+  }
+}
+@keyframes aeo-reveal-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes aeo-reveal-y { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+`}</style>
+)
 const VALUE = 'font-code block text-2xl font-semibold text-gray-900'
 const NOTE = 'block text-xs text-gray-500 sm:text-sm'
 const LABEL = 'text-sm font-semibold text-gray-700'
@@ -98,7 +119,7 @@ export const ShareStack = () => (
             .join(', ')}`}
         >
           <p className={LABEL}>{r.label}</p>
-          <div className={`mt-2 flex gap-x-0.5 ${BAR}`}>
+          <div className={`aeo-reveal-x mt-2 flex gap-x-0.5 ${BAR}`}>
             {shareParts.map((p, i) => {
               const on = p.color === PURPLE
               return (
@@ -157,7 +178,7 @@ export const OneVsAll = () => (
         <p className={LABEL}>{v.label}</p>
         <div className="mt-2 flex items-center gap-x-3">
           <div
-            className={`shrink-0 rounded-r-md ${BAR} ${
+            className={`aeo-reveal-x shrink-0 rounded-r-md ${BAR} ${
               v.color === TOP ? EDGE : ''
             }`}
             style={{
@@ -203,7 +224,7 @@ export const AssistantShare = () => (
           <div className="relative mt-2 flex items-center gap-x-3">
             <Half />
             <div
-              className={`shrink-0 rounded-r-md ${BAR}`}
+              className={`aeo-reveal-x shrink-0 rounded-r-md ${BAR}`}
               style={{
                 width: `${a.pct * TRACK}%`,
                 backgroundColor: a.name === 'ChatGPT' ? PURPLE : PURPLE_LIGHT,
@@ -256,7 +277,7 @@ export const QuestionColumns = () => (
             {c.value}
           </span>
           <div
-            className={`mt-2 rounded-t-md ${c.color === TOP ? EDGE : ''}`}
+            className={`aeo-reveal-y mt-2 rounded-t-md ${c.color === TOP ? EDGE : ''}`}
             style={{
               height: `${(c.value / 40) * 85}%`,
               backgroundColor: c.color,

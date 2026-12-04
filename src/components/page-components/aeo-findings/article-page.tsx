@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import {
   AssistantShare,
   ChartCard,
+  ChartMotion,
   FrameworkCards,
   OneVsAll,
   QuestionColumns,
@@ -102,6 +103,7 @@ const Finding = ({
 
 const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
   <article>
+    <ChartMotion />
     {/* Hero: what we did on the left, the size of the study on the right */}
     <header className="bg-gradient-brand relative isolate overflow-hidden">
       <div
@@ -264,6 +266,28 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
         were. The typical tutorial earned 6 citations, against 4 for a
         comparison page and 2.5 for a thought leadership page.
       </p>
+      <div className="rounded-xl bg-white p-5 ring-1 ring-[#5e5285]/10">
+        <p className="text-sm font-semibold text-gray-900">
+          Questions that cited comparison pages most
+        </p>
+        <ul className="mt-3 divide-y divide-gray-100">
+          {article.questions
+            .find((g) => g.stage === 'middle')!
+            .top.map((t) => (
+              <li
+                key={t.q}
+                className="flex items-baseline justify-between gap-x-4 py-2.5 text-base leading-6"
+              >
+                <span className="text-gray-700">
+                  &ldquo;{t.q.trim()}&rdquo;
+                </span>
+                <span className="font-code text-primary shrink-0 text-sm font-semibold">
+                  {t.answers} answers
+                </span>
+              </li>
+            ))}
+        </ul>
+      </div>
     </Finding>
 
     {/* How to check your own pages */}
