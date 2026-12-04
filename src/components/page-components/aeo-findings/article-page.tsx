@@ -93,6 +93,13 @@ const buyerQuestions = [
   },
 ]
 
+// Splits a trailing "(3-Month Study)" off the title so it never breaks
+// across lines at the hyphen
+const h1Parts = (h1: string) => {
+  const m = h1.match(/^(.*) (\([^)]*\))$/)
+  return m ? { main: m[1], tail: m[2] } : { main: h1, tail: '' }
+}
+
 const Note = ({ children }: { children: ReactNode }) => (
   <p className="border-l-2 border-[#544b84] pl-4 text-base leading-7 text-gray-600">
     {children}
@@ -161,7 +168,10 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
               AEO Findings
             </Link>
             <h1 className="font-code mt-4 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
-              {article.h1}
+              {h1Parts(article.h1).main}{' '}
+              <span className="whitespace-nowrap">
+                {h1Parts(article.h1).tail}
+              </span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-white/90">
               Between 31 August and 29 November 2026, we asked ChatGPT,
@@ -271,7 +281,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
       </p>
       <p>
         Thought leadership was the opposite: 59% of the pages, but only 30% of
-        the citations. All three types were cited for the same questions, in the
+        the citations. All three types competed for the same 71 questions in the
         same assistants, so the type of page made the difference.
       </p>
     </Finding>
@@ -349,7 +359,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
           Shortlisting questions a devtool or AI platform&rsquo;s buyers ask
         </p>
         <p className="mt-0.5 text-sm text-gray-500">
-          With the comparison page that answers each
+          With the type of comparison page that answers each
         </p>
         <ul className="mt-3 divide-y divide-gray-100">
           {buyerQuestions.map((t) => (
@@ -386,7 +396,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
             },
             {
               title: 'Group pages by stage',
-              text: 'Sort every cited page into top, middle or bottom of funnel. If most are thought leadership, you have a gap in the middle.',
+              text: 'Sort every cited page into top, middle or bottom of funnel. If most are thought leadership, you likely have a gap in the middle.',
             },
           ].map((s, i) => (
             <li
@@ -438,10 +448,15 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
               Perplexity, Google AI Overviews and Claude, giving 6,559 answers.
             </p>
             <p>
-              A citation is one answer linking to a page as a source. 27 pages
-              were cited at least once, for 485 citations. We sorted each into
-              one of three funnel stages and left out service pages, homepages
-              and pages that fit no single stage.
+              A citation is one answer linking to a page as a source. In total,
+              27 pages were cited at least once, for 485 citations. We sorted
+              each into one of three funnel stages and left out service pages,
+              homepages and pages that fit no single stage.
+            </p>
+            <p>
+              The data comes from Scrunch, which logs every source an assistant
+              cites. Of the 6,559 answers, 1,294 (20%) cited at least one of the
+              27 pages.
             </p>
           </div>
         </div>

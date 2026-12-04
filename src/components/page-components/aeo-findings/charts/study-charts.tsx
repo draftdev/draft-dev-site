@@ -62,7 +62,9 @@ export const ChartCard = ({
   footer?: string
 }) => (
   <figure className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-[#5e5285]/10 sm:p-8">
-    <p className="font-code text-lg font-semibold text-gray-900">{title}</p>
+    <p className="font-code text-lg font-semibold text-balance text-gray-900">
+      {title}
+    </p>
     <div className="mt-6">{children}</div>
     <figcaption className="mt-8 flex items-center justify-between gap-x-4 border-t border-gray-100 pt-4">
       <span className="text-xs text-gray-500">{footer}</span>
@@ -149,9 +151,10 @@ export const ShareStack = () => (
   </div>
 )
 
-// 2. One comparison page vs all thought leadership pages combined, on a
-// track that leaves room for the value beside the longest bar
-const TRACK = 0.72
+// 2. One comparison page vs all thought leadership pages combined. Bars are
+// sized to the row minus a fixed gutter, so the value beside the longest bar
+// always fits on one line, at any screen width.
+const barWidth = (share: number) => `calc((100% - 9.5rem) * ${share})`
 const versus = [
   {
     label: 'The top comparison page',
@@ -181,13 +184,13 @@ export const OneVsAll = () => (
               v.color === TOP ? EDGE : ''
             }`}
             style={{
-              width: `${(v.value / 267) * TRACK * 100}%`,
+              width: barWidth(v.value / 267),
               backgroundColor: v.color,
             }}
           />
           <p className="min-w-0 leading-tight">
             <span className={VALUE}>{v.value}</span>
-            <span className={NOTE}>{v.note}</span>
+            <span className={`${NOTE} whitespace-nowrap`}>{v.note}</span>
           </p>
         </div>
       </li>
@@ -196,7 +199,7 @@ export const OneVsAll = () => (
 )
 
 // 3. Share of each assistant's citations that went to comparison pages, on
-// a 0-100% scale with a dashed guide at 50%
+// a 0-100% scale. Claude cited no sources, so it is covered in the text.
 const assistants = [
   { name: 'ChatGPT', pct: 81, of: '74 of 91 citations' },
   { name: 'Google AI Overviews', pct: 57, of: '96 of 169 citations' },
@@ -204,31 +207,29 @@ const assistants = [
 ]
 
 export const AssistantShare = () => (
-  <div>
-    <ul className="space-y-6">
-      {assistants.map((a) => (
-        <li
-          key={a.name}
-          aria-label={`${a.name}: ${a.pct}% of its citations went to comparison pages, ${a.of}`}
-        >
-          <p className={LABEL}>{a.name}</p>
-          <div className="relative mt-2 flex items-center gap-x-3">
-            <div
-              className={`aeo-reveal-x shrink-0 rounded-r-md ${BAR}`}
-              style={{
-                width: `${a.pct * TRACK}%`,
-                backgroundColor: a.name === 'ChatGPT' ? PURPLE : PURPLE_LIGHT,
-              }}
-            />
-            <p className="min-w-0 leading-tight">
-              <span className={VALUE}>{a.pct}%</span>
-              <span className={`${NOTE} whitespace-nowrap`}>{a.of}</span>
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <ul className="space-y-6">
+    {assistants.map((a) => (
+      <li
+        key={a.name}
+        aria-label={`${a.name}: ${a.pct}% of its citations went to comparison pages, ${a.of}`}
+      >
+        <p className={LABEL}>{a.name}</p>
+        <div className="mt-2 flex items-center gap-x-3">
+          <div
+            className={`aeo-reveal-x shrink-0 rounded-r-md ${BAR}`}
+            style={{
+              width: barWidth(a.pct / 100),
+              backgroundColor: a.name === 'ChatGPT' ? PURPLE : PURPLE_LIGHT,
+            }}
+          />
+          <p className="min-w-0 leading-tight">
+            <span className={VALUE}>{a.pct}%</span>
+            <span className={`${NOTE} whitespace-nowrap`}>{a.of}</span>
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
 )
 
 // 4. Buyer questions, out of 71, that cited each page type at least once
@@ -291,7 +292,7 @@ const framework = [
     stage: 'Bottom of funnel',
     name: TYPES.bottom,
     content: 'How-to guides, usually with tested code',
-    example: 'How to use an MCP server to do a task',
+    example: 'How to build your first AI agent',
     color: BOTTOM,
   },
 ]
