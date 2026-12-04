@@ -58,21 +58,21 @@ const keyFindings = [
 const examples = [
   {
     type: 'Listicle',
-    url: 'yourcompany.com/blog/best-vector-databases',
-    title: 'Best Vector Databases for RAG Apps in 2026',
-    line: '7 options tested on latency, cost and filtering',
+    url: 'yourcompany.com/blog/best-agentic-ai-platforms',
+    title: 'Best Agentic AI Platforms in 2026',
+    line: '8 platforms compared on features and pricing',
   },
   {
     type: 'X vs Y',
-    url: 'yourcompany.com/blog/serverless-vs-containers',
-    title: 'Serverless vs Containers for AI Inference',
-    line: 'Cold starts, GPU access and cost per request',
+    url: 'yourcompany.com/blog/open-source-vs-managed',
+    title: 'Open Source vs Managed AI Platforms',
+    line: 'Cost, control and setup time side by side',
   },
   {
     type: 'Roundup',
-    url: 'yourcompany.com/blog/llm-observability-tools',
-    title: 'LLM Observability Tools Compared',
-    line: 'Tracing, evals and pricing side by side',
+    url: 'yourcompany.com/blog/best-developer-tools',
+    title: 'Best Developer Tools for AI Teams',
+    line: 'What teams use from prototype to production',
   },
 ]
 
@@ -80,15 +80,15 @@ const examples = [
 // each with the comparison page format that answers it
 const buyerQuestions = [
   {
-    q: 'What is the best vector database for a RAG app?',
+    q: 'What are the best agentic AI platforms?',
     format: 'Listicle',
   },
   {
-    q: 'Serverless or containers for AI inference?',
+    q: 'Should we use an open source or a managed AI platform?',
     format: 'X vs Y',
   },
   {
-    q: 'Which LLM observability tools support OpenTelemetry?',
+    q: 'What are the best developer tools for AI teams?',
     format: 'Roundup',
   },
 ]
