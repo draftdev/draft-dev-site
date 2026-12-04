@@ -1,550 +1,477 @@
 import BookCall from '@/components/page-components/service-landing/book-call'
-import {
-  ArrowDownIcon,
-  ArrowRightIcon,
-  ChevronRightIcon,
-  CircleStackIcon,
-  LightBulbIcon,
-} from '@heroicons/react/24/outline'
+import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import dayjs from 'dayjs'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import HeadlineGrids from './charts/headline-grids'
-import PageBars from './charts/page-bars'
-import PlatformBars from './charts/platform-bars'
-import QuestionCards from './charts/question-cards'
-import ShareBars from './charts/share-bars'
-import TotalVsMedian from './charts/total-vs-median'
-import VersusBars from './charts/versus-bars'
-import { summarize, type AeoArticle } from './data'
-import FunnelFramework from './funnel-framework'
-import { methodIntro, stages } from './stages'
+import {
+  AssistantShare,
+  ChartCard,
+  FrameworkCards,
+  OneVsAll,
+  QuestionColumns,
+  ShareStack,
+} from './charts/study-charts'
+import type { AeoArticle } from './data'
 
-const h2 = 'subheader-mobile-gradient sm:subheader-gradient'
+// A research article in the format of data-study blogs: a narrow reading
+// column, one H2 per finding with its chart, sidenotes for the working,
+// then methodology, final thoughts and takeaways. A sticky contents list
+// sits beside the column on large screens.
 
-// A numbered figure, built like the finding cards: a brand-gradient header
-// with the takeaway title and its key number, the chart on white, and the
-// source on a tinted strip. The header stacks its number under the title
-// when the card is narrow (container query).
-const Figure = ({
-  label,
-  title,
-  note,
-  stat,
-  source,
-  children,
-}: {
-  label: string
-  title: string
-  note: string
-  stat?: { value: string; label: string }
-  source: string
-  children: ReactNode
-}) => (
-  <figure className="@container flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10">
-    <div className="bg-gradient-brand relative isolate overflow-hidden px-6 py-6 sm:px-8 sm:py-7">
-      <div
-        aria-hidden="true"
-        className="absolute -top-16 -right-16 -z-10 h-48 w-48 rounded-full bg-amber-300/20 blur-2xl"
-      />
-      <div className="flex flex-col gap-5 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-10">
-        <div className="min-w-0">
-          <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white ring-1 ring-white/20">
-            {label}
-          </span>
-          <h3 className="font-code mt-3 text-xl font-semibold text-balance text-white sm:text-2xl">
-            {title}
-          </h3>
-          <p className="mt-2 text-base text-white/80">{note}</p>
-        </div>
-        {stat && (
-          <p className="flex shrink-0 items-baseline gap-x-3 border-t border-white/20 pt-4 @2xl:block @2xl:border-t-0 @2xl:border-l @2xl:pt-0 @2xl:pl-8">
-            <span className="font-code block text-4xl font-semibold whitespace-nowrap text-amber-300 sm:text-5xl">
-              {stat.value}
-            </span>
-            <span className="block text-sm text-white/80 @2xl:mt-1 @2xl:max-w-[11rem]">
-              {stat.label}
-            </span>
-          </p>
-        )}
-      </div>
-    </div>
-    <div className="flex-1 p-6 sm:p-8">{children}</div>
-    <figcaption className="border-t border-[#5e5285]/10 bg-[#f8f6fb] px-6 py-3 text-xs text-gray-500 sm:px-8">
-      {source}
-    </figcaption>
-  </figure>
+const toc = [
+  { id: 'citations-by-stage', label: 'Comparison pages earn 61%' },
+  { id: 'one-page', label: 'One page earned 55%' },
+  { id: 'by-assistant', label: 'ChatGPT sends 81%' },
+  { id: 'by-question', label: 'Half of all buyer questions' },
+  { id: 'how-to-check', label: 'Find which pages AI cites' },
+  { id: 'methodology', label: 'Methodology' },
+  { id: 'final-thoughts', label: 'Final thoughts' },
+]
+
+const facts = [
+  { value: '6,559', label: 'AI answers' },
+  { value: '71', label: 'Buyer questions' },
+  { value: '4', label: 'AI assistants' },
+  { value: '3', label: 'Months of tracking' },
+]
+
+const H2 = ({ id, children }: { id: string; children: ReactNode }) => (
+  <h2
+    id={id}
+    className="font-code mt-16 scroll-mt-28 text-2xl leading-snug font-semibold text-balance text-gray-900 sm:text-3xl"
+  >
+    {children}
+  </h2>
 )
 
-const AeoArticlePage = ({ article }: { article: AeoArticle }) => {
-  const rows = summarize(article.pages)
-  const totals = {
-    pages: article.pages.length,
-    citations: article.pages.reduce((n, p) => n + p.citations, 0),
-  }
-  const { figures, versus } = article
-  const headlineRow = rows.find((r) => r.stage === article.headlineStage)!
-  const groupPages = rows.find((r) => r.stage === versus.groupStage)!.list
+const H3 = ({ children }: { children: ReactNode }) => (
+  <h3 className="font-code mt-10 text-xl font-semibold text-gray-900">
+    {children}
+  </h3>
+)
 
-  return (
-    <article>
-      {/* 1. Hero: the question and the answer, results on the right */}
-      <header className="bg-gradient-brand relative isolate overflow-hidden">
-        <div
+const P = ({ children }: { children: ReactNode }) => (
+  <p className="mt-5 text-lg leading-8 text-gray-700">{children}</p>
+)
+
+const Bullets = ({ items }: { items: ReactNode[] }) => (
+  <ul className="mt-5 space-y-3 text-lg leading-8 text-gray-700">
+    {items.map((item, i) => (
+      <li key={i} className="flex gap-x-3">
+        <span
           aria-hidden="true"
-          className="absolute -top-32 -right-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/20 blur-3xl"
+          className="mt-3 size-2 shrink-0 rounded-full bg-[#544b84]"
         />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-40 -left-32 -z-10 h-[24rem] w-[24rem] rounded-full bg-white/10 blur-3xl"
-        />
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-12 pb-14 sm:pt-16 sm:pb-20 lg:grid-cols-[1.25fr_1fr] lg:px-8">
-          <div>
-            <Link
-              href="/aeo-findings"
-              className="inline-flex items-center gap-x-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/15"
-            >
-              <span className="text-amber-300">AEO Findings</span>
-              <span aria-hidden="true" className="text-white/40">
-                ·
-              </span>
-              Report 01
-            </Link>
-            <h1 className="font-code mt-6 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
-              {article.h1}
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg text-white/90 sm:text-xl">
-              {article.subhead}
-            </p>
-            <p className="mt-5 text-sm text-white/70">
-              By Draft.dev ·{' '}
-              <time dateTime={article.datePublished}>
-                {dayjs(article.datePublished).format('MMMM D, YYYY')}
-              </time>
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#book-a-call"
-                className="rounded-md bg-amber-400 px-6 py-3.5 text-base font-semibold text-gray-900 shadow-lg shadow-black/20 transition hover:bg-amber-300"
-              >
-                Book a Discovery Call
-              </a>
-              <a
-                href="#the-data"
-                className="inline-flex items-center gap-x-2 px-2 py-3 text-base font-semibold text-white hover:text-amber-300"
-              >
-                See the data
-                <ArrowDownIcon aria-hidden="true" className="size-4" />
-              </a>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+)
+
+const Sidenote = ({
+  title,
+  children,
+}: {
+  title?: string
+  children: ReactNode
+}) => (
+  <aside className="mt-8 rounded-2xl border-l-4 border-[#544b84] bg-[#f4f1f8] px-6 py-5 sm:px-7">
+    <p className="font-code text-base font-semibold text-gray-900">
+      <span className="text-primary">Sidenote</span>
+      {title && <span className="text-gray-900">: {title}</span>}
+    </p>
+    <div className="mt-2 space-y-3 text-base leading-7 text-gray-700">
+      {children}
+    </div>
+  </aside>
+)
+
+const A = ({ href, children }: { href: string; children: ReactNode }) => (
+  <Link
+    href={href}
+    className="text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4"
+  >
+    {children}
+  </Link>
+)
+
+const B = ({ children }: { children: ReactNode }) => (
+  <strong className="font-semibold text-gray-900">{children}</strong>
+)
+
+const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
+  <article>
+    {/* Header: label, title, byline, then the size of the study */}
+    <header className="bg-gradient-brand relative isolate overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 -right-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/20 blur-3xl"
+      />
+      <div className="mx-auto max-w-4xl px-6 pt-12 pb-10 sm:pt-16 lg:px-8">
+        <Link
+          href="/aeo-findings"
+          className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-amber-300 ring-1 ring-white/20 transition hover:bg-white/15"
+        >
+          AEO Findings
+        </Link>
+        <h1 className="font-code mt-6 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
+          {article.h1}
+        </h1>
+        <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 text-sm text-white/75">
+          <span>
+            By <span className="font-semibold text-white">Draft.dev</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={article.datePublished}>
+            {dayjs(article.datePublished).format('MMMM D, YYYY')}
+          </time>
+          <span aria-hidden="true">·</span>
+          <span>6 min read</span>
+        </p>
+      </div>
+      <div className="border-t border-white/15 bg-black/10">
+        <dl className="mx-auto grid max-w-4xl grid-cols-2 gap-y-5 px-6 py-6 sm:grid-cols-4 lg:px-8">
+          {facts.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse">
+              <dt className="text-sm text-white/75">{f.label}</dt>
+              <dd className="font-code text-3xl font-semibold text-amber-300">
+                {f.value}
+              </dd>
             </div>
-          </div>
-          <dl className="divide-y divide-white/15 rounded-3xl bg-white/10 px-6 shadow-2xl ring-1 ring-white/20 sm:px-8">
-            {article.heroStats.map((s) => (
-              <div
-                key={s.value}
-                className="flex flex-col-reverse justify-end gap-y-1 py-5"
-              >
-                <dt className="text-base text-white/85">{s.label}</dt>
-                <dd className="font-code text-4xl font-semibold whitespace-nowrap text-amber-300 sm:text-5xl">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </header>
+          ))}
+        </dl>
+      </div>
+    </header>
 
-      {/* The size of the analysis, with the report facts */}
-      <section className="bg-[#2a2545] py-14 text-white sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="subheader-mobile-light sm:subheader-light shrink-0">
-              What we analyzed
-            </h2>
-            <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              {article.details.map((d) => (
-                <div key={d.label} className="flex gap-x-1.5">
-                  <dt className="text-white/60">{d.label}:</dt>
-                  <dd className="font-medium text-white">{d.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-            {article.sample.stats.map((st) => (
-              <div
-                key={st.label}
-                className="border-l-2 border-amber-300/60 pl-4 sm:pl-5"
-              >
-                <dd className="font-code text-4xl font-semibold text-amber-300 sm:text-6xl">
-                  {st.value}
-                </dd>
-                <dt className="mt-2 text-sm text-white/75 sm:text-base">
-                  {st.label}
-                </dt>
-              </div>
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-12 px-6 py-12 sm:py-16 lg:grid-cols-[13rem_minmax(0,48rem)] lg:justify-center lg:px-8 xl:grid-cols-[13rem_minmax(0,48rem)_13rem]">
+      {/* Contents */}
+      <nav aria-label="Contents" className="hidden lg:block">
+        <div className="sticky top-28">
+          <p className="text-xs font-semibold tracking-wide text-gray-500 uppercase">
+            Contents
+          </p>
+          <ol className="mt-4 space-y-1 border-l border-gray-200">
+            {toc.map((t) => (
+              <li key={t.id}>
+                <a
+                  href={`#${t.id}`}
+                  className="hover:text-primary -ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-gray-600 hover:border-[#544b84]"
+                >
+                  {t.label}
+                </a>
+              </li>
             ))}
-          </dl>
-          <h3 className="mt-16 text-sm font-semibold text-white/60">
-            {article.sample.zoomTitle}
+          </ol>
+        </div>
+      </nav>
+
+      <div className="min-w-0">
+        {/* Intro */}
+        <p className="text-xl leading-9 text-gray-800">
+          Between 31 August and 29 November 2026, we asked ChatGPT, Perplexity,
+          Google AI Overviews and Claude the same 71 buyer questions about
+          developer marketing. That gave us 6,559 AI answers. We logged every
+          page they cited and sorted each one by funnel stage.
+        </p>
+
+        <ChartCard
+          title="Comparison pages earn 61% of AI citations from 26% of the pages"
+          subtitle="Share of AI citations and share of cited pages, by type of page."
+        >
+          <ShareStack />
+        </ChartCard>
+
+        <P>
+          Above, you can see how lopsided it is: comparison pages made up 26% of
+          the cited pages, but earned 61% of the citations. The type of page
+          matters more than the number of pages.
+        </P>
+        <P>
+          If you&rsquo;re new to how AI search picks its sources, our{' '}
+          <A href="/aeo-geo-for-devtools">
+            AEO and GEO guide for developer tools
+          </A>{' '}
+          covers the basics.
+        </P>
+
+        <H2 id="citations-by-stage">
+          Comparison pages earn 61% of AI citations, thought leadership earns
+          30%
+        </H2>
+        <P>
+          Comparison pages, meaning listicles, roundups and &ldquo;X vs Y&rdquo;
+          pages, earn more than twice their share of citations.
+        </P>
+        <Bullets
+          items={[
+            <>
+              <B>Comparison pages</B> were 26% of the cited pages and earned 61%
+              of the citations.
+            </>,
+            <>
+              <B>Thought leadership</B> pages were 59% of the cited pages and
+              earned 30%.
+            </>,
+            <>
+              <B>Tutorials</B> were 15% of the cited pages and earned 9%.
+            </>,
+          ]}
+        />
+        <P>
+          Between 26% and 61%, there&rsquo;s a 35-point gap. All three groups
+          answered the same questions, in the same assistants, over the same 3
+          months. What separates them is the type of page.
+        </P>
+        <Sidenote title="How we worked out “citation yield”">
+          <p>
+            Citation yield is a stage&rsquo;s share of citations divided by its
+            share of pages.
+          </p>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {[
+              ['Comparison pages', '61% ÷ 26%', '2.4x'],
+              ['Thought leadership', '30% ÷ 59%', '0.5x'],
+              ['Tutorials', '9% ÷ 15%', '0.6x'],
+            ].map(([name, sum, x]) => (
+              <li
+                key={name}
+                className="rounded-xl bg-white px-4 py-3 ring-1 ring-[#5e5285]/10"
+              >
+                <span className="block text-sm text-gray-500">{name}</span>
+                <span className="font-code text-sm text-gray-500">
+                  {sum} ={' '}
+                </span>
+                <span
+                  className={`font-code text-xl font-semibold ${
+                    x === '2.4x' ? 'text-primary' : 'text-gray-900'
+                  }`}
+                >
+                  {x}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Above 1x, a stage earns more than its share of citations. Only
+            comparison pages do.
+          </p>
+        </Sidenote>
+
+        <H2 id="one-page">One comparison page earned 55% of all citations</H2>
+        <P>
+          A single comparison listicle was cited in 267 AI answers. That&rsquo;s
+          55% of the 485 citations in the study.
+        </P>
+
+        <ChartCard
+          title="One comparison page earned more citations than 16 thought leadership pages combined"
+          subtitle="AI citations, all four assistants."
+        >
+          <OneVsAll />
+        </ChartCard>
+
+        <P>
+          All 16 thought leadership pages combined were cited 147 times. Without
+          that one page, the other six comparison pages averaged about 5
+          citations each.
+        </P>
+        <P>
+          So the winning page takes most of the citations. A comparison page has
+          to be the best answer to the question, not just one of the answers.
+        </P>
+
+        <H2 id="by-assistant">
+          ChatGPT sends 81% of its citations to comparison pages
+        </H2>
+        <P>We also looked at how each assistant split its citations.</P>
+
+        <ChartCard
+          title="Every assistant that cited pages sent at least half to comparison pages"
+          subtitle="Share of each assistant’s citations that went to comparison pages."
+        >
+          <AssistantShare />
+        </ChartCard>
+
+        <Bullets
+          items={[
+            <>
+              <B>ChatGPT</B> sent 74 of its 91 citations (81%) to comparison
+              pages.
+            </>,
+            <>
+              <B>Google AI Overviews</B> sent 57% of its 169 citations.
+            </>,
+            <>
+              <B>Perplexity</B> sent 56% of its 225 citations.
+            </>,
+            <>
+              <B>Claude</B> cited no web sources in 1,700 answers.
+            </>,
+          ]}
+        />
+        <P>
+          No assistant that cited pages sent less than half its citations to
+          comparison pages.
+        </P>
+        <P>
+          ChatGPT is the most selective. It cited only 8 pages in total, against
+          19 for Perplexity and 17 for Google AI Overviews.
+        </P>
+        <Sidenote title="Why Claude shows zero">
+          <p>
+            Claude&rsquo;s answers in this study didn&rsquo;t cite any web
+            sources. That likely reflects how the answers were collected rather
+            than how Claude ranks pages, so don&rsquo;t read it as Claude
+            ignoring your content.
+          </p>
+        </Sidenote>
+
+        <H2 id="by-question">
+          Comparison pages get cited for half of all buyer questions
+        </H2>
+        <P>
+          Next, we counted how many of the 71 questions led AI to cite each type
+          of page.
+        </P>
+
+        <ChartCard
+          title="Comparison pages were cited for 35 of the 71 buyer questions"
+          subtitle="Buyer questions, out of 71, that led AI to cite each type of page at least once."
+        >
+          <QuestionColumns />
+        </ChartCard>
+
+        <Bullets
+          items={[
+            <>
+              <B>Comparison pages</B> were cited for 35 of the 71 questions.
+            </>,
+            <>
+              <B>Thought leadership</B> was cited for 21.
+            </>,
+            <>
+              <B>Tutorials</B> were cited for 5.
+            </>,
+          ]}
+        />
+        <P>
+          The questions that pulled comparison pages were shortlisting
+          questions, the kind a buyer asks when choosing between options.
+        </P>
+        <P>
+          Tutorials were cited less often, but they earned more per page when
+          they were: the typical tutorial earned 6 citations, against 4 for a
+          comparison page and 2.5 for a thought leadership page.
+        </P>
+
+        <H2 id="how-to-check">How to find which of your pages AI cites</H2>
+        <P>You can check your own split in two steps.</P>
+        <H3>List the questions buyers ask AI</H3>
+        <P>
+          Write down 20 to 50 questions buyers ask while choosing a tool like
+          yours. Include &ldquo;best X for Y&rdquo; and &ldquo;X vs Y&rdquo;
+          questions, not just &ldquo;what is X&rdquo;.
+        </P>
+        <H3>Check which of your pages get cited</H3>
+        <P>
+          Run the questions in ChatGPT, Perplexity, Google AI Overviews and
+          Claude, or track them with an AI visibility tool such as Scrunch or
+          Ahrefs Brand Radar.
+        </P>
+        <P>
+          Note every page of yours that gets cited, then group the pages by
+          funnel stage.
+        </P>
+        <P>
+          If most of your cited pages are thought leadership, you likely have a
+          gap in the middle of the funnel.
+        </P>
+        <Sidenote>
+          <p>
+            One study isn&rsquo;t a prediction. Your category, your competitors
+            and your existing pages all change the split. Use these numbers to
+            prioritize, not to forecast.
+          </p>
+        </Sidenote>
+
+        <H2 id="methodology">Methodology</H2>
+        <P>
+          We tracked 71 non-branded buyer questions about developer marketing
+          between 31 August and 29 November 2026.
+        </P>
+        <P>
+          Each question ran in ChatGPT, Perplexity, Google AI Overviews and
+          Claude, producing 6,559 answers.
+        </P>
+        <P>We sorted every cited page into one of three funnel stages.</P>
+
+        <ChartCard
+          title="How we sorted cited pages"
+          footer="For each stage, we counted how often AI assistants cited those pages when answering buyer questions."
+        >
+          <FrameworkCards />
+        </ChartCard>
+
+        <P>
+          An AI citation is one answer that links to a page as a source. An
+          answer that cites two pages counts twice.
+        </P>
+        <P>
+          27 pages were cited at least once, for 485 citations in total. Service
+          pages, homepages and pages that didn&rsquo;t fit one stage were left
+          out.
+        </P>
+
+        <H2 id="final-thoughts">Final thoughts</H2>
+        <P>
+          Over 3 months of AI answers, comparison pages earned 61% of the
+          citations from 26% of the pages.
+        </P>
+
+        <div className="bg-gradient-brand relative isolate mt-8 overflow-hidden rounded-2xl p-6 shadow-lg sm:p-8">
+          <div
+            aria-hidden="true"
+            className="absolute -top-16 -right-16 -z-10 h-48 w-48 rounded-full bg-amber-300/20 blur-2xl"
+          />
+          <h3 className="font-code text-xl font-semibold text-white">
+            The takeaways
           </h3>
-          <ol className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-10">
-            {article.sample.zoom.map((z, i) => (
-              <li
-                key={z.label}
-                className="relative flex items-center gap-x-4 rounded-2xl bg-white/5 px-5 py-4 ring-1 ring-white/10"
-              >
-                <span className="font-code shrink-0 text-3xl font-semibold text-white">
-                  {z.value}
-                </span>
-                <span className="text-sm text-white/80">{z.label}</span>
-                {i < article.sample.zoom.length - 1 && (
-                  // Centered in the 40px gap: half the gap plus half the badge
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1/2 -right-[34px] z-10 hidden size-7 -translate-y-1/2 items-center justify-center rounded-full bg-[#2a2545] ring-1 ring-white/20 lg:flex"
-                  >
-                    <ChevronRightIcon className="size-4 text-amber-300" />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 2. Method, the same in every article */}
-      <section className="py-14 sm:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          <div>
-            <h2 className={h2}>How we analyze AEO performance</h2>
-            <div className="mt-10 space-y-5 text-lg text-gray-600">
-              <p>{methodIntro.lead}</p>
-              <ul className="space-y-3">
-                {methodIntro.stages.map((s) => (
-                  <li key={s.label} className="flex gap-x-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 size-3 shrink-0 rounded-full"
-                      style={{ backgroundColor: stages[s.key].color }}
-                    />
-                    <span>
-                      <strong className="font-semibold text-gray-900">
-                        {s.label}
-                      </strong>{' '}
-                      {s.text}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p>{methodIntro.close}</p>
-            </div>
-          </div>
-          <FunnelFramework highlight="middle" highlightLabel="Most cited" />
-        </div>
-      </section>
-
-      {/* 3-5. The headline finding, then the figures */}
-      <section
-        id="the-data"
-        className="scroll-mt-24 bg-[#f4f1f8] py-14 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="bg-gradient-brand relative isolate overflow-hidden rounded-3xl p-8 shadow-xl sm:p-12">
-            <div
-              aria-hidden="true"
-              className="absolute -top-24 -right-24 -z-10 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl"
-            />
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
-              <div>
-                <span className="rounded-full bg-amber-400 px-3 py-1 text-sm font-semibold text-gray-900">
-                  The headline finding
-                </span>
-                <h2 className="font-code mt-6 text-2xl leading-snug font-semibold text-balance text-white sm:text-3xl">
-                  {article.headline}
-                </h2>
-                <p className="mt-6 flex items-start gap-x-2 border-t border-white/15 pt-5 text-sm text-white/75">
-                  <CircleStackIcon
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0"
-                  />
-                  {article.dataLine}
-                </p>
-              </div>
-              <HeadlineGrids
-                stageName={stages[headlineRow.stage].name}
-                pagesLit={headlineRow.pages}
-                pagesTotal={totals.pages}
-                share={headlineRow.citationShare}
-              />
-            </div>
-          </div>
-
-          <h2 className={`${h2} mt-16 sm:mt-20`}>The data</h2>
-          <div className="mt-10 space-y-6">
-            <Figure
-              label="Figure 1"
-              title={figures.share.title}
-              note={figures.share.note}
-              stat={figures.share.stat}
-              source={article.source}
-            >
-              <ShareBars rows={rows} totals={totals} />
-            </Figure>
-
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <Figure
-                label="Figure 2"
-                title={figures.versus.title}
-                note={figures.versus.note}
-                stat={figures.versus.stat}
-                source={article.source}
-              >
-                <VersusBars
-                  page={versus.page}
-                  groupLabel={versus.groupLabel}
-                  groupPages={groupPages}
-                />
-              </Figure>
-              <Figure
-                label="Figure 3"
-                title={figures.median.title}
-                note={figures.median.note}
-                stat={figures.median.stat}
-                source={article.source}
-              >
-                <TotalVsMedian rows={rows} caption={article.medianCaption} />
-              </Figure>
-            </div>
-
-            <Figure
-              label="Figure 4"
-              title={figures.pages.title}
-              note={figures.pages.note}
-              stat={figures.pages.stat}
-              source={article.source}
-            >
-              <PageBars rows={rows} />
-            </Figure>
-
-            <Figure
-              label="Figure 5"
-              title={figures.platforms.title}
-              note={figures.platforms.note}
-              stat={figures.platforms.stat}
-              source={article.source}
-            >
-              <PlatformBars platforms={article.platforms} />
-            </Figure>
-
-            <Figure
-              label="Figure 6"
-              title={figures.questions.title}
-              note={figures.questions.note}
-              stat={figures.questions.stat}
-              source={article.source}
-            >
-              <QuestionCards groups={article.questions} totalQuestions={71} />
-            </Figure>
-
-            {/* Accessible fallback for every chart above */}
-            <Figure
-              label="Table 1"
-              title={figures.table.title}
-              note={figures.table.note}
-              source={article.tableFootnote}
-            >
-              <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
-                <table className="w-full min-w-[44rem] text-left text-sm sm:text-base">
-                  <thead>
-                    <tr className="text-primary bg-[#f4f1f8] text-sm">
-                      <th
-                        scope="col"
-                        className="rounded-l-xl py-3 pr-4 pl-4 font-semibold"
-                      >
-                        Funnel stage
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-3 py-3 text-right font-semibold"
-                      >
-                        Pages cited
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-3 py-3 text-right font-semibold"
-                      >
-                        AI citations
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-3 py-3 text-right font-semibold"
-                      >
-                        Share of citations
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-3 py-3 text-right font-semibold"
-                      >
-                        Typical page (median)
-                      </th>
-                      <th
-                        scope="col"
-                        className="rounded-r-xl py-3 pr-4 pl-3 font-semibold"
-                      >
-                        Most-cited page
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((r) => {
-                      const s = stages[r.stage]
-                      const on = r.stage === 'middle'
-                      return (
-                        <tr
-                          key={r.stage}
-                          className={`border-b border-gray-100 align-top text-gray-700 ${
-                            on ? 'bg-[#f4f1f8]' : ''
-                          }`}
-                        >
-                          <th
-                            scope="row"
-                            className="py-4 pr-4 pl-2 font-normal text-gray-900"
-                          >
-                            <span className="flex gap-x-2">
-                              <span
-                                aria-hidden="true"
-                                className="mt-1.5 size-3 shrink-0 rounded-sm"
-                                style={{ backgroundColor: s.color }}
-                              />
-                              <span>
-                                <strong className="font-semibold">
-                                  {s.short}:
-                                </strong>{' '}
-                                {s.content.toLowerCase()}
-                              </span>
-                            </span>
-                          </th>
-                          <td className="font-code px-3 py-4 text-right">
-                            {r.pages}
-                          </td>
-                          <td className="font-code px-3 py-4 text-right">
-                            {r.citations}
-                          </td>
-                          <td
-                            className={`font-code px-3 py-4 text-right font-semibold ${
-                              on ? 'text-primary' : 'text-gray-900'
-                            }`}
-                          >
-                            {r.citationShare}%
-                          </td>
-                          <td className="font-code px-3 py-4 text-right">
-                            {r.median}
-                          </td>
-                          <td className="py-4 pr-2 pl-3">
-                            <Link
-                              href={r.top.path}
-                              className="text-secondary hover:text-primary underline decoration-[#916c7c]/40 underline-offset-4"
-                            >
-                              {r.top.title}
-                            </Link>{' '}
-                            <span className="font-code text-gray-500">
-                              ({r.top.citations})
-                            </span>
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </Figure>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. What we found */}
-      <section className="py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <h2 className={h2}>What we found</h2>
-          <ol className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {article.findings.map((f, i) => (
-              <li
-                key={f.title}
-                className="row-span-3 grid grid-rows-subgrid gap-y-0 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10"
-              >
-                <div className="bg-gradient-brand relative isolate overflow-hidden px-7 pt-6 pb-7">
-                  <div
-                    aria-hidden="true"
-                    className="absolute -top-16 -right-16 -z-10 h-40 w-40 rounded-full bg-amber-300/20 blur-2xl"
-                  />
-                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-white ring-1 ring-white/20">
-                    Finding {i + 1}
-                  </span>
-                  <p className="font-code mt-4 text-5xl font-semibold text-amber-300">
-                    {f.value}
-                  </p>
-                </div>
-                <h3 className="font-code text-secondary px-7 pt-6 text-lg font-semibold">
-                  {f.title}
-                </h3>
-                <p className="px-7 pt-2 pb-7 text-base text-gray-600">
-                  {f.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-
-          {/* 7. What this means */}
-          <aside className="mt-16 grid grid-cols-1 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#5e5285]/10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            <div className="bg-gradient-brand flex flex-col justify-center gap-y-4 p-8 sm:p-10">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-white/15">
-                <LightBulbIcon
+          <ul className="mt-5 space-y-4 text-base leading-7 text-white/90 sm:text-lg">
+            {[
+              'Expect comparison pages to earn the most AI citations, more than twice their share of pages.',
+              'One strong comparison page can earn more than a whole library of thought leadership.',
+              'Every assistant that cited pages sent at least half its citations to comparison pages. ChatGPT sent 81%.',
+              'You can measure your own split before you plan new content: list buyer questions, track citations, group pages by stage.',
+            ].map((t) => (
+              <li key={t} className="flex gap-x-3">
+                <CheckCircleIcon
                   aria-hidden="true"
-                  className="size-6 text-amber-300"
+                  className="mt-1 size-5 shrink-0 text-amber-300"
                 />
-              </span>
-              <h2 className="font-code text-2xl font-semibold text-white sm:text-3xl">
-                {article.implication.title}
-              </h2>
-            </div>
-            <p className="flex items-center p-8 text-lg text-gray-700 sm:p-10 sm:text-xl">
-              {article.implication.text}
-            </p>
-          </aside>
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
 
-      {/* 8. CTA */}
-      <section className="bg-gradient-brand relative isolate overflow-hidden py-14 sm:py-20">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 -left-24 -z-10 h-80 w-80 rounded-full bg-amber-300/15 blur-3xl"
-        />
-        <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
-          <h2 className="subheader-mobile-light lg:subheader-light">
-            {article.cta.title}
-          </h2>
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="#book-a-call"
-              className="rounded-md bg-amber-400 px-6 py-3.5 text-base font-semibold text-gray-900 shadow-lg shadow-black/20 transition hover:bg-amber-300 sm:text-lg"
-            >
-              Book a Discovery Call
-            </a>
-            <Link
-              href={article.cta.secondary.href}
-              className="inline-flex items-center gap-x-2 px-4 py-3 text-base font-semibold text-white hover:text-amber-300"
-            >
-              {article.cta.secondary.label}
-              <ArrowRightIcon aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <BookCall />
-    </article>
-  )
-}
+        <P>
+          If AI search is part of your plan, comparison pages are where to
+          start.
+        </P>
+        <P>
+          Want to know which of your pages AI cites?{' '}
+          <a
+            href="#book-a-call"
+            className="text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4"
+          >
+            Book a discovery call
+          </a>
+          .
+        </P>
+      </div>
+    </div>
+    <BookCall />
+  </article>
+)
 
 export default AeoArticlePage

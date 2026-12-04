@@ -98,10 +98,11 @@ const p = (
 
 const whichContentGetsCited: AeoArticle = {
   slug: 'which-content-gets-cited-by-ai',
-  title: 'Which Content Gets Cited by AI? AEO Findings | Draft.dev',
+  title:
+    'Comparison Pages Earn 61% of AI Citations (3-Month Study) | Draft.dev',
   description:
-    'We analyzed 6,559 AI answers to 71 buyer questions. Comparison pages earned 61% of AI citations, from 7 of the 27 pages cited.',
-  h1: 'Which content gets cited by AI? What 6,559 AI answers show',
+    'We asked four AI assistants 71 buyer questions for 3 months. Comparison pages earned 61% of the citations from 26% of the pages.',
+  h1: 'Comparison Pages Earn 61% of AI Citations (3-Month Study)',
   subhead:
     'For 13 weeks we asked four AI assistants 71 real buyer questions and logged every source they cited. Comparison pages won, by a wide margin.',
   datePublished: '2026-12-02',
