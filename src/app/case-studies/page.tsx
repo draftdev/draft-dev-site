@@ -1,9 +1,12 @@
 import FAQ from '@/components/global/faq'
-import { MedHeader } from '@/components/global/headers/med-header'
-import { LogosDark } from '@/components/media/logos-dark'
-import TestimonialsGroup from '@/components/media/testimonials/testimonials-group'
+import {
+  CaseStudiesHero,
+  CaseStudiesTestimonials,
+  FeaturedCaseStudy,
+  MoreCaseStudies,
+} from '@/components/media/case-studies/featured'
+import BookCall from '@/components/page-components/service-landing/book-call'
 import type { Metadata } from 'next'
-import CaseStudiesFeature from '../../components/media/case-studies/featured'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://draft.dev'),
@@ -54,16 +57,21 @@ export const metadata: Metadata = {
 export default function CaseStudyIndexPage() {
   return (
     <>
-      <MedHeader
+      <CaseStudiesHero
         title="Delivering Results"
-        descriptionOne="Leading tech companies achieve remarkable results with Draft.dev's technical content growth engines. From 346% traffic increase to significant conversion rate improvements, to top SEO and AI Search rankings."
-        descriptionTwo="Learn how we drive results for our clients."
+        descriptionOne="See how developer tool and AI companies grew their traffic, rankings and AI citations with Draft.dev."
       />
-      <CaseStudiesFeature />
-
-      <TestimonialsGroup />
-      <LogosDark />
-      <FAQ />
+      <FeaturedCaseStudy />
+      <MoreCaseStudies />
+      <CaseStudiesTestimonials />
+      <FAQ
+        className="bg-[#f4f1f8] py-12 sm:py-16"
+        callHref="#book-a-call"
+        headingClassName="subheader-mobile-gradient sm:subheader-gradient"
+        masonry
+        centered
+      />
+      <BookCall />
     </>
   )
 }
