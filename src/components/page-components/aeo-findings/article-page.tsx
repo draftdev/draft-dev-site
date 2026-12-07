@@ -1,7 +1,6 @@
 import BookCall from '@/components/page-components/service-landing/book-call'
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
-import dayjs from 'dayjs'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import {
@@ -23,13 +22,6 @@ import type { AeoArticle } from './data'
 
 const WRAP = 'mx-auto max-w-7xl px-6 lg:px-8'
 
-const facts = [
-  { value: '6,559', label: 'AI answers' },
-  { value: '71', label: 'Buyer questions' },
-  { value: '4', label: 'AI assistants' },
-  { value: '3', label: 'Months' },
-]
-
 const keyFindings = [
   {
     id: 'finding-1',
@@ -39,7 +31,7 @@ const keyFindings = [
   {
     id: 'finding-2',
     value: '55%',
-    text: 'of all citations went to one comparison page',
+    text: 'of all citations went to the one page that best fit the question',
   },
   {
     id: 'finding-3',
@@ -59,7 +51,7 @@ const examples = [
   {
     type: 'Listicle',
     url: 'yourcompany.com/blog/best-agentic-ai-platforms',
-    title: 'Best Agentic AI Platforms in 2026',
+    title: 'Best Agentic AI Platforms',
     line: '8 platforms compared on features and pricing',
   },
   {
@@ -93,13 +85,6 @@ const buyerQuestions = [
   },
 ]
 
-// Splits a trailing "(3-Month Study)" off the title so it never breaks
-// across lines at the hyphen
-const h1Parts = (h1: string) => {
-  const m = h1.match(/^(.*) (\([^)]*\))$/)
-  return m ? { main: m[1], tail: m[2] } : { main: h1, tail: '' }
-}
-
 const Note = ({ children }: { children: ReactNode }) => (
   <p className="border-l-2 border-[#544b84] pl-4 text-base leading-7 text-gray-600">
     {children}
@@ -132,7 +117,7 @@ const Finding = ({
       className={`${WRAP} grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16`}
     >
       <div>
-        <p className="text-secondary text-sm font-semibold">Finding {n}</p>
+        <p className="text-secondary text-base font-semibold">Finding {n}</p>
         <h2 className="font-code mt-2 text-2xl leading-snug font-semibold text-balance text-gray-900 sm:text-3xl">
           {title}
         </h2>
@@ -152,7 +137,7 @@ const Finding = ({
 const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
   <article>
     <ChartMotion />
-    {/* Hero: what we did, then the size of the study in one row */}
+    {/* Hero: what we did, beside example comparison pages */}
     <header className="bg-gradient-brand relative isolate overflow-hidden">
       <div
         aria-hidden="true"
@@ -168,22 +153,15 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
               AEO Findings
             </Link>
             <h1 className="font-code mt-4 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
-              {h1Parts(article.h1).main}{' '}
-              <span className="whitespace-nowrap">
-                {h1Parts(article.h1).tail}
-              </span>
+              {article.h1}
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-white/90">
-              Between 31 August and 29 November 2026, we asked ChatGPT,
-              Perplexity, Google AI Overviews and Claude the same 71 buyer
-              questions about developer marketing, then sorted every page they
-              cited by funnel stage.
+              We asked ChatGPT, Perplexity, Google AI Overviews and Claude the
+              same 71 buyer questions about developer marketing, then sorted
+              every page they cited by funnel stage.
             </p>
             <p className="mt-6 text-sm text-white/70">
-              By Draft.dev ·{' '}
-              <time dateTime={article.datePublished}>
-                {dayjs(article.datePublished).format('MMMM D, YYYY')}
-              </time>
+              By {article.author.name}, {article.author.role}
             </p>
           </div>
           <figure>
@@ -221,35 +199,26 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
             </figcaption>
           </figure>
         </div>
-        <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-4">
-          {facts.map((f) => (
-            <div key={f.label} className="flex flex-col-reverse">
-              <dt className="mt-1 text-sm text-white/80 sm:text-base">
-                {f.label}
-              </dt>
-              <dd className="font-code text-3xl font-semibold text-amber-300 sm:text-4xl">
-                {f.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </header>
 
     {/* The four findings at a glance */}
     <section aria-labelledby="summary" className="border-b border-gray-100">
       <div className={`${WRAP} py-10 sm:py-12`}>
-        <h2 id="summary" className="text-sm font-semibold text-gray-500">
+        <h2
+          id="summary"
+          className="font-code text-2xl font-semibold text-gray-900 sm:text-3xl"
+        >
           What we found
         </h2>
-        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {keyFindings.map((k, i) => (
             <li key={k.id}>
               <a
                 href={`#${k.id}`}
                 className="flex h-full flex-col rounded-2xl bg-[#f8f6fb] p-5 ring-1 ring-[#5e5285]/10 transition hover:ring-[#544b84]/40"
               >
-                <span className="text-secondary text-xs font-semibold">
+                <span className="text-secondary text-sm font-semibold">
                   Finding {i + 1}
                 </span>
                 <span className="font-code text-primary mt-2 text-3xl font-semibold">
@@ -266,7 +235,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
     <Finding
       id="finding-1"
       n={1}
-      insight="Comparison pages give you the most AI visibility per page. If you write one type of page next, make it this one."
+      insight="Comparison pages give you more AI visibility per page than any other type."
       title="Comparison pages earn 61% of AI citations"
       chart={
         <ChartCard title="Share of citations vs share of pages">
@@ -289,9 +258,9 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
     <Finding
       id="finding-2"
       n={2}
-      insight="Aim to own the single best comparison page in your category, not to publish many average ones."
+      insight="AI rewards the page that fits the question best. Write each comparison page for one specific question your buyers ask."
       tinted
-      title="One comparison page earns 55% of all citations"
+      title="AI picks one winner: the page that best fits the question"
       chart={
         <ChartCard title="AI citations: one page vs 16 pages">
           <OneVsAll />
@@ -299,14 +268,15 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
       }
     >
       <p>
-        A single comparison listicle was cited in 267 AI answers. That&rsquo;s
-        more than all 16 thought leadership pages combined, which were cited 147
-        times.
+        One comparison page was cited in 267 AI answers. That&rsquo;s 55% of
+        every citation in the study, and more than all 16 thought leadership
+        pages combined (147).
       </p>
       <p>
-        The other six comparison pages averaged about 5 citations each. To win,
-        a comparison page has to be the best answer to the question, not just
-        one of the answers.
+        The other six comparison pages averaged about 5 citations each. That
+        doesn&rsquo;t mean they were badly written. The top page matched the
+        buyer questions almost word for word, for the exact audience asking. The
+        others were broader, or covered side topics buyers rarely asked about.
       </p>
     </Finding>
 
@@ -414,9 +384,9 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
           ))}
         </ol>
         <p className="mt-8 text-base text-gray-600">
-          One study isn&rsquo;t a forecast: your category, competitors and
-          existing pages all change the split. Use these numbers to prioritize.
-          New to AI search?{' '}
+          Your split will look different, because your category, competitors and
+          existing pages all affect what AI cites. Use this study to decide what
+          to write first. New to AI search?{' '}
           <Link
             href="/aeo-geo-for-devtools"
             className="text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4"
@@ -482,7 +452,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
         <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
           {[
             'Comparison pages earn the most AI citations, more than twice their share of pages.',
-            'One strong comparison page can out-earn a whole library of thought leadership.',
+            'One comparison page that fits the question can out-earn a whole library of thought leadership.',
             'Every assistant that cited pages sent at least half its citations to comparison pages.',
             'Measure your own split before you plan new content.',
           ].map((t) => (

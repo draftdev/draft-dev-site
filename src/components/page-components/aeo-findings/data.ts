@@ -6,6 +6,7 @@ export type AeoArticle = {
   title: string // <title> and og:title
   description: string // meta description
   h1: string
+  author: { name: string; role: string }
   datePublished: string // ISO date
   dateModified: string
   // The big number and line on the hub card
@@ -14,13 +15,13 @@ export type AeoArticle = {
 
 const whichContentGetsCited: AeoArticle = {
   slug: 'which-content-gets-cited-by-ai',
-  title:
-    'Comparison Pages Earn 61% of AI Citations (3-Month Study) | Draft.dev',
+  title: 'Comparison Pages Earn 61% of AI Citations | Draft.dev',
   description:
-    'We asked four AI assistants 71 buyer questions for 3 months. Comparison pages earned 61% of the citations from 26% of the pages.',
-  h1: 'Comparison Pages Earn 61% of AI Citations (3-Month Study)',
+    'We asked four AI assistants 71 buyer questions and tracked every page they cited. Comparison pages earned 61% of the citations from 26% of the pages.',
+  h1: 'Comparison Pages Earn 61% of AI Citations',
+  author: { name: 'Mushfiq Sarker', role: 'CEO' },
   datePublished: '2026-12-02',
-  dateModified: '2026-12-02',
+  dateModified: '2026-12-07',
   teaser: {
     value: '61%',
     label: 'of AI citations went to comparison pages',

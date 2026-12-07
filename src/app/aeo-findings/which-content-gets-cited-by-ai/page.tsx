@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://draft.dev'),
   title: article.title,
   description: article.description,
-  authors: [{ name: 'Draft.dev', url: 'https://draft.dev/about' }],
+  authors: [{ name: article.author.name, url: 'https://draft.dev/about' }],
   openGraph: {
     type: 'article',
     url,
@@ -45,9 +45,10 @@ const jsonLd = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   image: `https://draft.dev${image}`,
   author: {
-    '@type': 'Organization',
-    name: 'Draft.dev',
-    url: 'https://draft.dev',
+    '@type': 'Person',
+    name: article.author.name,
+    jobTitle: `${article.author.role}, Draft.dev`,
+    url: 'https://draft.dev/about',
   },
   publisher: {
     '@type': 'Organization',
