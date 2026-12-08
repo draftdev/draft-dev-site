@@ -4,12 +4,14 @@ import { CalendarDaysIcon, EnvelopeIcon } from '@heroicons/react/24/outline'
 
 // The /call page's booking options, embedded so visitors can book without
 // leaving the page: Calendly on the left, the inquiry form on the right.
-const BookCall = () => {
+// Background defaults to light grey; pages whose section above is tinted
+// pass bg-white so the two tints do not meet
+const BookCall = ({ className = 'bg-gray-50' }: { className?: string }) => {
   return (
     // Extra bottom padding: the footer CTA overlaps the last section by ~136px.
     <section
       id="book-a-call"
-      className="scroll-mt-32 bg-gray-50 pt-14 pb-16 sm:pt-16 sm:pb-20"
+      className={`scroll-mt-32 py-12 sm:py-16 ${className}`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">

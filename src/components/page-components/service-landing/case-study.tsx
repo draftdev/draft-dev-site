@@ -13,6 +13,8 @@ interface CaseStudyProps {
   secondaryLink?: { text: string; href: string }
   // Crop position for tall images, e.g. "top"
   imagePosition?: string
+  // Section padding; pages that set the case study inside a band pass their own
+  className?: string
 }
 
 const CaseStudy = ({
@@ -21,17 +23,18 @@ const CaseStudy = ({
   stats,
   href,
   image,
-  eyebrow = 'Case Study',
+  eyebrow = 'Case study',
   ctaText = 'Read the full case study',
   secondaryLink = { text: 'View other case studies', href: '/case-studies' },
   imagePosition = 'center',
+  className = 'py-12 sm:py-16',
 }: CaseStudyProps) => {
   return (
-    <section className="py-12 sm:py-16">
+    <section className={className}>
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="bg-gradient-brand overflow-hidden rounded-4xl shadow-xl lg:grid lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="p-8 sm:p-12">
-            <p className="font-code text-sm font-semibold tracking-widest text-amber-300 uppercase">
+            <p className="font-code text-sm font-semibold text-amber-300">
               {eyebrow}
             </p>
             <h2 className="font-code mt-4 text-2xl leading-tight font-semibold text-white sm:text-4xl">
@@ -40,17 +43,17 @@ const CaseStudy = ({
             <p className="mt-5 max-w-2xl text-lg text-gray-100">{summary}</p>
 
             <dl
-              className={`mt-8 grid grid-cols-1 gap-4 ${
+              className={`mt-8 grid auto-rows-fr grid-cols-1 gap-3 sm:gap-4 ${
                 stats.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
               }`}
             >
               {stats.map((stat) => (
                 <div
                   key={stat.value}
-                  className="flex flex-col-reverse justify-end gap-y-1 rounded-2xl bg-white/10 p-5 ring-1 ring-white/15"
+                  className="flex flex-row-reverse items-center justify-end gap-x-4 rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/15 sm:flex-col-reverse sm:items-start sm:gap-x-0 sm:gap-y-1 sm:p-5"
                 >
                   <dt className="text-sm text-gray-200">{stat.label}</dt>
-                  <dd className="font-code text-3xl font-semibold text-white">
+                  <dd className="font-code min-w-20 shrink-0 text-2xl font-semibold text-white sm:min-w-0 sm:text-3xl">
                     {stat.value}
                   </dd>
                 </div>

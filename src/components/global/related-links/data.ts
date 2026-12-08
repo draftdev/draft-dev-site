@@ -61,8 +61,8 @@ export const relatedLinks: Record<string, RelatedEntry> = {
         href: 'https://draft.dev/reddit-marketing-for-devtools',
       },
       {
-        name: 'Paid Content Promotion',
-        href: 'https://draft.dev/paid-content-promotion',
+        name: 'Newsletter Services',
+        href: 'https://draft.dev/newsletter-services-for-devtools',
       },
     ],
   },

@@ -6,6 +6,8 @@ interface HeroProps {
   title: string
   description: string
   primaryCTA: { text: string; href: string }
+  // Optional text link beside the main button, e.g. a jump to a section
+  secondaryCTA?: { text: string; href: string }
   guide: {
     badge: string
     title: string
@@ -20,9 +22,15 @@ interface HeroProps {
 // beside the copy, the primary CTA uses a bright accent so it stands out on
 // the brand gradient, and the client logo strip lives inside the hero (as on
 // the homepage) so there is no seam between the hero and the next section.
-const Hero = ({ title, description, primaryCTA, guide }: HeroProps) => {
+const Hero = ({
+  title,
+  description,
+  primaryCTA,
+  secondaryCTA,
+  guide,
+}: HeroProps) => {
   return (
-    <section className="bg-gradient-brand pt-12 pb-12 sm:pt-16">
+    <section className="bg-gradient-brand py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-16">
           <div>
@@ -52,7 +60,7 @@ const Hero = ({ title, description, primaryCTA, guide }: HeroProps) => {
             <p className="sm:paragraph-light text-base text-gray-100">
               {description}
             </p>
-            <div className="mt-10">
+            <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
               {/* Plain anchor: jumps to the booking section on this page */}
               <a
                 href={primaryCTA.href}
@@ -60,6 +68,14 @@ const Hero = ({ title, description, primaryCTA, guide }: HeroProps) => {
               >
                 {primaryCTA.text}
               </a>
+              {secondaryCTA && (
+                <a
+                  href={secondaryCTA.href}
+                  className="py-2 text-base font-semibold text-white hover:text-gray-200 sm:text-lg"
+                >
+                  {secondaryCTA.text} <span aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -79,7 +95,7 @@ const Hero = ({ title, description, primaryCTA, guide }: HeroProps) => {
               />
             </div>
             <div className="min-w-0 lg:px-3 lg:pt-4 lg:pb-2">
-              <p className="text-sm font-semibold tracking-wide text-amber-300 uppercase">
+              <p className="text-sm font-semibold text-amber-300">
                 {guide.badge}
               </p>
               <p className="font-code mt-1 text-base font-semibold text-white lg:text-lg">
