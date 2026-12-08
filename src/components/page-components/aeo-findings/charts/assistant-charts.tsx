@@ -20,9 +20,11 @@ type Row = {
   display: string // the value as printed
   note: string
   highlight?: boolean
+  detail?: string
 }
 
-// Horizontal bars, label above each bar and value beside it
+// Horizontal bars, label above each bar and value beside it, with an
+// optional line of detail under the bar
 const BarList = ({ rows, max }: { rows: Row[]; max: number }) => (
   <ul className="space-y-6">
     {rows.map((r) => (
@@ -44,6 +46,9 @@ const BarList = ({ rows, max }: { rows: Row[]; max: number }) => (
             <span className={`${NOTE} whitespace-nowrap`}>{r.note}</span>
           </p>
         </div>
+        {r.detail && (
+          <p className="mt-2 text-xs text-gray-600 sm:text-sm">{r.detail}</p>
+        )}
       </li>
     ))}
   </ul>
@@ -93,6 +98,7 @@ export const SiteOverlap = () => (
 )
 
 // 2. Share of each assistant's citations that went to community sites
+// The detail line counts the AI answers that cited each big community site
 export const CommunityShare = () => (
   <BarList
     max={100}
@@ -103,18 +109,21 @@ export const CommunityShare = () => (
         display: '21%',
         note: '2,131 of 10,121 citations',
         highlight: true,
+        detail: 'Reddit 407 · YouTube 401 · Medium 112 · Quora 84 answers',
       },
       {
         label: 'Perplexity',
         value: 7,
         display: '7%',
         note: '602 of 8,291 citations',
+        detail: 'Reddit 3 · YouTube 1 · Medium 11 · Quora 0 answers',
       },
       {
         label: 'ChatGPT',
         value: 4,
         display: '4%',
         note: '524 of 12,464 citations',
+        detail: 'Reddit 17 · YouTube 4 · Medium 3 · Quora 0 answers',
       },
     ]}
   />

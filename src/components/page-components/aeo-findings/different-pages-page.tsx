@@ -13,10 +13,8 @@ import {
   BrowserCard,
   Finding,
   HowTo,
-  InfoBox,
   KeyFindings,
   Methodology,
-  Note,
   Takeaways,
 } from './layout'
 
@@ -69,14 +67,6 @@ const examples = [
   },
 ]
 
-// AI answers that cited each community site, by assistant
-const communitySites = [
-  { site: 'Reddit', google: 407, perplexity: 3, chatgpt: 17 },
-  { site: 'YouTube', google: 401, perplexity: 1, chatgpt: 4 },
-  { site: 'Medium', google: 112, perplexity: 11, chatgpt: 3 },
-  { site: 'Quora', google: 84, perplexity: 0, chatgpt: 0 },
-]
-
 // The size of the data behind each assistant
 const assistants = [
   { name: 'ChatGPT', answers: '1,640', citations: '12,464', sites: '1,331' },
@@ -87,7 +77,6 @@ const assistants = [
     sites: '1,483',
   },
   { name: 'Perplexity', answers: '1,550', citations: '8,291', sites: '1,122' },
-  { name: 'Claude', answers: '1,700', citations: '0', sites: '0' },
 ]
 
 const TH = 'py-2 text-left text-xs font-semibold text-gray-500'
@@ -98,7 +87,7 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
   <ArticleShell>
     <ArticleHero
       article={article}
-      summary="We asked ChatGPT, Perplexity and Google AI Overviews the same 71 buyer questions about developer marketing, then compared every website and page they cited."
+      summary="We asked ChatGPT, Perplexity and Google AI Overviews the same 71 buyer questions, then compared every website and page they cited."
       visual={
         <figure>
           <p className="rounded-xl bg-white/10 px-4 py-3 text-sm text-white ring-1 ring-white/20">
@@ -145,10 +134,6 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
         Each assistant also cast its own net. Google AI Overviews cited the most
         websites (1,483), then ChatGPT (1,331) and Perplexity (1,122).
       </p>
-      <Note>
-        Claude cited no web sources in 1,700 answers, so this study compares the
-        other three.
-      </Note>
     </Finding>
 
     <Finding
@@ -172,31 +157,6 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
         Google cited Reddit in 407 answers and YouTube in 401, about 1 in 4 of
         its answers each. ChatGPT cited them 17 and 4 times.
       </p>
-      <InfoBox
-        title="AI answers that cited each community site"
-        subtitle="Out of about 1,600 answers per assistant"
-      >
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-gray-100">
-              <th className={TH}>Site</th>
-              <th className={`${TH} text-right`}>Google</th>
-              <th className={`${TH} text-right`}>Perplexity</th>
-              <th className={`${TH} text-right`}>ChatGPT</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {communitySites.map((c) => (
-              <tr key={c.site}>
-                <td className={TD}>{c.site}</td>
-                <td className={`${NUM} text-primary`}>{c.google}</td>
-                <td className={NUM}>{c.perplexity}</td>
-                <td className={NUM}>{c.chatgpt}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </InfoBox>
     </Finding>
 
     <Finding
@@ -296,10 +256,9 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
       }
     >
       <p>
-        We tracked 71 non-branded buyer questions about developer marketing from
-        31 August to 29 November 2026, the same questions as our first study.
-        Each ran in ChatGPT, Perplexity, Google AI Overviews and Claude, giving
-        6,559 answers.
+        We tracked 71 non-branded buyer questions from 31 August to 29 November
+        2026, the same questions as our first study. Each ran in ChatGPT,
+        Perplexity and Google AI Overviews, giving 4,859 answers.
       </p>
       <p>
         The data comes from Scrunch, which logs every source an assistant cites.
