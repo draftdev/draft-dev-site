@@ -4,17 +4,75 @@ import TestimonialCarousel from '@/components/media/testimonials/testimonial-car
 import TestimonialsCarousel from '@/components/media/testimonials/testimonials-carousel'
 import BookCall from '@/components/page-components/service-landing/book-call'
 import CaseStudy from '@/components/page-components/service-landing/case-study'
-import Features from '@/components/page-components/service-landing/features'
+import {
+  AuditReport,
+  DocsSite,
+  IndexCheck,
+} from '@/components/page-components/service-landing/docs-visuals'
 import Hero from '@/components/page-components/service-landing/hero'
 import Partner from '@/components/page-components/service-landing/partner'
+import ServiceDetails, {
+  type ServiceDetail,
+} from '@/components/page-components/service-landing/service-details'
 
+import {
+  ClipboardDocumentCheckIcon,
+  MagnifyingGlassIcon,
+  PencilSquareIcon,
+} from '@heroicons/react/24/outline'
 import type { Metadata } from 'next'
 
 const description =
-  'Technical documentation services for developer tools. We create documentation, product guides and tested code samples, each reviewed by a subject matter expert.'
+  'Technical documentation services for developer tools: docs audits, docs creation and discoverability in Google and AI search, with every code sample tested.'
 
 const heroDescription =
-  'Our technical documentation services help developers get started faster. We create docs, product guides and code samples, with every sample tested by an engineer and every page reviewed by a subject matter expert.'
+  'We audit your docs, create new ones and make sure developers and AI assistants can find them. An engineer tests every code sample.'
+
+// The 3 documentation services, in the order a buyer usually needs them
+const services: ServiceDetail[] = [
+  {
+    id: 'documentation-audit',
+    label: 'Documentation Audit',
+    icon: ClipboardDocumentCheckIcon,
+    summary: "We test your docs on your latest release and flag what's broken.",
+    text: "Products change faster than docs. We test your docs against your current release and show you exactly what's broken.",
+    steps: [
+      'Run every documented workflow',
+      'Test every code sample and command',
+      'Log what is broken or out of date',
+      'Rank every fix by impact',
+    ],
+    visual: <AuditReport />,
+  },
+  {
+    id: 'documentation-creation',
+    label: 'Documentation Creation',
+    icon: PencilSquareIcon,
+    summary: 'We write and test full docs for new products and integrations.',
+    text: 'New product, feature or integration? We plan and write the full docs set, from quickstart to API reference.',
+    steps: [
+      'Map how your product works',
+      'Plan every page developers need',
+      'Write and test every code sample',
+      'Expert review before publishing',
+    ],
+    visual: <DocsSite />,
+  },
+  {
+    id: 'documentation-discoverability',
+    label: 'Documentation Discoverability',
+    icon: MagnifyingGlassIcon,
+    summary: 'We make sure Google and AI assistants can find your latest docs.',
+    text: "If search engines can't index your docs, developers won't find them, and AI assistants answer with outdated code.",
+    steps: [
+      'Check which pages are indexed',
+      'Find crawl, link and SEO blockers',
+      'Fix structure, links and metadata',
+      'Track AI search every month',
+    ],
+    visual: <IndexCheck />,
+  },
+]
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://draft.dev'),
@@ -77,36 +135,11 @@ export default function TechnicalDocumentationServices() {
         }}
       />
       <main>
-        <Features
-          title="Docs Developers Can Trust"
-          subtitle="Accurate, tested and easy to follow"
-          features={[
-            {
-              title: 'Getting-started guides',
-              description:
-                'We create quickstarts, how-tos and product guides that take developers from sign-up to a working result, in the same order a new user would follow.',
-              linkText: 'See some of our content examples',
-              linkHref: '/technical-content-examples',
-            },
-            {
-              title: 'Code samples that run',
-              description:
-                'One of our engineers runs every code sample and command, so developers can copy, paste and get a working result.',
-              linkText: 'See how we edit and test content',
-              linkHref: '/technical-editing-services',
-            },
-            {
-              title: 'Reviewed by experts',
-              description:
-                'A subject matter expert checks every page for technical accuracy, while a technical editor keeps the structure and terms consistent across your docs.',
-              linkText: 'See how we helped clients like you',
-              linkHref: '/build-trust',
-            },
-          ]}
-        />
+        <ServiceDetails title="Our Core Offerings" services={services} />
         <SocialProof title="A growth agency with a track record" compact />
         <Partner
           title="A growth partner that understands developers"
+          squareImage
           paragraphs={[
             'Developers judge a product by its docs. If a quickstart breaks or a guide skips a step, they move on to the next tool.',
             "Many teams know their docs need work but can't spare engineers to write them. That's where technical documentation outsourcing helps, as long as the quality holds up.",
@@ -159,7 +192,7 @@ export default function TechnicalDocumentationServices() {
               label: "Of the site's AI citations come from our articles",
             },
             { value: '10x', label: 'Blog views in seven months' },
-            { value: '17 of 22', label: "Our articles on Google's first page" },
+            { value: '17', label: "Our articles on Google's first page" },
           ]}
           href="/case-studies/developer-api-platform"
           image={{
@@ -224,7 +257,22 @@ export default function TechnicalDocumentationServices() {
           {
             question: 'What do your technical documentation services include?',
             answer:
-              'Getting-started guides, how-to guides, product guides and tested code samples, each reviewed by a subject matter expert.',
+              '3 services: a documentation audit that tests your existing docs against your latest release, documentation creation for new products, features and integrations, and documentation discoverability so developers and AI assistants can find your docs.',
+          },
+          {
+            question: 'What is a documentation audit?',
+            answer:
+              'An engineer follows every documented workflow and runs every code example on the current version of your product. You get a report of what is outdated or broken, and the fix for each issue, ranked by impact.',
+          },
+          {
+            question: "Why aren't our docs showing up in Google?",
+            answer:
+              'Common causes are pages that only render with JavaScript, pages blocked by robots.txt or noindex tags, orphan pages with no internal links, missing sitemaps, and thin or duplicate pages made at scale. Our discoverability service finds and fixes them.',
+          },
+          {
+            question: 'How do AI assistants use our documentation?',
+            answer:
+              "ChatGPT, Claude and other assistants search the web for current docs before they answer. If they can't find or read your latest pages, they fall back on older sources, which leads to outdated references and wrong code suggestions.",
           },
           {
             question:

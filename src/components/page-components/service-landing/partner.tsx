@@ -4,6 +4,9 @@ interface PartnerProps {
   title: string
   paragraphs: string[]
   image?: { src: string; alt: string }
+  // A square photo for sections with short copy, so the photo doesn't
+  // tower over the text. Defaults to the tall portrait photo.
+  squareImage?: boolean
 }
 
 const Partner = ({
@@ -13,6 +16,7 @@ const Partner = ({
     src: '/site/med-portrait/coding_draft_dev.jpg',
     alt: 'Software developers coding.',
   },
+  squareImage = false,
 }: PartnerProps) => {
   return (
     <div className="overflow-hidden bg-white py-12 sm:py-14">
@@ -42,8 +46,12 @@ const Partner = ({
                     alt={image.alt}
                     src={image.src}
                     width={400}
-                    height={500}
-                    className="rounded-xl"
+                    height={squareImage ? 400 : 500}
+                    className={
+                      squareImage
+                        ? 'aspect-square rounded-xl object-cover'
+                        : 'rounded-xl'
+                    }
                   />
                 </div>
               </div>
