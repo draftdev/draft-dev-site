@@ -4,19 +4,18 @@ import {
   Disclosure,
   DisclosureButton,
   DisclosurePanel,
+  PopoverGroup,
 } from '@headlessui/react'
 import clsx from 'clsx'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from '../link'
 
-// ⬇️ Adjust this import to your actual banner component
 import Banner from '@/components/media/banner'
 
+import { ServicesMenu, SimpleMenu } from './desktop-menus'
 import MobileNavContent from './mobile-nav-content'
-import ResourcesPopover from './resources-popover'
-import ServicesPopover from './services-popover'
+import { callHref, caseStudiesHref, menus } from './nav-config'
 
 // Used for the spacer until the header is measured on the client (and for SSR).
 const FALLBACK_NAV_HEIGHT = 120
@@ -25,25 +24,6 @@ const FALLBACK_NAV_HEIGHT = 120
 // logo row shrinks, so less of the page sits under the fixed header.
 const COMPACT_AFTER_PX = 24
 
-const NAVIGATION_CONFIG = {
-  links: [
-    { href: '/services', label: 'Services' },
-    { href: '/case-studies', label: 'Case Studies' },
-    { href: '/resources', label: 'Resources' },
-
-    /* { href: './#pricing', label: 'Pricing' }, */
-
-    /* { href: '/resources', label: 'Resources' }, */
-    { href: '/about', label: 'Company' },
-    { href: '/call', label: 'Book Discovery Call' },
-  ],
-}
-
-const STYLES = {
-  linkBase:
-    'text-sm md:text-base lg:text-base xl:text-lg font-medium transition-colors duration-200',
-  textColor: 'text-gray-700 hover:text-gray-900',
-}
 function HamburgerIconInline({
   className = 'h-5 w-5',
 }: {
@@ -82,11 +62,35 @@ function CloseIconInline({ className = 'h-5 w-5' }: { className?: string }) {
   )
 }
 
-function DynamicNavbar() {
-  const pathname = usePathname()
-  const [isResourcesOpen, setisResourcesOpen] = useState(false)
-  const [isServicesOpen, setIsServicesOpen] = useState(false)
+// Services ▾ · Case Studies · Resources ▾ · Compare ▾ · Company ▾ · button.
+// Menus open on click and close on outside click, Escape or picking a link.
+function DesktopNav() {
+  return (
+    <PopoverGroup
+      as="nav"
+      className="hidden items-center gap-x-1 lg:flex xl:gap-x-2"
+    >
+      <ServicesMenu />
+      <Link
+        href={caseStudiesHref}
+        className="rounded-md px-2 py-1 text-base font-medium whitespace-nowrap text-gray-700 hover:text-gray-900 xl:px-3 xl:text-lg"
+      >
+        Case Studies
+      </Link>
+      {menus.map((menu) => (
+        <SimpleMenu key={menu.name} name={menu.name} items={menu.items} />
+      ))}
+      <Link
+        href={callHref}
+        className="ml-2 rounded-md bg-amber-400 px-4 py-2 text-base font-semibold whitespace-nowrap text-gray-900 shadow-sm transition hover:bg-amber-300 xl:ml-4"
+      >
+        Book a Discovery Call
+      </Link>
+    </PopoverGroup>
+  )
+}
 
+function DynamicNavbar() {
   // Measure the fixed header (banner + logo row) so the spacer below it always
   // matches. The mobile drawer is deliberately excluded — it overlays content
   // instead of pushing it down.
@@ -139,97 +143,6 @@ function DynamicNavbar() {
     }
   }, [])
 
-  // Close popovers on route changes
-  useEffect(() => {
-    setisResourcesOpen(false)
-    setIsServicesOpen(false)
-  }, [pathname])
-
-  // Close Why Us popover when clicking outside
-  useEffect(() => {
-    if (!isResourcesOpen) return
-    const handleClickOutside = (event: MouseEvent) => {
-      const pop = document.getElementById('resources-popover')
-      const btn = document.getElementById('resources-button')
-      if (
-        pop &&
-        !pop.contains(event.target as Node) &&
-        btn &&
-        !btn.contains(event.target as Node)
-      ) {
-        setisResourcesOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside as EventListener)
-    return () =>
-      document.removeEventListener(
-        'mousedown',
-        handleClickOutside as EventListener,
-      )
-  }, [isResourcesOpen])
-
-  // Close Services popover when clicking outside
-  useEffect(() => {
-    if (!isServicesOpen) return
-    const handleClickOutside = (event: MouseEvent) => {
-      const pop = document.getElementById('services-popover')
-      const btn = document.getElementById('services-button')
-      if (
-        pop &&
-        !pop.contains(event.target as Node) &&
-        btn &&
-        !btn.contains(event.target as Node)
-      ) {
-        setIsServicesOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside as EventListener)
-    return () =>
-      document.removeEventListener(
-        'mousedown',
-        handleClickOutside as EventListener,
-      )
-  }, [isServicesOpen])
-
-  const DesktopNav = memo(() => (
-    <nav
-      className={`hidden items-center justify-end space-x-1 md:space-x-2 lg:flex lg:space-x-3 ${STYLES.textColor}`}
-    >
-      {NAVIGATION_CONFIG.links.map(({ href, label }) =>
-        label === 'Resources' ? (
-          <ResourcesPopover
-            key={label}
-            open={isResourcesOpen}
-            onToggle={() => {
-              setisResourcesOpen((v) => !v)
-              setIsServicesOpen(false)
-            }}
-            onClose={() => setisResourcesOpen(false)}
-          />
-        ) : label === 'Services' ? (
-          <ServicesPopover
-            key={label}
-            open={isServicesOpen}
-            onToggle={() => {
-              setIsServicesOpen((v) => !v)
-              setisResourcesOpen(false)
-            }}
-            onClose={() => setIsServicesOpen(false)}
-          />
-        ) : (
-          <Link
-            key={href}
-            href={href}
-            className={`px-1 pt-1 whitespace-nowrap md:px-2 lg:px-3 xl:px-4 ${STYLES.linkBase} ${STYLES.textColor}`}
-          >
-            {label}
-          </Link>
-        ),
-      )}
-    </nav>
-  ))
-  DesktopNav.displayName = 'DesktopNav'
-
   return (
     <>
       <div
@@ -256,7 +169,8 @@ function DynamicNavbar() {
           </div>
         </div>
 
-        <header>
+        {/* relative: the Services menu spans the full width under the header */}
+        <header className="relative">
           <Disclosure as="div" className="w-full">
             {({ open, close }) => (
               <>
@@ -303,10 +217,7 @@ function DynamicNavbar() {
 
                   {/* Mobile drawer */}
                   <DisclosurePanel className="bg-white shadow-sm lg:hidden">
-                    <MobileNavContent
-                      links={NAVIGATION_CONFIG.links}
-                      onNavigate={close}
-                    />
+                    <MobileNavContent onNavigate={close} />
                   </DisclosurePanel>
                 </div>
               </>

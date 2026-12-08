@@ -1,48 +1,43 @@
 'use client'
 
+import { ChevronDownIcon } from '@heroicons/react/20/solid'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React, { memo, useCallback } from 'react'
 import { Link } from '../link'
+import {
+  callHref,
+  caseStudiesHref,
+  menus,
+  serviceSteps,
+  servicesPromos,
+  type NavItem,
+} from './nav-config'
 
-interface NavLink {
-  href: string
-  label: string
-}
+const Chevron = ({ className = 'size-5' }: { className?: string }) => (
+  <ChevronDownIcon
+    aria-hidden="true"
+    className={`${className} shrink-0 text-gray-400 transition-transform group-open:rotate-180`}
+  />
+)
 
-interface MobileNavProps {
-  links: NavLink[]
-  onNavigate?: () => void
-}
+const sectionSummary =
+  'flex w-full cursor-pointer list-none items-center justify-between px-6 py-3 text-base font-medium text-gray-900 hover:bg-gray-50 [&::-webkit-details-marker]:hidden'
 
-function ChevronDownIconInline({
-  className = 'h-5 w-5',
-}: {
-  className?: string
-}) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M6 8l4 4 4-4"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+const itemClass =
+  'block rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-[#f4f1f8] hover:text-gray-900'
 
-function MobileNavContent({ links, onNavigate }: MobileNavProps) {
+// Collapsible sections: Services opens to the 5 steps, and each step to its
+// services. Descriptions are left out to keep the list short.
+function MobileNavContent({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter()
 
-  const handleClick = useCallback(
+  const go = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      if (href.startsWith('http')) return
+      if (href.startsWith('mailto:')) {
+        onNavigate?.()
+        return
+      }
       e.preventDefault()
       router.push(href)
       onNavigate?.()
@@ -50,176 +45,109 @@ function MobileNavContent({ links, onNavigate }: MobileNavProps) {
     [router, onNavigate],
   )
 
-  /*   const whyUsUseCases = [
-    { name: 'Build Trust', href: '/build-trust' },
-    { name: 'Drive Awareness', href: '/drive-awareness' },
-    { name: 'Capture Leads', href: '/capture-leads' },
-  ]
-  const whyUsWhoWeHelp = [
-    { name: 'For Marketers', href: '/for-marketers' },
-    { name: 'For DevRels', href: '/for-dev-rels' },
-  ] */
-
-  const servicesUseCases = [
-    /* { name: 'Technical eBooks', href: '/learn/technical-ebooks' }, */
-    /* { name: 'Blog Content', href: '/blog-posts' }, */
-    /* { name: 'Content Refreshes', href: '/content-refreshes' },
-    { name: 'Video Tutorials', href: '/video-tutorials' }, */
-    /* { name: 'Developer Tutorials', href: '/tutorials' }, */
-    { name: 'Content Strategy', href: '/content-strategy-services' },
-    { name: 'Content Production', href: '/content-production' },
-    { name: 'Content Distribution', href: '/content-distribution' },
-    /* { name: 'AI Content Strategy', href: '/ai-content-strategy' }, */
-    /*{ name: 'Paid Content Promotion', href: '/paid-content-promotion' },*/
-  ]
-  const servicesMarketing = [
-    { name: 'Search Engine Optimization', href: '/seo-services-for-devtools' },
-    {
-      name: 'Generative Engine Optimization',
-      href: '/aeo-geo-services-for-devtools',
-    },
-    { name: 'Video Marketing', href: '/video-marketing-for-devtools' },
-    { name: 'Pay-Per-Click Advertising', href: '/ppc-for-devtools' },
-    { name: 'Reddit Marketing', href: '/reddit-marketing-for-devtools' },
-    {
-      name: 'Influencer Distribution',
-      href: '/influencer-distribution-for-devtools',
-    },
-    { name: 'Paid Sponsorships', href: '/paid-sponsorships-for-devtools' },
-  ]
-  /*   const servicesWhoWeHelp = [
-    { name: 'Draft.dev vs. Freelancers', href: '/draft-dev-vs-freelancers' },
-    { name: 'Draft.dev vs. SEO Agencies', href: '/draft-dev-vs-seo-agency' },
-    {
-      name: 'Draft.dev vs. AI Gen Content',
-      href: '/draft-dev-vs-ai-gen-content',
-    },
-  ] */
+  const ItemLinks = ({ items }: { items: NavItem[] }) => (
+    <ul className="space-y-0.5">
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link
+            href={item.href}
+            className={itemClass}
+            onClick={(e) => go(e, item.href)}
+          >
+            {item.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
 
   return (
-    <div className="flex flex-col py-2">
-      {links.map(({ href, label }) => {
-        /* if (label === 'Why Us?') {
-          return (
-            <details key={label} className="group border-b border-gray-100">
-              <summary className="flex w-full cursor-pointer list-none items-center justify-between px-6 py-3 text-base font-medium text-gray-900 hover:bg-gray-50">
-                <span>{label}</span>
-                <span className="text-gray-500 transition-transform group-open:rotate-180">
-                  <ChevronDownIconInline />
+    <div className="flex max-h-[calc(100dvh-5rem)] flex-col overflow-y-auto py-2">
+      <details className="group border-b border-gray-100">
+        <summary className={sectionSummary}>
+          Services
+          <Chevron />
+        </summary>
+        <div className="space-y-1 px-4 pb-3">
+          {serviceSteps.map((step, i) => (
+            <details key={step.name} className="group/step">
+              <summary className="flex cursor-pointer list-none items-center gap-x-3 rounded-md px-2 py-2 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+                <span className="font-code bg-primary flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white">
+                  {i + 1}
                 </span>
+                <span className="font-code text-primary grow text-sm font-semibold">
+                  {step.name}
+                </span>
+                <ChevronDownIcon
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-gray-400 transition-transform group-open/step:rotate-180"
+                />
               </summary>
-
-              <div className="pl-4">
-                <div className="border-l border-gray-100 py-2 pl-4">
-                  <h4 className="text-secondary py-1 text-sm font-medium">
-                    Use Cases
-                  </h4>
-                  {whyUsUseCases.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="flex items-center gap-2 px-6 py-2 text-sm text-gray-900 hover:bg-gray-50 hover:text-[color:var(--color-primary)]"
-                      onClick={(e) => handleClick(e, item.href)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
-
-                <div className="border-l border-gray-100 py-2 pl-4">
-                  <h4 className="text-secondary py-1 text-sm font-medium">
-                    Who We Help
-                  </h4>
-                  {whyUsWhoWeHelp.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="flex items-center gap-2 px-6 py-2 text-sm text-gray-900 hover:bg-gray-50 hover:text-[color:var(--color-primary)]"
-                      onClick={(e) => handleClick(e, item.href)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
+              <div className="ml-5 border-l border-gray-100 pl-4">
+                <ItemLinks items={step.items} />
               </div>
             </details>
-          )
-        } */
+          ))}
 
-        if (label === 'Services') {
-          return (
-            <details key={label} className="group border-b border-gray-100">
-              <summary className="flex w-full cursor-pointer list-none items-center justify-between px-6 py-3 text-base font-medium text-gray-900 hover:bg-gray-50">
-                <span>{label}</span>
-                <span className="text-gray-500 transition-transform group-open:rotate-180">
-                  <ChevronDownIconInline />
+          {/* Same 2 promos as the desktop menu, with small images */}
+          <div className="mt-3 space-y-2 border-t border-gray-100 pt-3">
+            {servicesPromos.map((promo) => (
+              <Link
+                key={promo.href}
+                href={promo.href}
+                className="flex items-center gap-x-3 rounded-md p-2 hover:bg-[#f4f1f8]"
+                onClick={(e) => go(e, promo.href)}
+              >
+                <Image
+                  src={promo.image}
+                  alt=""
+                  width={80}
+                  height={45}
+                  className="aspect-video w-20 shrink-0 rounded-md object-cover ring-1 ring-black/5"
+                />
+                <span className="min-w-0">
+                  <span className="font-code text-primary block text-xs font-semibold">
+                    {promo.label}
+                  </span>
+                  <span className="block text-sm font-semibold text-gray-900">
+                    {promo.title}
+                  </span>
                 </span>
-              </summary>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </details>
 
-              <div className="pl-4">
-                <div className="border-l border-gray-100 py-2 pl-4">
-                  <h4 className="text-secondary py-1 text-sm font-medium">
-                    DevTool Technical Content
-                  </h4>
-                  {servicesUseCases.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="flex items-center gap-2 px-6 py-2 text-sm text-gray-900 hover:bg-gray-50 hover:text-[color:var(--color-primary)]"
-                      onClick={(e) => handleClick(e, item.href)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
+      <Link
+        href={caseStudiesHref}
+        className="border-b border-gray-100 px-6 py-3 text-base font-medium text-gray-900 hover:bg-gray-50"
+        onClick={(e) => go(e, caseStudiesHref)}
+      >
+        Case Studies
+      </Link>
 
-                <div className="border-l border-gray-100 py-2 pl-4">
-                  <h4 className="text-secondary py-1 text-sm font-medium">
-                    DevTool Marketing
-                  </h4>
-                  {servicesMarketing.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="flex items-center gap-2 px-6 py-2 text-sm text-gray-900 hover:bg-gray-50 hover:text-[color:var(--color-primary)]"
-                      onClick={(e) => handleClick(e, item.href)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
+      {menus.map((menu) => (
+        <details key={menu.name} className="group border-b border-gray-100">
+          <summary className={sectionSummary}>
+            {menu.name}
+            <Chevron />
+          </summary>
+          <div className="px-4 pb-3">
+            <ItemLinks items={menu.items} />
+          </div>
+        </details>
+      ))}
 
-                <div className="border-l border-gray-100 py-2 pl-4">
-                  <h4 className="text-secondary py-1 text-sm font-medium">
-                    Compare Us
-                  </h4>
-                  {/*                   {servicesWhoWeHelp.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="flex items-center gap-2 px-6 py-2 text-sm text-gray-900 hover:bg-gray-50 hover:text-[color:var(--color-primary)]"
-                      onClick={(e) => handleClick(e, item.href)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))} */}
-                </div>
-              </div>
-            </details>
-          )
-        }
-
-        return (
-          <Link
-            key={href}
-            href={href}
-            className="px-6 py-2 text-base font-medium text-gray-900 hover:bg-gray-50 hover:text-[color:var(--color-primary)]"
-            onClick={(e) => handleClick(e, href)}
-          >
-            {label}
-          </Link>
-        )
-      })}
+      <div className="px-6 pt-4 pb-2">
+        <Link
+          href={callHref}
+          className="block w-full rounded-md bg-amber-400 px-4 py-3 text-center text-base font-semibold text-gray-900 shadow-sm transition hover:bg-amber-300"
+          onClick={(e) => go(e, callHref)}
+        >
+          Book a Discovery Call
+        </Link>
+      </div>
     </div>
   )
 }
