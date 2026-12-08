@@ -1,0 +1,54 @@
+// AEO Findings articles. Each entry holds the article's metadata and its
+// card on the /aeo-findings hub; the article body lives in its page component.
+
+export type AeoArticle = {
+  slug: string
+  title: string // <title> and og:title
+  description: string // meta description
+  h1: string
+  author: { name: string; role: string }
+  datePublished: string // ISO date
+  dateModified: string
+  // The big number and line on the hub card
+  teaser: { value: string; label: string }
+}
+
+const whichContentGetsCited: AeoArticle = {
+  slug: 'which-content-gets-cited-by-ai',
+  title: 'Comparison Pages Earn 61% of AI Citations | Draft.dev',
+  description:
+    'We asked four AI assistants 71 buyer questions and tracked every page they cited. Comparison pages earned 61% of the citations from 26% of the pages.',
+  h1: 'Comparison Pages Earn 61% of AI Citations',
+  author: { name: 'Mushfiq Sarker', role: 'CEO' },
+  datePublished: '2026-12-02',
+  dateModified: '2026-12-07',
+  teaser: {
+    value: '61%',
+    label: 'of AI citations went to comparison pages',
+  },
+}
+
+const assistantsCiteDifferentPages: AeoArticle = {
+  slug: 'ai-assistants-cite-different-pages',
+  title:
+    'ChatGPT, Perplexity and Google AI Overviews Cite Different Pages | Draft.dev',
+  description:
+    'We asked three AI assistants the same 71 buyer questions. 77% of the 2,999 websites they cited were cited by only one of them.',
+  h1: 'ChatGPT, Perplexity and Google AI Overviews Cite Different Pages',
+  author: { name: 'Mushfiq Sarker', role: 'CEO' },
+  datePublished: '2026-12-08',
+  dateModified: '2026-12-08',
+  teaser: {
+    value: '77%',
+    label: 'of cited websites were cited by only one AI assistant',
+  },
+}
+
+// Oldest first, so the hub numbers them as reports 01, 02 and so on
+export const aeoArticles: AeoArticle[] = [
+  whichContentGetsCited,
+  assistantsCiteDifferentPages,
+]
+
+export const getAeoArticle = (slug: string) =>
+  aeoArticles.find((a) => a.slug === slug)
