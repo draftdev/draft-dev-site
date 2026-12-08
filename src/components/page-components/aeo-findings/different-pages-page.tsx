@@ -88,7 +88,7 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
   <ArticleShell>
     <ArticleHero
       article={article}
-      summary="We did a deep analysis of 71 buyer questions asked in ChatGPT, Perplexity and Google AI Overviews to see which websites each AI cites."
+      summary="We did a deep analysis of 4,859 AI answers to 71 buyer questions in ChatGPT, Perplexity and Google AI Overviews, and the 30,876 sources they cited."
       visual={
         <figure>
           <p className="rounded-xl bg-white/10 px-4 py-3 text-sm text-white ring-1 ring-white/20">
