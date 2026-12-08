@@ -14,7 +14,8 @@ import type { AeoArticle } from './data'
 
 export const WRAP = 'mx-auto max-w-7xl px-6 lg:px-8'
 
-const H2 = 'font-code text-2xl font-semibold text-gray-900 sm:text-3xl'
+const H2 =
+  'font-code text-2xl leading-snug font-semibold text-balance text-gray-900 sm:text-3xl'
 const EYEBROW = 'text-secondary text-base font-semibold'
 
 export const Note = ({ children }: { children: ReactNode }) => (
@@ -82,7 +83,7 @@ export const ArticleHero = ({
       aria-hidden="true"
       className="absolute -top-32 -right-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/20 blur-3xl"
     />
-    <div className={`${WRAP} pt-12 pb-12 sm:pt-16 sm:pb-16`}>
+    <div className={`${WRAP} py-12 sm:py-16`}>
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <Link
@@ -165,9 +166,7 @@ export const Finding = ({
     >
       <div>
         <p className={EYEBROW}>Finding {n}</p>
-        <h2 className="font-code mt-2 text-2xl leading-snug font-semibold text-balance text-gray-900 sm:text-3xl">
-          {title}
-        </h2>
+        <h2 className={`${H2} mt-2`}>{title}</h2>
         <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
           {children}
         </div>
@@ -194,13 +193,13 @@ export const HowTo = ({
     <div className={WRAP}>
       <p className={EYEBROW}>How to</p>
       <h2 className={`${H2} mt-2`}>{title}</h2>
-      <ol className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <ol className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {steps.map((s, i) => (
           <li
             key={s.title}
             className="rounded-2xl bg-[#f8f6fb] p-6 ring-1 ring-[#5e5285]/10 sm:p-7"
           >
-            <span className="font-code text-primary text-sm font-semibold">
+            <span className="text-secondary text-sm font-semibold">
               Step {i + 1}
             </span>
             <h3 className="font-code mt-2 text-lg font-semibold text-gray-900">
@@ -264,10 +263,10 @@ export const Takeaways = ({
         className="absolute -top-24 -left-24 -z-10 h-80 w-80 rounded-full bg-amber-300/15 blur-3xl"
       />
       <div className={WRAP}>
-        <h2 className="font-code text-2xl font-semibold text-white sm:text-3xl">
+        <h2 className="font-code text-2xl leading-snug font-semibold text-balance text-white sm:text-3xl">
           The takeaways
         </h2>
-        <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+        <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
           {items.map((t) => (
             <li
               key={t}

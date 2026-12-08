@@ -49,7 +49,7 @@ const keyFindings = [
 const examples = [
   {
     assistant: 'Google AI Overviews',
-    url: 'reddit.com/r/devops/comments/best_agentic_ai_platform',
+    url: 'reddit.com/r/devops',
     title: 'Which agentic AI platform are you actually using?',
     type: 'A Reddit thread',
   },
@@ -81,7 +81,8 @@ const assistants = [
 
 const TH = 'py-2 text-left text-xs font-semibold text-gray-500'
 const TD = 'py-2.5 text-sm text-gray-700'
-const NUM = 'font-code text-right text-sm font-semibold text-gray-900'
+const NUM =
+  'font-code pl-3 text-right text-xs font-semibold text-gray-900 sm:text-sm'
 
 const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
   <ArticleShell>
@@ -143,7 +144,10 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
       tinted
       title="Google AI Overviews leans on Reddit and YouTube"
       chart={
-        <ChartCard title="Share of each assistant’s citations to community sites">
+        <ChartCard
+          title="Share of each assistant’s citations to community sites"
+          footer="Source: Scrunch. Site counts are AI answers that cited each site."
+        >
           <CommunityShare />
         </ChartCard>
       }
@@ -236,9 +240,9 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
             <thead>
               <tr className="border-b border-gray-100">
                 <th className={TH}>Assistant</th>
-                <th className={`${TH} text-right`}>Answers</th>
-                <th className={`${TH} text-right`}>Citations</th>
-                <th className={`${TH} text-right`}>Websites</th>
+                <th className={`${TH} pl-3 text-right`}>Answers</th>
+                <th className={`${TH} pl-3 text-right`}>Citations</th>
+                <th className={`${TH} pl-3 text-right`}>Websites</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
