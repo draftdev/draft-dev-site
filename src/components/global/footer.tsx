@@ -77,7 +77,7 @@ const sitemap = [
     title: 'Resources',
     links: [
       { name: 'Blog', href: '/learn' },
-      { name: 'AEO Findings', href: '/aeo-geo-for-devtools' },
+      { name: 'AEO Findings', href: '/aeo-findings' },
       { name: 'Guides and Templates', href: '/resources' },
       { name: 'Newsletter', href: '/newsletter' },
       { name: 'For Marketers', href: '/for-marketers' },
