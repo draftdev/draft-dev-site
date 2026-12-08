@@ -28,7 +28,27 @@ const whichContentGetsCited: AeoArticle = {
   },
 }
 
-export const aeoArticles: AeoArticle[] = [whichContentGetsCited]
+const assistantsCiteDifferentPages: AeoArticle = {
+  slug: 'ai-assistants-cite-different-pages',
+  title:
+    'ChatGPT, Perplexity and Google AI Overviews Cite Different Pages | Draft.dev',
+  description:
+    'We asked three AI assistants the same 71 buyer questions. 77% of the 2,999 websites they cited were cited by only one of them.',
+  h1: 'ChatGPT, Perplexity and Google AI Overviews Cite Different Pages',
+  author: { name: 'Mushfiq Sarker', role: 'CEO' },
+  datePublished: '2026-12-08',
+  dateModified: '2026-12-08',
+  teaser: {
+    value: '77%',
+    label: 'of cited websites were cited by only one AI assistant',
+  },
+}
+
+// Oldest first, so the hub numbers them as reports 01, 02 and so on
+export const aeoArticles: AeoArticle[] = [
+  whichContentGetsCited,
+  assistantsCiteDifferentPages,
+]
 
 export const getAeoArticle = (slug: string) =>
   aeoArticles.find((a) => a.slug === slug)

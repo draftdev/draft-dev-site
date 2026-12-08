@@ -8,10 +8,10 @@ import type { ReactNode } from 'react'
 //   beside it in the same type size
 // - every value is printed as text, so nothing depends on color alone
 
-const PURPLE = '#544b84' // comparison pages, the highlight
-const PURPLE_LIGHT = '#a49ccb' // comparison share in a non-highlighted row
-const TOP = '#ddd8ea' // thought leadership
-const BOTTOM = '#aaa5bb' // tutorials
+export const PURPLE = '#544b84' // comparison pages, the highlight
+export const PURPLE_LIGHT = '#a49ccb' // comparison share in a non-highlighted row
+export const TOP = '#ddd8ea' // thought leadership
+export const BOTTOM = '#aaa5bb' // tutorials
 
 // The same names everywhere on the page
 export const TYPES = {
@@ -22,7 +22,7 @@ export const TYPES = {
 
 export const SOURCE = 'Source: Scrunch'
 
-const BAR = 'h-12 sm:h-14'
+export const BAR = 'h-12 sm:h-14'
 
 // Bars reveal as the chart scrolls into view. CSS only: browsers without
 // scroll-driven animations, and readers who prefer reduced motion, see the
@@ -44,11 +44,11 @@ export const ChartMotion = () => (
 @keyframes aeo-reveal-y { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 `}</style>
 )
-const VALUE = 'font-code block text-2xl font-semibold text-gray-900'
-const NOTE = 'block text-xs text-gray-500 sm:text-sm'
-const LABEL = 'text-sm font-semibold text-gray-700'
+export const VALUE = 'font-code block text-2xl font-semibold text-gray-900'
+export const NOTE = 'block text-xs text-gray-500 sm:text-sm'
+export const LABEL = 'text-sm font-semibold text-gray-700'
 // Light bars get a hairline so they hold their edge on the tinted card
-const EDGE = 'ring-1 ring-[#5e5285]/10 ring-inset'
+export const EDGE = 'ring-1 ring-[#5e5285]/10 ring-inset'
 
 // The frame every chart sits in: a plain white card with a short title,
 // the chart, and the source underneath
@@ -154,7 +154,7 @@ export const ShareStack = () => (
 // 2. One comparison page vs all thought leadership pages combined. Bars are
 // sized to the row minus a fixed gutter, so the value beside the longest bar
 // always fits on one line, at any screen width.
-const barWidth = (share: number) => `calc((100% - 9.5rem) * ${share})`
+export const barWidth = (share: number) => `calc((100% - 9.5rem) * ${share})`
 const versus = [
   {
     label: 'The top comparison page',
