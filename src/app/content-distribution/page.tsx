@@ -1,6 +1,7 @@
 import FAQ from '@/components/global/faq'
 import {
   Channels,
+  ClientsHeading,
   HowItWorks,
   ProofStats,
   Testimonials,
@@ -15,7 +16,7 @@ import type { Metadata } from 'next'
 const title =
   'Content Distribution for Developer Tools and AI Platforms - Draft.dev'
 const description =
-  'Get every piece in front of developers where they already read: developer newsletters, communities, Reddit, Hacker News, syndication sites and our network of 7,000+ developers.'
+  'Get every piece in front of developers where they already read: sponsored newsletters, Reddit, Hacker News, syndication sites, social and our network of 7,000+ developers.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://draft.dev'),
@@ -78,11 +79,12 @@ export default function ContentDistribution() {
       <main>
         <Channels />
         <HowItWorks />
-        {/* Stats and case study share one lavender band */}
-        <div className="bg-[#f4f1f8]">
-          <ProofStats />
+        <ProofStats />
+        {/* Case study and testimonials share one white band */}
+        <div className="bg-white">
+          <ClientsHeading />
           <CaseStudy
-            className="pt-8 pb-12 sm:pb-16"
+            className="pt-4"
             title="How Status Hero Grew Blog Traffic by 211%"
             summary="Status Hero wanted more trial users. We grew its blog traffic and its Medium audience, and saved the team 40 hours a week."
             stats={[
@@ -96,8 +98,8 @@ export default function ContentDistribution() {
               alt: 'Engineer presenting code to a developer audience',
             }}
           />
+          <Testimonials />
         </div>
-        <Testimonials />
       </main>
       <FAQ
         className="bg-[#f4f1f8] py-12 sm:py-16"
@@ -111,7 +113,7 @@ export default function ContentDistribution() {
           {
             question: 'Which channels do you use?',
             answer:
-              'Our developer network, developer newsletters, Reddit, Hacker News, syndication sites like DEV, Hashnode, HackerNoon, DZone and Medium, and developer communities on Discord, Slack and forums.',
+              'Our developer network, sponsored developer newsletters, Reddit, Hacker News, syndication sites like DEV, Hashnode, HackerNoon, DZone and Medium, and organic social on LinkedIn and X.',
           },
           {
             question: 'How is this different from influencer distribution?',

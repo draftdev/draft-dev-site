@@ -4,8 +4,8 @@ import {
   ArrowRightIcon,
   ChatBubbleLeftRightIcon,
   FireIcon,
-  HashtagIcon,
   NewspaperIcon,
+  ShareIcon,
   UserGroupIcon,
 } from '@heroicons/react/24/outline'
 import Link from 'next/link'
@@ -48,7 +48,7 @@ const channels: Channel[] = [
     },
   },
   {
-    title: 'Developer newsletters',
+    title: 'Sponsored newsletters',
     description: 'Sponsored placements, booked and managed for you.',
     examples: ['TLDR', 'Changelog'],
     Icon: NewspaperIcon,
@@ -72,15 +72,15 @@ const channels: Channel[] = [
   },
   {
     title: 'Syndication',
-    description: 'Adapted versions with canonical links back to your site.',
+    description: 'Your articles, adapted per site, with canonical links.',
     examples: ['DEV', 'Hashnode', 'Medium'],
     Icon: ArrowPathRoundedSquareIcon,
   },
   {
-    title: 'Developer communities',
-    description: 'Answers and posts where your users ask questions.',
-    examples: ['Discord', 'Slack', 'Forums'],
-    Icon: HashtagIcon,
+    title: 'Organic social',
+    description: 'LinkedIn and X posts written for developers, not marketers.',
+    examples: ['LinkedIn', 'X'],
+    Icon: ShareIcon,
   },
 ]
 
@@ -119,7 +119,10 @@ export function Channels() {
                   {title}
                 </h3>
               </div>
-              <p className="mt-4 text-base text-gray-600">{description}</p>
+              {/* Two lines reserved, so short copy never leaves a row uneven */}
+              <p className="mt-4 min-h-[2lh] text-base text-gray-600">
+                {description}
+              </p>
 
               {/* Example outlets, pinned to the bottom of every card */}
               <div className="mt-auto flex min-h-15 items-end justify-between gap-3 pt-6">
@@ -180,7 +183,7 @@ export function HowItWorks() {
         <h2 className={`${sectionTitle} text-center`}>
           From Published to Seen in Weeks
         </h2>
-        <ol className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.title} className={`${card} p-6`}>
               <span className={`${bigNumber} text-4xl`}>
@@ -189,19 +192,12 @@ export function HowItWorks() {
               <h3 className="font-code mt-4 text-lg font-semibold text-gray-900">
                 {step.title}
               </h3>
-              <p className="mt-2 text-base text-gray-600">{step.body}</p>
+              <p className="mt-2 min-h-[2lh] text-base text-gray-600">
+                {step.body}
+              </p>
             </li>
           ))}
         </ol>
-        <p className="mt-8 text-center text-base text-gray-600">
-          Plans start at $9,000/month, with a 3-month minimum.{' '}
-          <a
-            href="#book-a-call"
-            className="text-primary font-semibold whitespace-nowrap hover:underline"
-          >
-            Book a discovery call <span aria-hidden="true">→</span>
-          </a>
-        </p>
       </div>
     </section>
   )
@@ -209,31 +205,35 @@ export function HowItWorks() {
 
 /* 5. Proof --------------------------------------------------------------- */
 
+// How the network works: three per-piece numbers, then one launch as proof.
+// Labels say which is which, so no number reads as a result it isn't.
 const proofStats = [
+  { value: '7,000+', label: 'Developers in our network' },
+  { value: '300–500', label: 'Matched to each piece' },
+  { value: '25+', label: 'Shares we aim for per piece' },
   { value: '60+', label: 'Placements for one launch' },
-  { value: '7,000+', label: 'Developers in the network' },
-  { value: '3,000+', label: 'Pieces published' },
 ]
 
-// Heading and stats; the shared case study card follows in the same band
 export function ProofStats() {
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-12 sm:pt-16 lg:px-8">
-      <h2 className={`${sectionTitle} text-center`}>
-        Distribution That Shows Up in Results
-      </h2>
-      <dl className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-        {proofStats.map((s) => (
-          <div
-            key={s.value}
-            className={`${card} flex flex-col-reverse items-center p-6 text-center`}
-          >
-            <dt className="mt-1 text-base text-gray-600">{s.label}</dt>
-            <dd className={`${bigNumber} text-5xl`}>{s.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <section className="bg-[#f4f1f8] py-12 sm:py-16">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <h2 className={`${sectionTitle} text-center`}>
+          How Our Network Spreads Your Content
+        </h2>
+        <dl className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {proofStats.map((s) => (
+            <div
+              key={s.value}
+              className={`${card} flex flex-col-reverse items-center justify-end p-6 text-center`}
+            >
+              <dt className="mt-1 text-base text-gray-600">{s.label}</dt>
+              <dd className={`${bigNumber} text-4xl xl:text-5xl`}>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   )
 }
 
@@ -260,15 +260,20 @@ const testimonials = [
   },
 ]
 
+// Client proof in one white band: this heading, the shared case study card
+// (rendered by the page), then the testimonial row
+export function ClientsHeading() {
+  return (
+    <div className="mx-auto max-w-7xl px-6 pt-12 sm:pt-16 lg:px-8">
+      <h2 className={`${sectionTitle} text-center`}>What Clients Say</h2>
+    </div>
+  )
+}
+
 export function Testimonials() {
   return (
-    <section className="bg-white py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <h2 className={`${sectionTitle} text-center`}>What Clients Say</h2>
-        <div className="mt-3">
-          <TestimonialSlider cards={testimonials} />
-        </div>
-      </div>
-    </section>
+    <div className="mx-auto max-w-7xl px-6 pt-1 pb-12 sm:pb-16 lg:px-8">
+      <TestimonialSlider cards={testimonials} />
+    </div>
   )
 }
