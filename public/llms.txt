@@ -1,6 +1,6 @@
 # Draft.dev
 
-> Draft.dev helps developer tools and AI platforms reach technical buyers through engineer-reviewed content, search, distribution, and paid acquisition. It also publishes original research on developer marketing and the sources AI assistants cite.
+> Draft.dev helps developer tools and AI platforms plan and run go-to-market (GTM) campaigns. It identifies the questions technical buyers ask when evaluating tools, then reaches those buyers through engineer-reviewed content, search, distribution, and paid acquisition. It also publishes original research on developer marketing and the sources AI assistants cite.
 
 ## Original research and AEO findings
 
