@@ -1,71 +1,70 @@
 # Draft.dev
 
-> Draft.dev is a technical content marketing agency that helps B2B software companies reach developers through authentic, high-quality content. Founded in 2020 by former CTO Karl Hughes, Draft.dev combines 300+ vetted engineer-writers with AI-assisted workflows to deliver content strategy, creation, promotion, and analytics for developer tools and platforms.
+> Draft.dev helps developer tools and AI platforms reach technical buyers through engineer-reviewed content, search, distribution, and paid acquisition. It also publishes original research on developer marketing and the sources AI assistants cite.
 
-Draft.dev specializes in content for technical audiences — software developers, DevOps engineers, and technical decision-makers. All content is written by practicing engineers, reviewed by subject matter experts, and edited by professional editors. The company serves 100+ clients including Docker, JetBrains, Sinch, Redpanda, Loft Labs, Descope, and Snyk, with 3000+ published content pieces.
+## Original research and AEO findings
 
-Plans start at $9K/month with a 3-month minimum commitment. First content is delivered within 3 weeks of kickoff, with a consistent weekly publishing cadence after onboarding (typically 6–9 weeks from SOW to first article).
+- [AEO Findings](https://draft.dev/aeo-findings): Draft.dev’s research series on answer engine optimization (AEO), with methods and results for each study.
+- [Which content gets cited by AI?](https://draft.dev/aeo-findings/which-content-gets-cited-by-ai): Across 71 developer-marketing buyer questions, comparison pages earned 61% of the 485 citations analyzed.
+- [How AI assistants differ](https://draft.dev/aeo-findings/ai-assistants-cite-different-pages): Across 4,859 answers from ChatGPT, Perplexity, and Google AI Overviews, 77% of the 2,999 cited websites appeared in only one assistant’s results.
+- [2026 Developer Marketing Survey](https://draft.dev/2026-developer-marketing-survey): Spending, channels, and AI adoption. Among respondents, 64% reported their highest return from community and events.
+- [AEO and GEO for DevTools](https://draft.dev/aeo-geo-for-devtools): Guide to discovery in search and AI answers, with ranking changes measured for a mobile developer tools client.
 
-## Core Services
+## Services
 
-- [Content Strategy](https://draft.dev/content-strategy): Research, competitive analysis, SEO/GEO optimization, content audits, and quarterly content roadmaps tailored to your product and audience.
-- [Content Creation](https://draft.dev/content-creation): Blog posts, tutorials, comparison pages, landing pages, technical guides, thought leadership, lead magnets, ebooks, and whitepapers — all written by engineer-writers.
-- [Content Promotion](https://draft.dev/paid-content-promotion): Social distribution on Reddit, LinkedIn, and X. Newsletter placements through 50+ developer newsletters (TLDR, Pointer, Changelog). Syndication on Dev.to, HackerNews, and niche communities.
-- [Video Production](https://draft.dev/video-production): Product demos, tutorials, webinars, and technical explainer videos for developer audiences.
-- [Content Refreshes](https://draft.dev/content-creation): Updating and optimizing existing content for accuracy, SEO performance, and relevance.
-- [Lead Generation](https://draft.dev/lead-generation): Full-funnel content with landing pages, demo apps, downloadable assets, and CTAs optimized for MQL/SQL conversion.
+- [Content strategy](https://draft.dev/content-strategy-services): Buyer research, competitor analysis, and editorial planning.
+- [Content audits](https://draft.dev/content-audit-for-devtools): Identify gaps, outdated pages, and opportunities.
+- [Technical content production](https://draft.dev/content-production): Engineer-reviewed tutorials, articles, and comparisons.
+- [Technical documentation](https://draft.dev/technical-documentation-for-devtools): Documentation for developers using a product.
+- [Technical editing](https://draft.dev/technical-editing-services): Technical and editorial review of existing drafts.
+- [Content refreshes](https://draft.dev/content-refreshes): Update published articles and code examples.
+- [Video marketing](https://draft.dev/video-marketing-for-devtools): Product tutorials, explainers, and short clips.
+- [Search engine optimization](https://draft.dev/seo-services-for-devtools): Organic search for developer products.
+- [AEO and GEO services](https://draft.dev/aeo-geo-services-for-devtools): Improve and measure visibility in AI answers.
+- [Content distribution](https://draft.dev/content-distribution): Promote published work across developer channels.
+- [Influencer distribution](https://draft.dev/influencer-distribution-for-devtools): Developers share content with their audiences.
+- [Reddit and Quora](https://draft.dev/reddit-marketing-for-devtools): Participate in developer discussions about tools.
+- [Developer newsletter production](https://draft.dev/newsletter-services-for-devtools): Curate and write issues for client newsletters.
+- [Paid sponsorships](https://draft.dev/paid-sponsorships-for-devtools): Newsletter, podcast, and community placements.
+- [Pay-per-click advertising](https://draft.dev/ppc-for-devtools): Paid search and social campaigns.
+- [B2B demand generation](https://draft.dev/demand-generation-for-devtools): Acquire and track signups across channels.
 
-## Solutions by Role
+## Case studies and examples
 
-- [For Marketers](https://draft.dev/for-marketers): Technical content creation for non-technical marketing teams. Includes blog posts, ebooks, video tutorials, and a dedicated content strategist to drive ROI.
-- [For DevRel Teams](https://draft.dev/for-devrel): Scalable content to extend developer relations bandwidth — tutorials, documentation, community content, and training materials.
-- [Drive Awareness](https://draft.dev/drive-awareness): Coordinated content campaigns for new product launches across blogs, video, social, comparison pages, and lead magnets with competitive analysis and SEO/GEO insights.
+- [Developer API platform](https://draft.dev/case-studies/developer-api-platform): Draft.dev articles earned 72% of AI citations to the client’s site.
+- [GPU cloud platform](https://draft.dev/case-studies/gpu-cloud-platform): New pages drew ten times the AI traffic of refreshed legacy pages.
+- [Business banking platform](https://draft.dev/case-studies/business-banking-platform): Two articles on a new blog received AI referral clicks within eight weeks.
+- [Sinch Mailgun](https://draft.dev/case-studies/sinch-mailgun): Developer content achieved click-through rates of 20–45%.
+- [Status Hero](https://draft.dev/case-studies/status-hero): Blog visitors increased 211%.
+- [Earthly](https://draft.dev/case-studies/earthly): Monthly blog visitors increased 346%.
+- [Loft Labs](https://draft.dev/case-studies/loft-labs): Kubernetes publishing and a year of blog traffic growth.
+- [Case study directory](https://draft.dev/case-studies): Browse client results.
+- [Technical content examples](https://draft.dev/technical-content-examples): Published work for 40+ clients.
 
-## How It Works
+## Company, pricing, and comparisons
 
-- [Our Process](https://draft.dev/#how-we-work): Step 1: Research & Strategy (1–2 weeks) — product analysis, competitor research, SEO/GEO research, content audit, brand alignment, roadmap creation. Step 2: Content Production — AI-assisted drafting, SME review, professional editing, CMS publication. Step 3: Content Promotion — social media, newsletters, community engagement, syndication. Step 4: Analysis & Reporting — monthly analytics, performance tracking, cost per lead, roadmap adjustments.
-- [Technical Content Examples](https://draft.dev/technical-content-examples): Sample content across 40+ clients showing blog posts, tutorials, comparison pages, and other content types.
+- [About Draft.dev](https://draft.dev/about): Company history and team.
+- [Services and delivery process](https://draft.dev/): Research, production, promotion, and refreshes.
+- [Agency comparisons and pricing](https://draft.dev/compare): Individual agency comparisons. Plans start at $9,000 per month with a three-month initial term, then continue monthly. First deliverable within three weeks of starting.
+- [Freelancer comparison](https://draft.dev/draft-dev-vs-freelancers): Working with an agency or hiring individual writers.
+- [SEO agency comparison](https://draft.dev/draft-dev-vs-seo-agency): Search services and technical content production.
+- [AI-generated content comparison](https://draft.dev/draft-dev-vs-ai-gen-content): Engineering review and editorial oversight.
+- [For marketers](https://draft.dev/for-marketers): Content programs for technical buyers.
+- [For developer relations teams](https://draft.dev/for-dev-rels): Tutorials and education for developer communities.
+- [Discovery call](https://draft.dev/call): Discuss a project with Draft.dev.
 
-## Case Studies
+## Guides and resources
 
-- [Sinch Mailgun](https://draft.dev/case-studies/sinch-mailgun): Achieved 20–45% CTR rates, saved weeks of internal engineering time, expanded content initiatives with SME writers.
-- [Status Hero](https://draft.dev/case-studies/status-hero): 211% increase in blog traffic, improved trial conversion rate, consistent content flow.
-- [Earthly](https://draft.dev/case-studies/earthly): 346% increase in monthly blog visitors, content production scaled 4x.
-- [Loft Labs](https://draft.dev/case-studies/loft-labs): Scaled Kubernetes blog content, achieved top SEO rankings, most popular published posts on the blog.
-- [All Case Studies](https://draft.dev/case-studies): Full list of client success stories and testimonials.
+- [Resource library](https://draft.dev/resources): Ebooks, checklists, and content calendar templates.
+- [Technical content marketing guide](https://draft.dev/technical-content): Planning, publishing, and distributing developer content.
+- [Blog](https://draft.dev/learn): Articles on developer marketing and technical writing.
+- [Technical documentation guide](https://draft.dev/learn/technical-documentation-what-it-is-and-how-to-do-it-well): How to structure and maintain developer docs.
+- [Webinars](https://draft.dev/webinars): Conversations with developer marketing practitioners.
+- [Draft.dev newsletter](https://draft.dev/newsletter): Marketing resources and client stories for subscribers.
+- [Write for Draft.dev](https://draft.dev/write): Information for prospective technical contributors.
 
-## Blog & Resources
+## Page indexes
 
-- [Technical Content Marketing Blog](https://draft.dev/learn): Expert insights on developer marketing, content strategy, SEO/AEO/GEO, DevRel, and technical writing.
-- [AEO/GEO for Dev Tools](https://draft.dev/learn/aeo-geo-for-dev-tools): How developer tools can optimize for AI-powered search engines using Answer Engine Optimization and Generative Engine Optimization.
-- [Scaling Developer Content](https://draft.dev/learn/scaling-developer-content): Guide to determining content volume, types, and publishing cadence for developer tools companies.
-- [Maximizing Content Marketing ROI](https://draft.dev/learn/maximizing-your-content-marketing-roi): 4-step framework for measuring and improving content marketing return on investment, including payback periods by content type.
-- [Top Technical Content Marketing Agencies](https://draft.dev/learn/top-technical-content-marketing-agencies): Comparison of technical content agencies for B2B software companies with pricing, services, and case studies.
-- [B2B Demand Generation Guide](https://draft.dev/learn/b2b-demand-generation): Proven strategies, tactics, and tools for filling your pipeline with scalable demand generation programs.
-- [B2B Copywriting for Demand](https://draft.dev/learn/b2b-copywriting-drives-demand): Techniques for writing persuasive content for technical audiences across channels and formats.
-- [Standing Out in Saturated Dev Tool Markets](https://draft.dev/learn/standing-out-in-saturated-dev-tool-markets): Differentiation strategies for developer tools in competitive niches.
-- [Content Promotion Waves](https://draft.dev/learn/orchestrate-content-promotion-waves): Multi-channel promotion strategies that generated 85,000 leads without spamming developer audiences.
-- [B2B SaaS Marketing Guide](https://draft.dev/learn/the-b2b-saas-marketing-guide): Comprehensive guide covering positioning, inbound marketing, content syndication, sponsorships, and event marketing.
-- [Technical Documentation Best Practices](https://draft.dev/learn/technical-documentation): Types of technical documentation, structuring strategies, and AI-era best practices for creating clear user-friendly guides.
-- [X Ads Quickstart for SaaS](https://draft.dev/learn/x-ads-quickstart-guide-saas): Step-by-step guide for launching X (Twitter) ad campaigns including pixel setup, conversion tracking, and targeting.
-- [AI Writing Tools for Technical Writers](https://draft.dev/learn/how-ai-writing-tools-support-technical-writers): How AI writing tools support rather than replace technical writers by handling repetitive tasks and improving consistency.
-
-## Free Resources & Templates
-
-- [2026 Developer Marketing Survey](https://draft.dev/2026-developer-marketing-survey): Annual survey on how technical marketers are investing and experimenting.
-- [Content Distribution Strategy](https://draft.dev/distributing-content-on-social-media): Guide to distributing technical content across social media channels.
-- [Trello Content Calendar Template](https://draft.dev/trello-content-calendar-template): Free Trello board template for organizing content production.
-- [Asana Content Calendar Template](https://draft.dev/asana-content-calendar-template): Free Asana template for content calendar management.
-- [Airtable Content Calendar Template](https://draft.dev/airtable-content-calendar-template): Free Airtable base template for content planning and tracking.
-- [Newsletter](https://draft.dev/newsletter): Monthly resources, tips, and case studies for reaching developers. 3,000+ subscribers.
-
-## Company
-
-- [About Draft.dev](https://draft.dev/about): Company background, founded in 2020 by Karl Hughes (former CTO). Named to 2025 Inc. Regionals: Midwest list.
-- [Book a Discovery Call](https://draft.dev/call): Schedule a call to discuss your content needs and explore how Draft.dev can help.
-
-## Optional
-
-- [How to Choose a Content Marketing Agency](https://draft.dev/learn/top-content-marketing-agencies): Evaluation criteria, pricing models, ROI benchmarks, and selection framework for B2B brands.
-- [What Do B2B SEO Agencies Do](https://draft.dev/learn/what-do-b2b-seo-agencies-do): Core services, costs ($5K–$25K/month), and ROI expectations for enterprise B2B SEO.
-- [Content Marketing Engine eBook](https://draft.dev/content-marketing-engine): How to set up a content marketing engine in the age of AI.
+- [Main sitemap](https://draft.dev/main_sitemap.xml): Indexed site pages.
+- [Blog sitemap](https://draft.dev/blog_sitemap.xml): Individual articles.
+- [Technical content sitemap](https://draft.dev/technical_content_sitemap.xml): Guide chapters.

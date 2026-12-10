@@ -9,6 +9,11 @@ const withBundleAnalyzer = bundleAnalyzer({
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: '/llms-full.txt', destination: '/llms.txt', permanent: true },
+    ]
+  },
   compiler: { removeConsole: process.env.NODE_ENV === 'production' },
   eslint: { ignoreDuringBuilds: true },
   images: {
