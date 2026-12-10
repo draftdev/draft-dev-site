@@ -56,7 +56,7 @@ export const logos = [
 const EDGE_FADE =
   'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'
 
-function Logo({
+export function Logo({
   src,
   alt,
   size,

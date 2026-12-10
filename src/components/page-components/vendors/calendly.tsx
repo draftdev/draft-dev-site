@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 type CalendlyWidgetProps = {
   url: string
   minWidth?: number
-  height?: number
+  // A number is pixels; a string such as '100%' fills the parent
+  height?: number | string
 }
 
 declare global {
@@ -67,7 +68,7 @@ export default function CalendlyWidget({
             style={{
               minWidth: `${minWidth}px`,
               width: '100%',
-              height: `${height}px`,
+              height: typeof height === 'number' ? `${height}px` : height,
             }}
           />
           <Script

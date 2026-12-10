@@ -1,4 +1,5 @@
 import { Container } from '@/components/global/container'
+import { HideOnPaths } from '@/components/global/hide-on-paths'
 import { Link } from '@/components/global/link'
 import { EnvelopeIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
@@ -284,7 +285,10 @@ export function Footer() {
         className="absolute -top-40 -right-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-amber-300/15 blur-3xl"
       />
       <Container className="relative">
-        <CallToAction />
+        {/* /call is the booking page itself, so skip the booking prompt */}
+        <HideOnPaths paths={['/call']}>
+          <CallToAction />
+        </HideOnPaths>
         <div className="pt-14 pb-14">
           <Sitemap />
         </div>
