@@ -31,10 +31,10 @@ const whichContentGetsCited: AeoArticle = {
 const assistantsCiteDifferentPages: AeoArticle = {
   slug: 'ai-assistants-cite-different-pages',
   title:
-    'ChatGPT, Perplexity and Google AI Overviews Cite Different Pages | Draft.dev',
+    'ChatGPT, Perplexity & Google AI Overviews Cite Different Pages | Draft.dev',
   description:
     'We asked three AI assistants the same 71 buyer questions. 77% of the 2,999 websites they cited were cited by only one of them.',
-  h1: 'ChatGPT, Perplexity and Google AI Overviews Cite Different Pages',
+  h1: 'ChatGPT, Perplexity & Google AI Overviews Cite Different Pages',
   author: { name: 'Mushfiq Sarker', role: 'CEO' },
   datePublished: '2026-12-08',
   dateModified: '2026-12-08',

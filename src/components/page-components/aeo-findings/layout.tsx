@@ -65,7 +65,7 @@ export const BrowserCard = ({
         {tag}
       </span>
     </div>
-    <div className="px-5 py-4">{children}</div>
+    <div className="px-5 py-3">{children}</div>
   </div>
 )
 
@@ -83,8 +83,8 @@ export const ArticleHero = ({
       aria-hidden="true"
       className="absolute -top-32 -right-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-300/20 blur-3xl"
     />
-    <div className={`${WRAP} py-12 sm:py-16`}>
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div className={`${WRAP} py-10 sm:py-12`}>
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <Link
             href="/aeo-findings"
@@ -92,15 +92,17 @@ export const ArticleHero = ({
           >
             AEO Findings
           </Link>
-          <h1 className="font-code mt-4 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
+          <h1 className="font-code mt-3 text-4xl leading-tight font-semibold text-balance text-white sm:text-5xl">
             {article.h1}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/90">{summary}</p>
-          <p className="mt-6 text-sm text-white/70">
+          <p className="mt-4 max-w-2xl text-lg text-white/90">{summary}</p>
+          <p className="mt-4 text-sm text-white/70">
             By {article.author.name}, {article.author.role}
           </p>
         </div>
-        {visual}
+        {/* The example visual stays off small screens so the hero fits
+            above the fold */}
+        <div className="hidden lg:block">{visual}</div>
       </div>
     </div>
   </header>
