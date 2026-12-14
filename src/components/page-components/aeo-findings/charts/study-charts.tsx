@@ -200,7 +200,7 @@ export const OneVsAll = () => (
 
 // 3. Share of each assistant's citations that went to comparison pages, on
 // a 0-100% scale. Claude cited no sources, so it is covered in the text.
-const assistants = [
+export const assistants = [
   { name: 'ChatGPT', pct: 81, of: '74 of 91 citations' },
   { name: 'Google AI Overviews', pct: 57, of: '96 of 169 citations' },
   { name: 'Perplexity', pct: 56, of: '126 of 225 citations' },

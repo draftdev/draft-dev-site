@@ -81,7 +81,8 @@ export default function LoadMorePostsClient({
         cache: 'no-store',
         body: JSON.stringify({
           after: pageInfo.endCursor,
-          first: 10,
+          // 9 keeps the 3-column grid rows full
+          first: 9,
           currentPage: pageInfo.currentPage + 1,
         }),
       })
@@ -121,75 +122,178 @@ export default function LoadMorePostsClient({
     }
   }
 
+  const [featured, ...rest] = posts
+
   return (
     <div>
-      <div className="space-y-12">
-        {posts.map((post, index) => {
-          const imageUrl = getImageUrl(
-            post.featuredImage?.node.sourceUrl,
-            post.id,
-          )
-          const imageAlt = getImageAlt(post)
+      {featured && <FeaturedPost post={featured} />}
 
-          return (
-            <article
-              key={post.id}
-              className="flex flex-col gap-8 sm:flex-row sm:items-start"
-            >
-              <div className="relative w-full sm:w-1/4">
-                <Link href={`/learn/${post.slug}`}>
-                  <Image
-                    src={imageUrl}
-                    alt={imageAlt}
-                    className="aspect-video w-full rounded-2xl bg-gray-100 object-cover"
-                    width={390}
-                    height={205}
-                    priority={index < 3}
-                    quality={75}
-                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 390px"
-                    placeholder="blur"
-                    blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkrHB0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
-                  />
-                  <div className="absolute inset-0 rounded-2xl ring-1 ring-gray-900/10 ring-inset" />
-                </Link>
-              </div>
-
-              <div className="w-full sm:w-3/4">
-                <div className="group relative">
-                  <h3 className="text-xl font-semibold text-gray-900 group-hover:text-gray-600 sm:text-2xl">
-                    <Link href={`/learn/${post.slug}`}>
-                      <span className="absolute inset-0" />
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <div
-                    className="mt-4 line-clamp-3 max-w-2xl text-base text-gray-600 [&_p]:inline [&_p]:m-0"
-                    dangerouslySetInnerHTML={{ __html: post.excerpt }}
-                  />
-                </div>
-              </div>
-            </article>
-          )
-        })}
-      </div>
+      {rest.length > 0 && (
+        <>
+          <h2 className="subheader-mobile-gradient sm:subheader-gradient mt-12 sm:mt-16">
+            More Articles
+          </h2>
+          <ul
+            role="list"
+            className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3"
+          >
+            {rest.map((post, index) => (
+              // From lg each card spans 4 shared rows (image, title, summary,
+              // date), so every part lines up across a row whatever its length
+              <li
+                key={post.id}
+                className="flex lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-0"
+              >
+                <PostCard post={post} priority={index < 3} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       {pageInfo.hasNextPage && (
         <div className="mt-10 flex justify-center">
           <button
+            type="button"
             onClick={handleLoadMore}
             disabled={isLoading || isPending}
-            className="bg-gradient-brand hover:bg-gradient-1 rounded-md px-4 py-2 text-lg text-white disabled:opacity-50"
+            className="rounded-md bg-amber-400 px-5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm transition hover:bg-amber-300 disabled:opacity-50"
           >
-            {isLoading || isPending ? 'Loading...' : 'Load More'}
+            {isLoading || isPending ? 'Loading...' : 'Load more articles'}
           </button>
         </div>
       )}
 
       {isError && (
-        <div className="mt-4 text-center text-red-600">
-          Failed to load more posts. Please try again.
-        </div>
+        <p className="mt-4 text-center text-sm text-red-600">
+          Couldn&apos;t load more articles. Please try again.
+        </p>
       )}
     </div>
+  )
+}
+
+const card = 'rounded-2xl bg-white shadow-sm ring-1 ring-[#5e5285]/10'
+
+const BLUR =
+  'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkrHB0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=='
+
+// Fixed time zone, so the server and the browser print the same date
+function formatDate(date?: string) {
+  if (!date) return null
+  const d = new Date(date)
+  if (Number.isNaN(d.getTime())) return null
+  return d.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
+function PostImage({
+  post,
+  priority,
+  sizes,
+  className = '',
+}: {
+  post: Post
+  priority?: boolean
+  sizes: string
+  className?: string
+}) {
+  return (
+    <Image
+      src={getImageUrl(post.featuredImage?.node.sourceUrl, post.id)}
+      alt={getImageAlt(post)}
+      width={1200}
+      height={630}
+      priority={priority}
+      quality={75}
+      sizes={sizes}
+      placeholder="blur"
+      blurDataURL={BLUR}
+      className={`aspect-[40/21] w-full bg-[#f4f1f8] object-cover ${className}`}
+    />
+  )
+}
+
+// Pinned article, shown large at the top
+function FeaturedPost({ post }: { post: Post }) {
+  const date = formatDate(post.date)
+  return (
+    <article
+      className={`${card} group relative grid overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md lg:grid-cols-[3fr_2fr]`}
+    >
+      {/* White frame, so the thumbnail never melts into the purple hero */}
+      <div className="p-3 lg:pr-0">
+        <PostImage
+          post={post}
+          priority
+          sizes="(max-width: 1024px) 100vw, 730px"
+          className="rounded-xl lg:h-full"
+        />
+      </div>
+      <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-8 xl:p-10">
+        <p className="text-primary text-sm font-semibold">
+          Featured article
+          {date && (
+            <span className="font-normal text-gray-500">
+              {' '}
+              &middot; <time dateTime={post.date}>{date}</time>
+            </span>
+          )}
+        </p>
+        <h2 className="mt-3 text-2xl/tight font-semibold text-pretty text-gray-900 group-hover:text-[#5e5285] sm:text-3xl/tight lg:text-2xl/tight">
+          <Link href={`/learn/${post.slug}`}>
+            <span className="absolute inset-0" />
+            {post.title}
+          </Link>
+        </h2>
+        <div
+          className="mt-4 line-clamp-3 text-base text-pretty text-gray-600 lg:max-xl:hidden [&_p]:m-0 [&_p]:inline"
+          dangerouslySetInnerHTML={{ __html: post.excerpt }}
+        />
+        <p className="text-primary mt-6 text-sm font-semibold">
+          Read article <span aria-hidden="true">&rarr;</span>
+        </p>
+      </div>
+    </article>
+  )
+}
+
+function PostCard({ post, priority }: { post: Post; priority?: boolean }) {
+  const date = formatDate(post.date)
+  return (
+    <article
+      className={`${card} group relative flex w-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md sm:max-lg:flex-row sm:max-lg:items-start sm:max-lg:gap-6 sm:max-lg:p-3 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-0`}
+    >
+      {/* Same 12px white frame as the featured card */}
+      <div className="p-3 sm:max-lg:w-2/5 sm:max-lg:shrink-0 sm:max-lg:p-0">
+        <PostImage
+          post={post}
+          priority={priority}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 400px"
+          className="rounded-xl"
+        />
+      </div>
+      <div className="flex flex-1 flex-col self-stretch px-6 pt-3 pb-6 sm:max-lg:py-2 sm:max-lg:pr-3 sm:max-lg:pl-0 lg:contents">
+        <h3 className="text-lg/snug font-semibold text-pretty text-gray-900 group-hover:text-[#5e5285] lg:px-6 lg:pt-3">
+          <Link href={`/learn/${post.slug}`}>
+            <span className="absolute inset-0" />
+            {post.title}
+          </Link>
+        </h3>
+        <div
+          className="mt-3 line-clamp-3 text-sm/6 text-gray-600 lg:px-6 [&_p]:m-0 [&_p]:inline"
+          dangerouslySetInnerHTML={{ __html: post.excerpt }}
+        />
+        {date && (
+          <p className="mt-auto pt-5 text-sm text-gray-500 lg:px-6 lg:pb-6">
+            <time dateTime={post.date}>{date}</time>
+          </p>
+        )}
+      </div>
+    </article>
   )
 }
