@@ -182,8 +182,8 @@ export default function Call() {
           </div>
 
           {/* Client quotes */}
-          <h2 className="subheader-mobile-gradient sm:subheader-gradient mt-12 sm:mt-16">
-            What Clients Say
+          <h2 className="subheader-mobile-gradient sm:subheader-gradient mt-12 text-center text-balance sm:mt-16">
+            What Our 100+ Clients Say
           </h2>
           <ul
             role="list"
