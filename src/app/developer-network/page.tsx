@@ -1,11 +1,14 @@
 import { logos } from '@/components/media/logo-strip'
-import JoinForm from '@/components/page-components/developer-network/join-form'
 import {
   ArrowPathIcon,
+  ArrowTopRightOnSquareIcon,
   BanknotesIcon,
   CheckIcon,
+  GlobeAltIcon,
   HandRaisedIcon,
+  LinkIcon,
   RocketLaunchIcon,
+  UserIcon,
 } from '@heroicons/react/24/outline'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -132,6 +135,24 @@ const faqs = [
 ]
 
 // Shown beside the sign-up form
+// Applications are collected in this Airtable form
+const FORM_URL = 'https://airtable.com/appCks77HXVuAfXOd/pagMexnLVkuJhMZXA/form'
+
+// What the Airtable form asks for, so nothing catches people off guard
+const youNeed = [
+  { icon: UserIcon, title: 'About you', body: 'Name, email and country' },
+  {
+    icon: LinkIcon,
+    title: 'Your LinkedIn',
+    body: 'Profile link and follower count',
+  },
+  {
+    icon: GlobeAltIcon,
+    title: 'Other platforms',
+    body: 'e.g. dev.to/yourname, 450 followers',
+  },
+]
+
 const nextSteps = [
   {
     title: 'We review your profile',
@@ -225,10 +246,13 @@ export default function DeveloperNetwork() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
-                href="#join"
-                className="rounded-md bg-amber-400 px-5 py-3 text-base font-semibold text-gray-900 shadow-sm transition hover:bg-amber-300"
+                href={FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md bg-amber-400 px-5 py-3 text-base font-semibold text-gray-900 shadow-sm transition hover:bg-amber-300"
               >
                 Join the Network
+                <ArrowTopRightOnSquareIcon className="size-4" strokeWidth={2} />
               </a>
               <p className="text-sm text-white/80">
                 Free to join. Skip any invite.
@@ -428,8 +452,45 @@ export default function DeveloperNetwork() {
                 ))}
               </ol>
             </div>
-            <div className="p-6 sm:p-10">
-              <JoinForm />
+            <div className="flex flex-col justify-center p-6 sm:p-10">
+              <p className="text-primary text-sm font-semibold">
+                Apply in 2 minutes
+              </p>
+              <h3 className="font-code mt-2 text-2xl font-semibold text-gray-900">
+                What You&apos;ll Need
+              </h3>
+              <ul
+                role="list"
+                className="mt-6 divide-y divide-gray-100 rounded-2xl ring-1 ring-gray-200"
+              >
+                {youNeed.map((item) => (
+                  <li key={item.title} className="flex items-center gap-4 p-4">
+                    <span className="flex size-11 flex-none items-center justify-center rounded-xl bg-[#f4f1f8]">
+                      <item.icon className="size-5 text-[#5e5285]" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-gray-900">
+                        {item.title}
+                      </p>
+                      <p className="text-sm text-pretty text-gray-600">
+                        {item.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-amber-400 px-5 py-3 text-base font-semibold text-gray-900 shadow-sm transition hover:bg-amber-300"
+              >
+                Join the Network
+                <ArrowTopRightOnSquareIcon className="size-4" strokeWidth={2} />
+              </a>
+              <p className="mt-3 text-center text-sm text-balance text-gray-500">
+                Opens our application form in a new tab.
+              </p>
             </div>
           </div>
         </div>
