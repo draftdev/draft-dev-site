@@ -131,10 +131,10 @@ export default function FAQ({
                     masonry ? 'break-inside-avoid sm:mb-10' : undefined
                   }
                 >
-                  <dt className="text-lg font-semibold text-gray-600">
+                  <dt className="text-lg font-semibold text-balance text-gray-600">
                     {faq.question}
                   </dt>
-                  <dd className="mt-2 text-base/7 text-gray-600">
+                  <dd className="mt-2 text-base/7 text-pretty text-gray-600">
                     {faq.answer}
                   </dd>
                 </div>

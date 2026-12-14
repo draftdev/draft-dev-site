@@ -1,4 +1,6 @@
+import FAQ from '@/components/global/faq'
 import { Logo, logos } from '@/components/media/logo-strip'
+import { testimonials } from '@/components/media/testimonials/testimonials-group'
 import BookingTabs from '@/components/page-components/call/booking-tabs'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -68,6 +70,11 @@ const clientLogos = [
   'HP',
 ].map((name) => logos.find((l) => l.alt === name)!)
 
+// Three short, results-led quotes from the shared testimonial list
+const quotes = ['fabric', 'Gusto', 'CloudForecast'].map(
+  (company) => testimonials.find((t) => t.author.company === company)!,
+)
+
 // Stats and logos. Shown in the left panel on desktop and under the booking
 // card on mobile, so phones reach the calendar first.
 function Proof({ className = '' }: { className?: string }) {
@@ -104,70 +111,120 @@ function Proof({ className = '' }: { className?: string }) {
 
 export default function Call() {
   return (
-    <section className="bg-[#f4f1f8] py-8 sm:py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* One split card: the pitch on the left, booking on the right */}
-        <div className="group grid overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-[#5e5285]/10 lg:grid-cols-[5fr_7fr]">
-          <div className="bg-gradient-brand relative isolate overflow-hidden p-6 text-white sm:p-10">
-            <div
-              aria-hidden="true"
-              className="absolute -top-24 -right-24 -z-10 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl"
-            />
-            <h1 className="font-code text-3xl/tight font-semibold text-balance sm:text-[2.85rem]/tight lg:text-[2.1rem]/tight xl:text-[2.5rem]/tight">
-              Book a Discovery Call
-            </h1>
-            <p className="mt-3 text-lg text-pretty text-gray-100">
-              Tell us about your product and audience. We&apos;ll show you what
-              we&apos;d publish first and why.
-            </p>
-            <div className="mt-8 flex items-center gap-x-3">
-              <Image
-                src={mushfiq}
-                alt="Mushfiq Sarker"
-                width={96}
-                height={96}
-                className="size-12 rounded-full object-cover ring-2 ring-white/30"
+    <>
+      <section className="bg-[#f4f1f8] py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* One split card: the pitch on the left, booking on the right */}
+          <div
+            id="book"
+            className="group grid scroll-mt-24 overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-[#5e5285]/10 lg:grid-cols-[5fr_7fr]"
+          >
+            <div className="bg-gradient-brand relative isolate overflow-hidden p-6 text-white sm:p-10">
+              <div
+                aria-hidden="true"
+                className="absolute -top-24 -right-24 -z-10 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl"
               />
-              <div>
-                <p className="font-semibold">30 minutes with Mushfiq Sarker</p>
-                <p className="text-sm text-white/75">CEO, Draft.dev</p>
-              </div>
-            </div>
-            <Proof className="mt-10 hidden lg:block" />
-            {/* The message form makes the card taller, so a client quote fills the space */}
-            <figure className="mt-8 hidden border-t border-white/15 pt-8 lg:group-has-[[data-tab=message]]:block">
-              <blockquote className="text-lg/8 text-pretty text-white">
-                &ldquo;They have helped us double our audience, attract more
-                trial users, and increase our trial conversion rate.&rdquo;
-              </blockquote>
-              <figcaption className="mt-5 flex items-center gap-x-3">
+              <h1 className="font-code text-3xl/tight font-semibold text-balance sm:text-[2.85rem]/tight lg:text-[2.1rem]/tight xl:text-[2.5rem]/tight">
+                Book a Discovery Call
+              </h1>
+              <p className="mt-3 text-lg text-pretty text-gray-100">
+                Tell us about your product and audience. We&apos;ll show you
+                what we&apos;d publish first and why.
+              </p>
+              <div className="mt-8 flex items-center gap-x-3">
                 <Image
-                  src={henry}
-                  alt="Henry Poydar"
-                  width={80}
-                  height={80}
-                  className="size-10 rounded-full object-cover ring-2 ring-white/30"
+                  src={mushfiq}
+                  alt="Mushfiq Sarker"
+                  width={96}
+                  height={96}
+                  className="size-12 rounded-full object-cover ring-2 ring-white/30"
                 />
                 <div>
-                  <p className="text-sm font-semibold">Henry Poydar</p>
-                  <p className="text-sm text-white/75">
-                    Founder &amp; CEO, Status Hero
+                  <p className="font-semibold">
+                    30 minutes with Mushfiq Sarker
                   </p>
+                  <p className="text-sm text-white/75">CEO, Draft.dev</p>
                 </div>
-              </figcaption>
-            </figure>
+              </div>
+              <Proof className="mt-10 hidden lg:block" />
+              {/* The message form makes the card taller, so a client quote fills the space */}
+              <figure className="mt-8 hidden border-t border-white/15 pt-8 lg:group-has-[[data-tab=message]]:block">
+                <blockquote className="text-lg/8 text-pretty text-white">
+                  &ldquo;They have helped us double our audience, attract more
+                  trial users, and increase our trial conversion rate.&rdquo;
+                </blockquote>
+                <figcaption className="mt-5 flex items-center gap-x-3">
+                  <Image
+                    src={henry}
+                    alt="Henry Poydar"
+                    width={80}
+                    height={80}
+                    className="size-10 rounded-full object-cover ring-2 ring-white/30"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold">Henry Poydar</p>
+                    <p className="text-sm text-white/75">
+                      Founder &amp; CEO, Status Hero
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="p-6 sm:p-10">
+              <BookingTabs />
+            </div>
           </div>
 
-          <div className="p-6 sm:p-10">
-            <BookingTabs />
+          {/* Mobile and tablet: proof after the booking card */}
+          <div className="bg-gradient-brand mt-4 rounded-3xl p-6 sm:p-10 lg:hidden">
+            <Proof className="[&>dl]:border-t-0 [&>dl]:pt-0" />
           </div>
-        </div>
 
-        {/* Mobile and tablet: proof after the booking card */}
-        <div className="bg-gradient-brand mt-4 rounded-3xl p-6 sm:p-10 lg:hidden">
-          <Proof className="[&>dl]:border-t-0 [&>dl]:pt-0" />
+          {/* Client quotes */}
+          <h2 className="subheader-mobile-gradient sm:subheader-gradient mt-12 sm:mt-16">
+            What Clients Say
+          </h2>
+          <ul
+            role="list"
+            className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3"
+          >
+            {quotes.map((t) => (
+              <li key={t.author.company} className="flex">
+                <figure className="flex w-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-[#5e5285]/10 sm:p-8">
+                  <blockquote className="text-base/7 text-pretty text-gray-700">
+                    &ldquo;{t.body}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-auto flex items-center gap-x-3 pt-6">
+                    <Image
+                      src={t.author.imageUrl}
+                      alt={t.author.name}
+                      width={80}
+                      height={80}
+                      className="size-10 rounded-full object-cover"
+                    />
+                    <div className="text-sm">
+                      <p className="font-semibold text-gray-900">
+                        {t.author.name}
+                      </p>
+                      <p className="text-gray-500">{t.author.company}</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Standard questions; "Book a discovery call" jumps up to the booking card */}
+      <FAQ
+        className="py-12 sm:py-16 max-sm:[&>div]:px-4"
+        title="Common Questions We Get Asked"
+        headingClassName="subheader-mobile-gradient sm:subheader-gradient"
+        masonry
+        callHref="#book"
+      />
+    </>
   )
 }
