@@ -246,7 +246,7 @@ export default async function BlogPage() {
                 </Link>
                 <Link
                   href="/aeo-findings"
-                  className="text-primary text-sm font-semibold"
+                  className="text-primary py-2 text-sm font-semibold"
                 >
                   See all AEO findings <span aria-hidden="true">&rarr;</span>
                 </Link>
@@ -259,7 +259,7 @@ export default async function BlogPage() {
       <FAQ
         className="pt-12 pb-8 sm:pt-16"
         title="Common Questions We Get Asked"
-        headingClassName="subheader-mobile-gradient sm:subheader-gradient"
+        headingClassName="subheader-mobile-gradient sm:subheader-gradient text-balance"
         masonry
         standardFaqs={false}
         pageFaqs={blogFaqs}

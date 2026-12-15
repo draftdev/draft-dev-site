@@ -135,7 +135,7 @@ export default function LoadMorePostsClient({
           </h2>
           <ul
             role="list"
-            className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3"
+            className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-3"
           >
             {rest.map((post, index) => (
               // From lg each card spans 4 shared rows (image, title, summary,
@@ -234,7 +234,7 @@ function FeaturedPost({ post }: { post: Post }) {
           className="rounded-xl lg:h-full"
         />
       </div>
-      <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-8 xl:p-10">
+      <div className="flex flex-col justify-center px-6 pt-3 pb-6 sm:p-10 lg:p-8 xl:p-10">
         <p className="text-primary text-sm font-semibold">
           Featured article
           {date && (
@@ -251,10 +251,10 @@ function FeaturedPost({ post }: { post: Post }) {
           </Link>
         </h2>
         <div
-          className="mt-4 line-clamp-3 text-base text-pretty text-gray-600 lg:max-xl:hidden [&_p]:m-0 [&_p]:inline"
+          className="mt-3 line-clamp-2 text-base text-pretty text-gray-600 sm:mt-4 sm:line-clamp-3 lg:max-xl:hidden [&_p]:m-0 [&_p]:inline"
           dangerouslySetInnerHTML={{ __html: post.excerpt }}
         />
-        <p className="text-primary mt-6 text-sm font-semibold">
+        <p className="text-primary mt-4 text-sm font-semibold sm:mt-6">
           Read article <span aria-hidden="true">&rarr;</span>
         </p>
       </div>
@@ -266,30 +266,30 @@ function PostCard({ post, priority }: { post: Post; priority?: boolean }) {
   const date = formatDate(post.date)
   return (
     <article
-      className={`${card} group relative flex w-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md sm:max-lg:flex-row sm:max-lg:items-start sm:max-lg:gap-6 sm:max-lg:p-3 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-0`}
+      className={`${card} group relative flex w-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md max-lg:flex-row max-lg:items-start max-lg:gap-3 max-lg:p-3 sm:max-lg:gap-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-0`}
     >
       {/* Same 12px white frame as the featured card */}
-      <div className="p-3 sm:max-lg:w-2/5 sm:max-lg:shrink-0 sm:max-lg:p-0">
+      <div className="p-3 max-lg:shrink-0 max-lg:p-0 max-sm:w-24 sm:max-lg:w-2/5">
         <PostImage
           post={post}
           priority={priority}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 400px"
+          sizes="(max-width: 640px) 96px, (max-width: 1024px) 40vw, 400px"
           className="rounded-xl"
         />
       </div>
-      <div className="flex flex-1 flex-col self-stretch px-6 pt-3 pb-6 sm:max-lg:py-2 sm:max-lg:pr-3 sm:max-lg:pl-0 lg:contents">
-        <h3 className="text-lg/snug font-semibold text-pretty text-gray-900 group-hover:text-[#5e5285] lg:px-6 lg:pt-3">
+      <div className="flex min-w-0 flex-1 flex-col self-stretch pr-1 sm:py-2 sm:pr-3 lg:contents">
+        <h3 className="text-base/snug font-semibold text-pretty text-gray-900 group-hover:text-[#5e5285] sm:text-lg/snug lg:px-6 lg:pt-3">
           <Link href={`/learn/${post.slug}`}>
             <span className="absolute inset-0" />
             {post.title}
           </Link>
         </h3>
         <div
-          className="mt-3 line-clamp-3 text-sm/6 text-gray-600 lg:px-6 [&_p]:m-0 [&_p]:inline"
+          className="mt-3 line-clamp-3 text-sm/6 text-gray-600 max-sm:hidden lg:px-6 [&_p]:m-0 [&_p]:inline"
           dangerouslySetInnerHTML={{ __html: post.excerpt }}
         />
         {date && (
-          <p className="mt-auto pt-5 text-sm text-gray-500 lg:px-6 lg:pb-6">
+          <p className="mt-auto pt-2 text-sm text-gray-500 sm:pt-5 lg:px-6 lg:pb-6">
             <time dateTime={post.date}>{date}</time>
           </p>
         )}
