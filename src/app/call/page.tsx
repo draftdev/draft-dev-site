@@ -4,6 +4,7 @@ import { testimonials } from '@/components/media/testimonials/testimonials-group
 import BookingTabs from '@/components/page-components/call/booking-tabs'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import mushfiq from '/public/draft/team/mushfiq_sarker_draft_dev.jpg'
 import henry from '/public/media/testimonials-sm/henry_poydar_steady_draft_dev.jpg'
 
@@ -108,6 +109,104 @@ function Proof({ className = '' }: { className?: string }) {
     </div>
   )
 }
+
+const faqLink =
+  'hover:text-gradient-brand text-secondary font-semibold underline'
+
+// Draft.dev is a full GTM agency, so the call page leads with what we do,
+// not only content (the shared FAQs are content-focused)
+const callFaqs = [
+  {
+    question: 'What does Draft.dev do?',
+    answer:
+      'We’re a go-to-market agency for DevTool and AI companies. We plan, create and distribute everything that helps developers find, trust and buy your product.',
+  },
+  {
+    question: 'Which services can we hire you for?',
+    answer: (
+      <ul role="list" className="space-y-1 leading-8">
+        <li>
+          <span className="font-semibold text-gray-700">Content:</span>{' '}
+          <Link href="/content-strategy-services" className={faqLink}>
+            Strategy
+          </Link>
+          ,{' '}
+          <Link href="/content-production" className={faqLink}>
+            production
+          </Link>{' '}
+          &amp;{' '}
+          <Link
+            href="/technical-documentation-for-devtools"
+            className={faqLink}
+          >
+            docs
+          </Link>
+        </li>
+        <li>
+          <span className="font-semibold text-gray-700">Search:</span>{' '}
+          <Link href="/seo-services-for-devtools" className={faqLink}>
+            SEO
+          </Link>{' '}
+          &amp;{' '}
+          <Link href="/aeo-geo-services-for-devtools" className={faqLink}>
+            AI search (AEO)
+          </Link>
+        </li>
+        <li>
+          <span className="font-semibold text-gray-700">Distribution:</span>{' '}
+          <Link
+            href="/influencer-distribution-for-devtools"
+            className={faqLink}
+          >
+            Influencers
+          </Link>
+          ,{' '}
+          <Link href="/newsletter-services-for-devtools" className={faqLink}>
+            newsletters
+          </Link>
+          ,{' '}
+          <Link href="/reddit-marketing-for-devtools" className={faqLink}>
+            Reddit
+          </Link>{' '}
+          &amp;{' '}
+          <Link href="/video-marketing-for-devtools" className={faqLink}>
+            video
+          </Link>
+        </li>
+        <li>
+          <span className="font-semibold text-gray-700">Paid:</span>{' '}
+          <Link href="/paid-sponsorships-for-devtools" className={faqLink}>
+            Sponsorships
+          </Link>{' '}
+          &amp;{' '}
+          <Link href="/ppc-for-devtools" className={faqLink}>
+            PPC
+          </Link>
+        </li>
+      </ul>
+    ),
+  },
+  {
+    question: 'Do we have to buy everything?',
+    answer:
+      'No. Most clients start with one or two services and add more as results come in. Plans start at $9K/month with a 3-month minimum.',
+  },
+  {
+    question: 'Who does the work?',
+    answer:
+      'Our in-house strategists, editors and channel specialists, plus a network of 300+ engineers who make sure everything is technically accurate.',
+  },
+  {
+    question: 'How soon do we see results?',
+    answer:
+      'Work goes live within 3 weeks of kickoff. We spend the first 1–2 weeks on goals, audience and the plan, then ship every week.',
+  },
+  {
+    question: 'How do you measure success?',
+    answer:
+      'By pipeline, not just traffic: signups, demos and leads from our work, plus rankings and AI citations. We review the numbers with you every month.',
+  },
+]
 
 export default function Call() {
   return (
@@ -217,12 +316,14 @@ export default function Call() {
         </div>
       </section>
 
-      {/* Standard questions; "Book a discovery call" jumps up to the booking card */}
+      {/* GTM questions; "Book a discovery call" jumps up to the booking card */}
       <FAQ
         className="py-12 sm:py-16 max-sm:[&>div]:px-4"
         title="Common Questions We Get Asked"
-        headingClassName="subheader-mobile-gradient sm:subheader-gradient"
+        headingClassName="subheader-mobile-gradient sm:subheader-gradient text-balance"
         masonry
+        standardFaqs={false}
+        pageFaqs={callFaqs}
         callHref="#book"
       />
     </>
