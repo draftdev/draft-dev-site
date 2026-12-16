@@ -286,8 +286,8 @@ export function Footer() {
         className="absolute -top-40 -right-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-amber-300/15 blur-3xl"
       />
       <Container className="relative">
-        {/* The developer network page speaks to developers, not buyers */}
-        <HideOnPaths paths={['/developer-network']}>
+        {/* These pages replace the call prompt or don't speak to buyers */}
+        <HideOnPaths paths={['/developer-network', '/newsletter']}>
           <CallToAction />
         </HideOnPaths>
         <div className="pt-14 pb-14">
