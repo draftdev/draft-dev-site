@@ -24,7 +24,7 @@ type Row = {
 
 // Horizontal bars, label above each bar and value beside it, with an
 // optional line of detail under the bar
-const BarList = ({ rows, max }: { rows: Row[]; max: number }) => (
+export const BarList = ({ rows, max }: { rows: Row[]; max: number }) => (
   <ul className="space-y-5">
     {rows.map((r) => (
       <li key={r.label} aria-label={`${r.label}: ${r.display}, ${r.note}`}>

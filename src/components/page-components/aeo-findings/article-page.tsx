@@ -254,9 +254,10 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
       }
     >
       <p>
-        We tracked 71 non-branded buyer questions about developer marketing from
-        31 August to 29 November 2026. Each ran in ChatGPT, Perplexity, Google
-        AI Overviews and Claude, giving 6,559 answers.
+        We tracked 71 non-branded buyer questions about developer marketing
+        between 31 August and 29 November 2026. We started with 39 and added the
+        rest in October and November. Each ran in ChatGPT, Perplexity, Google AI
+        Overviews and Claude, giving 6,559 answers.
       </p>
       <p>
         A citation is one answer linking to a page as a source. In total, 27
