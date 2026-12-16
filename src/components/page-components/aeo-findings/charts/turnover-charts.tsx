@@ -26,7 +26,7 @@ const Columns = ({
           key={c.label}
           className="flex h-full min-w-0 flex-1 flex-col justify-end"
         >
-          <span className="font-code text-center text-xl font-semibold text-gray-900 sm:text-2xl">
+          <span className="font-code text-center text-2xl font-semibold text-gray-900">
             {c.value}
           </span>
           <div
@@ -52,33 +52,29 @@ const Columns = ({
   </>
 )
 
-const describe = (columns: Column[], unit: string) =>
-  columns.map((c) => `${unit} ${c.label}: ${c.value}`).join(', ')
+const describe = (columns: Column[]) =>
+  columns.map((c) => `${c.label}: ${c.value}`).join(', ')
 
-// 1. How many of the first 25 most-cited pages are still in the top 25
+// 1. How many of month 1's top 50 pages are still in the top 50
 const stillCited: Column[] = [
-  { label: '1–2', value: 25 },
-  { label: '3–4', value: 21 },
-  { label: '5–6', value: 17 },
-  { label: '7–8', value: 14 },
-  { label: '9–10', value: 14 },
-  { label: '11–12', value: 12, highlight: true },
+  { label: 'Month 1', value: 50 },
+  { label: 'Month 2', value: 30 },
+  { label: 'Month 3', value: 26, highlight: true },
 ]
 
 export const PagesStillCited = () => (
   <div
     role="img"
-    aria-label={`Pages from the first top 25 still in the top 25. ${describe(stillCited, 'Weeks')}`}
+    aria-label={`Month 1's top 50 pages still in the top 50. ${describe(stillCited)}`}
   >
-    <Columns columns={stillCited} max={25} height="h-52 sm:h-56" />
-    <p className={`${LABEL} mt-1 text-center`}>Weeks</p>
+    <Columns columns={stillCited} max={50} height="h-56 sm:h-60" />
   </div>
 )
 
 // 2. Two new pages, by the number of AI answers that cited them each month
 const newPages: { title: string; columns: Column[] }[] = [
   {
-    title: 'Page A, published in month 2',
+    title: 'Published mid-month 2',
     columns: [
       { label: 'Month 1', value: 0 },
       { label: 'Month 2', value: 17 },
@@ -86,7 +82,7 @@ const newPages: { title: string; columns: Column[] }[] = [
     ],
   },
   {
-    title: 'Page B, published as month 2 ended',
+    title: 'Published end of month 2',
     columns: [
       { label: 'Month 1', value: 0 },
       { label: 'Month 2', value: 0 },
@@ -101,7 +97,7 @@ export const NewPages = () => (
       <div
         key={p.title}
         role="img"
-        aria-label={`${p.title}, AI answers citing it. ${describe(p.columns, '')}`}
+        aria-label={`${p.title}, AI answers citing it. ${describe(p.columns)}`}
       >
         <p className={`${LABEL} mb-3`}>{p.title}</p>
         <Columns columns={p.columns} max={44} height="h-40 sm:h-48" />
@@ -110,26 +106,19 @@ export const NewPages = () => (
   </div>
 )
 
-// 3. Websites and pages that kept their place in the top 50
+// 3. Share of the top 50 websites and top 50 pages that stayed
 export const SitesAndPages = () => (
   <BarList
-    max={50}
+    max={100}
     rows={[
       {
         label: 'Websites',
-        value: 35,
-        display: '35',
-        note: 'of 50 stayed',
+        value: 70,
+        display: '70%',
+        note: '35 of 50 stayed',
         highlight: true,
-        detail: '15 were replaced',
       },
-      {
-        label: 'Pages',
-        value: 26,
-        display: '26',
-        note: 'of 50 stayed',
-        detail: '24 were replaced',
-      },
+      { label: 'Pages', value: 52, display: '52%', note: '26 of 50 stayed' },
     ]}
   />
 )

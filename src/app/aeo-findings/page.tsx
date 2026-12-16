@@ -69,7 +69,9 @@ export default function AeoFindings() {
                 <p className="font-code mt-4 text-5xl font-semibold text-amber-300">
                   {a.teaser.value}
                 </p>
-                <p className="mt-2 text-base text-white/85">{a.teaser.label}</p>
+                <p className="mt-2 text-base text-white/85 md:min-h-12">
+                  {a.teaser.label}
+                </p>
               </div>
               <h2 className="font-code text-secondary px-7 pt-6 text-xl font-semibold">
                 {a.h1}

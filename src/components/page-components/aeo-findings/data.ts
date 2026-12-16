@@ -46,16 +46,16 @@ const assistantsCiteDifferentPages: AeoArticle = {
 
 const citedPagesDropOut: AeoArticle = {
   slug: 'ai-cited-pages-drop-out',
-  title: 'Half of AI’s Most-Cited Pages Drop Out in Two Months | Draft.dev',
+  title: 'Half of AI’s Top Cited Pages Drop Out in Two Months | Draft.dev',
   description:
-    'We tracked the pages AI assistants cite most. Two months later, 24 of the top 50 had been replaced, and every one of them was still online.',
-  h1: 'Half of AI’s Most-Cited Pages Drop Out in Two Months',
+    'We tracked the 50 pages AI assistants cited most. Two months later, 24 had dropped out of the top 50, though every one was still online.',
+  h1: 'Half of AI’s Top Cited Pages Drop Out in Two Months',
   author: { name: 'Mushfiq Sarker', role: 'CEO' },
   datePublished: '2026-12-16',
   dateModified: '2026-12-16',
   teaser: {
     value: '24 of 50',
-    label: 'top cited pages were replaced within two months',
+    label: 'top cited pages dropped out within two months',
   },
 }
 
