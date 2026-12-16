@@ -92,7 +92,7 @@ const AeoArticlePage = ({ article }: { article: AeoArticle }) => (
       summary="We asked ChatGPT, Perplexity, Google AI Overviews and Claude the same 71 buyer questions about developer marketing, then sorted every page they cited by funnel stage."
       visual={
         <figure>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {examples.map((e) => (
               <BrowserCard key={e.url} url={e.url} tag={e.type}>
                 <p className="font-code text-lg leading-snug font-semibold text-gray-900 sm:text-xl">
