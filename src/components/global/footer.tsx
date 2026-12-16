@@ -121,9 +121,9 @@ function Sitemap() {
           // The services list runs in two lists of six under one heading
           className={clsx('split' in column && 'col-span-2')}
         >
-          <h3 className="font-code text-base/6 font-semibold text-white">
+          <div className="font-code text-base/6 font-semibold text-white">
             {column.title}
-          </h3>
+          </div>
           <ul
             className={clsx(
               'mt-4 text-[15px]/6 xl:whitespace-nowrap',
@@ -154,9 +154,9 @@ function NewsletterSignup() {
   return (
     <div className="flex w-full flex-col gap-4 rounded-2xl bg-white/10 px-6 py-5 ring-1 ring-white/20 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:max-w-2xl">
       <div>
-        <h3 className="font-code text-base font-semibold text-white">
+        <div className="font-code text-base font-semibold text-white">
           Get our weekly newsletter
-        </h3>
+        </div>
         <p className="mt-1 text-[15px]/6 text-white/75">
           Resources, tips and case studies to help you reach developers. Join
           3,000+ subscribers.
@@ -176,9 +176,9 @@ function NewsletterSignup() {
 function Contact() {
   return (
     <div>
-      <h3 className="font-code text-base/6 font-semibold text-white">
+      <div className="font-code text-base/6 font-semibold text-white">
         Contact
-      </h3>
+      </div>
       <ul className="mt-4 space-y-2.5 text-[15px]/6 text-white/75">
         <li>
           <a
