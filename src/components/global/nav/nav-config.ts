@@ -176,6 +176,7 @@ export const menus: { name: string; items: NavItem[] }[] = [
     items: [
       { name: 'About', href: '/about' },
       { name: 'Write for Draft.dev', href: '/write' },
+      { name: 'Join Our Developer Network', href: '/developer-network' },
       { name: 'Contact', href: 'mailto:support@draft.dev' },
     ],
   },
