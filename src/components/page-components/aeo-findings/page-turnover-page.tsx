@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { ChartCard } from './charts/study-charts'
 import {
-  NewPages,
   PagesStillCited,
   SitesAndPages,
   StayedByRank,
+  StayedByType,
 } from './charts/turnover-charts'
 import type { AeoArticle } from './data'
 import {
@@ -27,8 +27,8 @@ const keyFindings = [
   },
   {
     id: 'finding-2',
-    value: '20 of 24',
-    text: 'dropped pages lost at least half of their citations',
+    value: '64%',
+    text: 'of homepages stayed, against 42% of guides',
   },
   {
     id: 'finding-3',
@@ -65,9 +65,12 @@ const example = [
 
 // The size of the data in each month
 const months = [
-  { name: 'September', answers: '1,033', citations: '7,293' },
-  { name: 'October', answers: '1,099', citations: '6,399' },
-  { name: 'November', answers: '1,051', citations: '6,620' },
+  { name: 'Buyer questions', values: ['39', '39', '39'] },
+  { name: 'Answers with sources', values: ['1,033', '1,099', '1,051'] },
+  { name: 'All citations', values: ['7,293', '6,399', '6,620'] },
+  { name: 'From ChatGPT', values: ['2,436', '2,734', '2,463'] },
+  { name: 'From Google AI Overviews', values: ['2,328', '1,922', '2,494'] },
+  { name: 'From Perplexity', values: ['2,529', '1,743', '1,663'] },
 ]
 
 const TH = 'py-2 text-left text-xs font-semibold text-gray-500'
@@ -86,16 +89,20 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
             <span className="font-semibold text-amber-300">Buyer asks: </span>
             &ldquo;What are the best agentic AI platforms?&rdquo;
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          {/* Both cards share the same rows, so they line up however titles wrap */}
+          <div className="mt-3 grid grid-cols-2 gap-x-3">
             {example.map((m) => (
               <div
                 key={m.month}
-                className="rounded-xl bg-white p-5 shadow-2xl shadow-black/25"
+                className="row-span-4 grid grid-rows-subgrid rounded-xl bg-white p-5 shadow-2xl shadow-black/25"
               >
                 <p className="text-sm font-semibold text-gray-500">{m.month}</p>
-                <ul className="mt-2 divide-y divide-gray-100">
+                <ul className="row-span-3 mt-2 grid grid-rows-subgrid divide-y divide-gray-100">
                   {m.pages.map((p) => (
-                    <li key={p.title} className="py-3 last:pb-0">
+                    <li
+                      key={p.title}
+                      className="flex flex-col items-start justify-between py-3 last:pb-0"
+                    >
                       <p className="font-code text-base leading-snug font-semibold text-gray-900">
                         {p.title}
                       </p>
@@ -128,7 +135,9 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
       insight="A page AI cited last quarter may already be gone from its answers. Check your cited pages every month."
       title="Half of the top cited pages drop out in two months"
       chart={
-        <ChartCard title="Month 1’s top 50 pages still in the top 50">
+        <ChartCard
+          title={'Month 1’s top\u00a050 pages still in the top\u00a050'}
+        >
           <PagesStillCited />
         </ChartCard>
       }
@@ -150,26 +159,24 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
     <Finding
       id="finding-2"
       n={2}
-      insight="Your page can drop out even if nothing is wrong with it. Before you rewrite it, look at the page that took its place."
+      insight="No format keeps a page safe. When yours drops out, look at the page that took its place before you rewrite it."
       tinted
-      title="Similar pages take their place"
+      title="No type of page is safe"
       chart={
-        <ChartCard title="AI answers that cited two new comparison pages">
-          <NewPages />
+        <ChartCard title="Share of pages that stayed, by page type">
+          <StayedByType />
         </ChartCard>
       }
     >
       <p>
-        All 24 pages that dropped out are still online. But AI stopped relying
-        on them: 20 of the 24 lost at least half of their citations.
+        Homepages held up best and guides worst, but every type lost pages. All
+        24 that dropped out are still online, and 20 of them lost at least half
+        of their citations.
       </p>
       <p>
-        The pages that moved in were often the same kind. About eight comparison
-        pages dropped out, and eight others took a place in the top 50.
-      </p>
-      <p>
-        New pages can move in fast. One comparison page was among the 10
-        most-cited pages the month after it was published.
+        Similar pages took their place. About eight comparison pages dropped
+        out, and eight others moved in. One of those was among the 10 most-cited
+        pages the month after it was published.
       </p>
     </Finding>
 
@@ -179,7 +186,7 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
       insight="Don’t rely on one page. A website with several useful pages can stay in AI’s answers while single pages rise and fall."
       title="Websites stay longer than single pages"
       chart={
-        <ChartCard title="Share of the top 50 that stayed">
+        <ChartCard title={'Share of the top\u00a050 that stayed'}>
           <SitesAndPages />
         </ChartCard>
       }
@@ -212,16 +219,15 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
         Of the pages ranked 26 to 50, only 8 of 25 were.
       </p>
       <p>
-        No type of page was safe. Comparison pages, guides and homepages were
-        all among those that dropped out. Comparison pages still earn the most
-        citations, as{' '}
+        Five of those 10 were comparison pages, the type that earned the most
+        citations in{' '}
         <Link
           href="/aeo-findings/which-content-gets-cited-by-ai"
           className="text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4"
         >
           our first study
-        </Link>{' '}
-        shows.
+        </Link>
+        .
       </p>
     </Finding>
 
@@ -250,17 +256,25 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
           <table className="w-full">
             <thead>
               <tr className="border-b border-gray-100">
-                <th className={TH}>Month</th>
-                <th className={`${TH} pl-3 text-right`}>Answers</th>
-                <th className={`${TH} pl-3 text-right`}>Citations</th>
+                <th className={TH}>
+                  <span className="sr-only">Measure</span>
+                </th>
+                {['Sep', 'Oct', 'Nov'].map((m) => (
+                  <th key={m} className={`${TH} pl-3 text-right`}>
+                    {m}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {months.map((m) => (
                 <tr key={m.name}>
                   <td className={TD}>{m.name}</td>
-                  <td className={NUM}>{m.answers}</td>
-                  <td className={NUM}>{m.citations}</td>
+                  {m.values.map((v, i) => (
+                    <td key={i} className={NUM}>
+                      {v}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -270,19 +284,18 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
     >
       <p>
         We used the 39 non-branded buyer questions from our first study that ran
-        from start to finish, between 31 August and 29 November 2026. Questions
-        added later were left out, so every month compares the same questions.
+        the whole time, from 31 August to 29 November 2026, so every month
+        compares the same questions.
       </p>
       <p>
         The data comes from Scrunch and covers ChatGPT, Perplexity and Google AI
-        Overviews. We ranked pages and websites by the number of answers that
-        cited them. Month 1 is September, month 2 is October and month 3 is
-        November.
+        Overviews. We ranked pages and websites by how many answers cited them.
+        Month 1 is September, month 2 is October and month 3 is November.
       </p>
       <p>
-        One page moved to a new address, so we counted it as the same page. We
-        opened the pages that dropped out in December 2026. A comparison page is
-        one that compares several companies. Publish dates come from the pages
+        One page moved to a new address, so we counted it as the same page. Of
+        the 50 pages, 3 fit none of the types shown. We opened the pages that
+        dropped out in December 2026. Publish dates come from the pages
         themselves.
       </p>
     </Methodology>
@@ -290,7 +303,7 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
     <Takeaways
       items={[
         'About half of the pages AI cites most drop out within two months.',
-        'When a page drops out, a similar page often takes its place, so study that page first.',
+        'No type of page is safe, and a similar page often takes the place of one that drops out.',
         'Websites stay longer than single pages, so build more than one page worth citing.',
         'Check your cited pages every month, and act when one is missing twice in a row.',
       ]}

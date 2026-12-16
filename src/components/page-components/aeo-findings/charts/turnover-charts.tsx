@@ -1,5 +1,5 @@
 import { BarList } from './assistant-charts'
-import { BOTTOM, EDGE, LABEL, PURPLE } from './study-charts'
+import { BOTTOM, EDGE, PURPLE } from './study-charts'
 
 // Charts for AEO Findings 03, on how long a page stays among the most cited.
 // Same system as the other studies: one highlight in brand purple, the rest
@@ -71,39 +71,28 @@ export const PagesStillCited = () => (
   </div>
 )
 
-// 2. Two new pages, by the number of AI answers that cited them each month
-const newPages: { title: string; columns: Column[] }[] = [
-  {
-    title: 'Published mid-month 2',
-    columns: [
-      { label: 'Month 1', value: 0 },
-      { label: 'Month 2', value: 17 },
-      { label: 'Month 3', value: 44, highlight: true },
-    ],
-  },
-  {
-    title: 'Published end of month 2',
-    columns: [
-      { label: 'Month 1', value: 0 },
-      { label: 'Month 2', value: 0 },
-      { label: 'Month 3', value: 26, highlight: true },
-    ],
-  },
-]
-
-export const NewPages = () => (
-  <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-    {newPages.map((p) => (
-      <div
-        key={p.title}
-        role="img"
-        aria-label={`${p.title}, AI answers citing it. ${describe(p.columns)}`}
-      >
-        <p className={`${LABEL} mb-3`}>{p.title}</p>
-        <Columns columns={p.columns} max={44} height="h-40 sm:h-48" />
-      </div>
-    ))}
-  </div>
+// 2. Share of the top 50 pages that stayed, by page type. Three pages (two
+// service pages and a directory) fit none of these types.
+export const StayedByType = () => (
+  <BarList
+    max={100}
+    rows={[
+      {
+        label: 'Homepages',
+        value: 64,
+        display: '64%',
+        note: '7 of 11 stayed',
+        highlight: true,
+      },
+      {
+        label: 'Comparison pages',
+        value: 53,
+        display: '53%',
+        note: '9 of 17 stayed',
+      },
+      { label: 'Guides', value: 42, display: '42%', note: '8 of 19 stayed' },
+    ]}
+  />
 )
 
 // 3. Share of the top 50 websites and top 50 pages that stayed
@@ -117,8 +106,15 @@ export const SitesAndPages = () => (
         display: '70%',
         note: '35 of 50 stayed',
         highlight: true,
+        detail: 'Top 25 only: 17 stayed in the top 25',
       },
-      { label: 'Pages', value: 52, display: '52%', note: '26 of 50 stayed' },
+      {
+        label: 'Pages',
+        value: 52,
+        display: '52%',
+        note: '26 of 50 stayed',
+        detail: 'Top 25 only: 14 stayed in the top 25',
+      },
     ]}
   />
 )
