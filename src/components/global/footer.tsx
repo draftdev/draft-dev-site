@@ -15,9 +15,9 @@ function CallToAction() {
           className="absolute -bottom-24 -left-16 -z-10 h-64 w-64 rounded-full bg-amber-300/20 blur-3xl"
         />
         <div>
-          <h2 className="font-code text-2xl/tight font-semibold text-balance text-white sm:text-3xl/tight">
+          <div className="font-code text-2xl/tight font-semibold text-balance text-white sm:text-3xl/tight">
             Want to learn more about how we work?
-          </h2>
+          </div>
         </div>
         <div className="mt-6 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
           <Link
