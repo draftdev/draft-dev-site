@@ -91,6 +91,7 @@ const sitemap = [
       { name: 'About', href: '/about' },
       { name: 'Case Studies', href: '/case-studies' },
       { name: 'Write for Draft.dev', href: '/write' },
+      { name: 'Join Our Developer Network', href: '/developer-network' },
       { name: 'Book a Discovery Call', href: '/call' },
     ],
   },
