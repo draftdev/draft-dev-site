@@ -38,7 +38,7 @@ const keyFindings = [
   {
     id: 'finding-4',
     value: '9 of 10',
-    text: 'pages at the top of the list stayed on it',
+    text: 'top pages were still on the list',
   },
 ]
 
@@ -168,12 +168,12 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
         most often. Guides stayed least often.
       </p>
       <p>
-        The pages that dropped out are still online. AI just cites other pages
-        more now.
+        The pages that dropped out are still online. AI now cites other pages
+        more often.
       </p>
       <p>
-        Many of those other pages are similar. About eight comparison pages left
-        the list, and eight different comparison pages joined it.
+        Many of those other pages are similar. Eight comparison pages left the
+        list, and eight different comparison pages joined it.
       </p>
     </Finding>
 
@@ -190,7 +190,7 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
     >
       <p>
         We made the same list for websites. After two months, 35 of the 50
-        websites were still on it. Only 26 of the 50 pages were still on theirs.
+        websites were still on it. Only 26 of the 50 pages stayed.
       </p>
       <p>
         A website has many pages, so it can lose one and still be cited. On one
@@ -202,7 +202,7 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
     <Finding
       id="finding-4"
       n={4}
-      insight="Pick one or two pages and make them the best answer to your buyers’ questions. Pages that AI cites often are harder to replace."
+      insight="Pick one or two pages and make them the best answer to your buyers’ questions. Pages that AI cites often are less likely to drop out."
       tinted
       title="Pages at the top are more likely to stay"
       chart={
@@ -287,9 +287,9 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
       </p>
       <p>
         The data comes from Scrunch. It covers ChatGPT, Perplexity and Google AI
-        Overviews. We ranked each page and website by how many answers cited it,
-        and each list is the top 50. Month 1 is September, month 2 is October
-        and month 3 is November.
+        Overviews. We ranked each page and website by how many answers cited it.
+        Each list has the top 50. Month 1 is September, month 2 is October and
+        month 3 is November.
       </p>
       <p>
         One page moved to a new address, and we counted it as the same page.
@@ -305,7 +305,7 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
         'Websites stay longer than single pages. Have more than one page that AI can cite.',
         'Check your cited pages every month. Act when a page is missing two months in a row.',
       ]}
-      ctaText="We’ll track which of your pages AI cites. We’ll also show you which ones are dropping out."
+      ctaText="We’ll track them for you and show you which ones are dropping out."
     />
   </ArticleShell>
 )
