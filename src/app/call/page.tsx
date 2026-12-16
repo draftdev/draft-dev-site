@@ -223,9 +223,12 @@ export default function Call() {
                 aria-hidden="true"
                 className="absolute -top-24 -right-24 -z-10 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl"
               />
-              <h1 className="font-code text-3xl/tight font-semibold text-balance sm:text-[2.85rem]/tight lg:text-[2.1rem]/tight xl:text-[2.5rem]/tight">
-                Book a Discovery Call
-              </h1>
+              {/* Sized to the panel width (cqi) so the title stays on one line */}
+              <div className="@container">
+                <h1 className="font-code text-[min(2.85rem,7.8cqi)]/tight font-semibold whitespace-nowrap">
+                  Book a Discovery Call
+                </h1>
+              </div>
               <p className="mt-3 text-lg text-pretty text-gray-100">
                 Tell us about your product and audience. We&apos;ll show you
                 what we&apos;d publish first and why.
