@@ -260,9 +260,10 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
       }
     >
       <p>
-        We tracked 71 non-branded buyer questions from 31 August to 29 November
-        2026, the same questions as our first study. Each ran in ChatGPT,
-        Perplexity and Google AI Overviews, giving 4,859 answers.
+        We tracked 71 non-branded buyer questions between 31 August and 29
+        November 2026, the same questions as our first study. We started with 39
+        and added the rest in October and November. Each question ran in all
+        three assistants, giving 4,859 answers.
       </p>
       <p>
         The data comes from Scrunch, which logs every source an assistant cites.

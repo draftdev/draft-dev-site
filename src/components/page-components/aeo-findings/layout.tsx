@@ -132,7 +132,9 @@ export const KeyFindings = ({
               <span className="font-code text-primary mt-2 text-3xl font-semibold">
                 {k.value}
               </span>
-              <span className="mt-1 text-base text-gray-600">{k.text}</span>
+              <span className="mt-1 text-base text-balance text-gray-600">
+                {k.text}
+              </span>
             </a>
           </li>
         ))}
@@ -172,7 +174,7 @@ export const Finding = ({
         <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
           {children}
         </div>
-        <p className="mt-8 rounded-xl bg-[#544b84] px-5 py-4 text-base leading-7 text-white">
+        <p className="mt-8 rounded-xl bg-[#544b84] px-5 py-4 text-base leading-7 text-pretty text-white">
           <span className="font-semibold text-amber-300">What it means: </span>
           {insight}
         </p>

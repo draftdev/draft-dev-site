@@ -21,7 +21,7 @@ const whichContentGetsCited: AeoArticle = {
   h1: 'Comparison Pages Earn 61% of AI Citations',
   author: { name: 'Mushfiq Sarker', role: 'CEO' },
   datePublished: '2026-12-02',
-  dateModified: '2026-12-07',
+  dateModified: '2026-12-16',
   teaser: {
     value: '61%',
     label: 'of AI citations went to comparison pages',
@@ -37,10 +37,25 @@ const assistantsCiteDifferentPages: AeoArticle = {
   h1: 'ChatGPT, Perplexity & Google AI Overviews Cite Different Pages',
   author: { name: 'Mushfiq Sarker', role: 'CEO' },
   datePublished: '2026-12-08',
-  dateModified: '2026-12-08',
+  dateModified: '2026-12-16',
   teaser: {
     value: '77%',
     label: 'of cited websites were cited by only one AI assistant',
+  },
+}
+
+const citedPagesDropOut: AeoArticle = {
+  slug: 'ai-cited-pages-drop-out',
+  title: 'Half of AI’s Top Cited Pages Drop Out in Two Months | Draft.dev',
+  description:
+    'We tracked the 50 pages AI assistants cited most. Two months later, 24 of them had dropped out of the top 50. All 24 were still online.',
+  h1: 'Half of AI’s Top Cited Pages Drop Out in Two Months',
+  author: { name: 'Mushfiq Sarker', role: 'CEO' },
+  datePublished: '2026-12-16',
+  dateModified: '2026-12-16',
+  teaser: {
+    value: '24 of 50',
+    label: 'top cited pages dropped out within two months',
   },
 }
 
@@ -48,6 +63,7 @@ const assistantsCiteDifferentPages: AeoArticle = {
 export const aeoArticles: AeoArticle[] = [
   whichContentGetsCited,
   assistantsCiteDifferentPages,
+  citedPagesDropOut,
 ]
 
 export const getAeoArticle = (slug: string) =>
