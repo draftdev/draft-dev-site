@@ -65,7 +65,7 @@ const stillCited: Column[] = [
 export const PagesStillCited = () => (
   <div
     role="img"
-    aria-label={`Month 1's top 50 pages still in the top 50. ${describe(stillCited)}`}
+    aria-label={`How many of the first month's top 50 pages were still in the top 50. ${describe(stillCited)}`}
   >
     <Columns columns={stillCited} max={50} height="h-56 sm:h-60" />
   </div>
@@ -106,14 +106,14 @@ export const SitesAndPages = () => (
         display: '70%',
         note: '35 of 50 stayed',
         highlight: true,
-        detail: 'Top 25 only: 17 stayed in the top 25',
+        detail: '15 dropped out',
       },
       {
         label: 'Pages',
         value: 52,
         display: '52%',
         note: '26 of 50 stayed',
-        detail: 'Top 25 only: 14 stayed in the top 25',
+        detail: '24 dropped out',
       },
     ]}
   />
@@ -125,20 +125,20 @@ export const StayedByRank = () => (
     max={100}
     rows={[
       {
-        label: 'Ranked 1 to 10',
+        label: 'Top 10 pages',
         value: 90,
         display: '90%',
         note: '9 of 10 stayed',
         highlight: true,
       },
       {
-        label: 'Ranked 11 to 25',
+        label: 'Pages 11 to 25',
         value: 60,
         display: '60%',
         note: '9 of 15 stayed',
       },
       {
-        label: 'Ranked 26 to 50',
+        label: 'Pages 26 to 50',
         value: 32,
         display: '32%',
         note: '8 of 25 stayed',

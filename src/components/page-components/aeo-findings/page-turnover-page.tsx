@@ -28,17 +28,17 @@ const keyFindings = [
   {
     id: 'finding-2',
     value: '64%',
-    text: 'of homepages stayed, against 42% of guides',
+    text: 'of homepages stayed, but only 42% of guides did',
   },
   {
     id: 'finding-3',
     value: '70%',
-    text: 'of top websites stayed in the top 50, against 52% of pages',
+    text: 'of top websites stayed, but only 52% of pages did',
   },
   {
     id: 'finding-4',
     value: '9 of 10',
-    text: 'most-cited pages stayed in the top 50',
+    text: 'pages at the top of the list stayed on it',
   },
 ]
 
@@ -82,7 +82,7 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
   <ArticleShell>
     <ArticleHero
       article={article}
-      summary="We did a deep analysis of 3,183 AI answers and the 20,312 sources they cited, to see how long a page stays among the most cited."
+      summary="We did a deep analysis of 3,183 AI answers and their 20,312 sources. We wanted to see if AI keeps citing the same pages."
       visual={
         <figure>
           <p className="rounded-xl bg-white/10 px-4 py-3 text-sm text-white ring-1 ring-white/20">
@@ -120,8 +120,8 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
             ))}
           </div>
           <figcaption className="mt-4 text-sm text-white/75">
-            An example of the pattern: the question stays the same, but the
-            pages AI cites change.
+            This is an example. The question stays the same, but the pages AI
+            cites change.
           </figcaption>
         </figure>
       }
@@ -132,95 +132,93 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
     <Finding
       id="finding-1"
       n={1}
-      insight="A page AI cited last quarter may already be gone from its answers. Check your cited pages every month."
-      title="Half of the top cited pages drop out in two months"
+      insight="A page that AI cites today may drop out next month. Check your cited pages every month."
+      title="Half of the top pages drop out in two months"
       chart={
-        <ChartCard
-          title={'Month 1’s top\u00a050 pages still in the top\u00a050'}
-        >
+        <ChartCard title="How many of the 50 pages were still listed">
           <PagesStillCited />
         </ChartCard>
       }
     >
       <p>
-        We listed the 50 pages AI cited most in the first month, then checked
-        them again. Two months later, 24 had dropped out of the top 50.
+        When AI answers a question, it cites the pages it used. We made a list
+        of the 50 pages it cited most.
       </p>
       <p>
-        Most of the change came early: 20 pages were gone after one month. A few
-        of them came back the month after.
+        Two months later, we made the list again. Only 26 of the same pages were
+        still on it. The other 24 had dropped out.
       </p>
-      <p>
-        No assistant was steady. Looking at each one&rsquo;s own top 25,
-        Perplexity kept 13 pages, and ChatGPT and Google AI Overviews kept 10.
-      </p>
+      <p>We saw this in ChatGPT, Perplexity and Google AI Overviews.</p>
     </Finding>
 
     <Finding
       id="finding-2"
       n={2}
-      insight="No format keeps a page safe. When yours drops out, look at the page that took its place before you rewrite it."
+      insight="If your page drops out, don’t rewrite it right away. First, look at the page that AI cites now."
       tinted
       title="No type of page is safe"
       chart={
-        <ChartCard title="Share of pages that stayed, by page type">
+        <ChartCard title="Share still on the list, by page type">
           <StayedByType />
         </ChartCard>
       }
     >
       <p>
-        Homepages held up best and guides worst, but every type lost pages. All
-        24 that dropped out are still online, and 20 of them lost at least half
-        of their citations.
+        Homepages, comparison pages and guides all dropped out. Homepages stayed
+        most often. Guides stayed least often.
       </p>
       <p>
-        Similar pages took their place. About eight comparison pages dropped
-        out, and eight others moved in. One of those was among the 10 most-cited
-        pages the month after it was published.
+        The pages that dropped out are still online. AI just cites other pages
+        more now.
+      </p>
+      <p>
+        Many of those other pages are similar. About eight comparison pages left
+        the list, and eight different comparison pages joined it.
       </p>
     </Finding>
 
     <Finding
       id="finding-3"
       n={3}
-      insight="Don’t rely on one page. A website with several useful pages can stay in AI’s answers while single pages rise and fall."
+      insight="Don’t depend on one page. If you have several useful pages, AI can still cite one when it stops citing another."
       title="Websites stay longer than single pages"
       chart={
-        <ChartCard title={'Share of the top\u00a050 that stayed'}>
+        <ChartCard title="Share still on the list after two months">
           <SitesAndPages />
         </ChartCard>
       }
     >
       <p>
-        Of the 50 most-cited websites, 35 were still in the top 50 two months
-        later. Of the 50 most-cited pages, 26 were.
+        We made the same list for websites. After two months, 35 of the 50
+        websites were still on it. Only 26 of the 50 pages were still on theirs.
       </p>
       <p>
-        One website was cited in 247 answers in the first month and 245 in the
-        third. In that time its most-cited page, a comparison page, fell from
-        145 answers to 111, while its homepage rose from 21 to 54.
+        A website has many pages, so it can lose one and still be cited. On one
+        website, the top page lost citations but the homepage gained them. The
+        website’s total stayed almost the same.
       </p>
     </Finding>
 
     <Finding
       id="finding-4"
       n={4}
-      insight="Make one or two pages the clear best answer to your buyers’ questions. Pages AI cites only now and then drop out first."
+      insight="Pick one or two pages and make them the best answer to your buyers’ questions. Pages that AI cites often are harder to replace."
       tinted
-      title="The most-cited pages are the most likely to stay"
+      title="Pages at the top are more likely to stay"
       chart={
-        <ChartCard title="Share of pages that stayed, by starting rank">
+        <ChartCard title="Share still on the list, by starting place">
           <StayedByRank />
         </ChartCard>
       }
     >
       <p>
-        Of the 10 most-cited pages, 9 were still in the top 50 two months later.
-        Of the pages ranked 26 to 50, only 8 of 25 were.
+        Pages near the top of the list stayed more often. Two months later, 9 of
+        the top 10 pages were still on the list. Only 8 of the bottom 25 pages
+        were still on it.
       </p>
       <p>
-        Five of those 10 were comparison pages, the type that earned the most
-        citations in{' '}
+        Half of the top 10 were comparison pages. AI also cited comparison pages
+        most in{' '}
         <Link
           href="/aeo-findings/which-content-gets-cited-by-ai"
           className="text-secondary hover:text-primary font-medium underline decoration-[#916c7c]/40 underline-offset-4"
@@ -236,18 +234,18 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
       steps={[
         {
           title: 'List your cited pages',
-          text: 'Ask each assistant your buyer questions and note which of your pages it cites, or track them with a tool such as Scrunch or Ahrefs Brand Radar.',
+          text: 'Ask each assistant your buyer questions. Write down which of your pages it cites. A tool such as Scrunch or Ahrefs Brand Radar can do this for you.',
         },
         {
           title: 'Check again every month',
-          text: 'Ask the same questions and compare the two lists. Some pages come back on their own, so act when one is missing two months in a row.',
+          text: 'Ask the same questions again and compare the two lists. Some pages come back by themselves. Act when a page is missing two months in a row.',
         },
         {
-          title: 'Study the page that moved in',
-          text: 'Open the page AI cites instead. See what it answers that yours doesn’t, then improve your page or publish a better one.',
+          title: 'Study the page that replaced yours',
+          text: 'Open the page that AI cites now. Look for questions that it answers and yours doesn’t. Then improve your page or write a better one.',
         },
       ]}
-      caveat="Your pages may change faster or slower, because this study covers one set of buyer questions."
+      caveat="This study covers one set of buyer questions, so your results may be different."
     />
 
     <Methodology
@@ -283,31 +281,31 @@ const PageTurnoverPage = ({ article }: { article: AeoArticle }) => (
       }
     >
       <p>
-        We used the 39 non-branded buyer questions from our first study that ran
-        the whole time, from 31 August to 29 November 2026, so every month
-        compares the same questions.
+        We used 39 non-branded buyer questions from our first study. All 39 ran
+        from 31 August to 29 November 2026, so every month compares the same
+        questions.
       </p>
       <p>
-        The data comes from Scrunch and covers ChatGPT, Perplexity and Google AI
-        Overviews. We ranked pages and websites by how many answers cited them.
-        Month 1 is September, month 2 is October and month 3 is November.
+        The data comes from Scrunch. It covers ChatGPT, Perplexity and Google AI
+        Overviews. We ranked each page and website by how many answers cited it,
+        and each list is the top 50. Month 1 is September, month 2 is October
+        and month 3 is November.
       </p>
       <p>
-        One page moved to a new address, so we counted it as the same page. Of
-        the 50 pages, 3 fit none of the types shown. We opened the pages that
-        dropped out in December 2026. Publish dates come from the pages
-        themselves.
+        One page moved to a new address, and we counted it as the same page.
+        Three of the 50 pages didn’t fit any of the page types. In December
+        2026, we opened every page that had dropped out.
       </p>
     </Methodology>
 
     <Takeaways
       items={[
         'About half of the pages AI cites most drop out within two months.',
-        'No type of page is safe, and a similar page often takes the place of one that drops out.',
-        'Websites stay longer than single pages, so build more than one page worth citing.',
-        'Check your cited pages every month, and act when one is missing twice in a row.',
+        'Every type of page can drop out. A similar page often takes its place.',
+        'Websites stay longer than single pages. Have more than one page that AI can cite.',
+        'Check your cited pages every month. Act when a page is missing two months in a row.',
       ]}
-      ctaText="We’ll track the pages AI cites for your buyer questions and show which ones you’re losing."
+      ctaText="We’ll track which of your pages AI cites. We’ll also show you which ones are dropping out."
     />
   </ArticleShell>
 )
