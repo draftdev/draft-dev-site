@@ -287,7 +287,7 @@ export function Footer() {
       />
       <Container className="relative">
         {/* These pages replace the call prompt or don't speak to buyers */}
-        <HideOnPaths paths={['/developer-network', '/newsletter']}>
+        <HideOnPaths paths={['/developer-network', '/newsletter', '/call']}>
           <CallToAction />
         </HideOnPaths>
         <div className="pt-14 pb-14">
