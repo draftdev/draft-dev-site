@@ -1,4 +1,5 @@
 import { Container } from '@/components/global/container'
+import { HideOnPaths } from '@/components/global/hide-on-paths'
 import { Link } from '@/components/global/link'
 import { EnvelopeIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
@@ -90,6 +91,7 @@ const sitemap = [
       { name: 'About', href: '/about' },
       { name: 'Case Studies', href: '/case-studies' },
       { name: 'Write for Draft.dev', href: '/write' },
+      { name: 'Join Our Developer Network', href: '/developer-network' },
       { name: 'Book a Discovery Call', href: '/call' },
     ],
   },
@@ -284,7 +286,10 @@ export function Footer() {
         className="absolute -top-40 -right-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-amber-300/15 blur-3xl"
       />
       <Container className="relative">
-        <CallToAction />
+        {/* The developer network page speaks to developers, not buyers */}
+        <HideOnPaths paths={['/developer-network']}>
+          <CallToAction />
+        </HideOnPaths>
         <div className="pt-14 pb-14">
           <Sitemap />
         </div>
