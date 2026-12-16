@@ -99,7 +99,7 @@ export default function FAQ({
             className={
               centered
                 ? 'mx-auto mt-2 max-w-4xl text-center text-lg text-gray-600'
-                : `lg:lead-dark max-w-5xl text-lg text-gray-700 ${centerHeading ? 'mx-auto text-center text-balance' : ''}`
+                : `lg:lead-dark max-w-5xl text-lg text-pretty text-gray-700 ${centerHeading ? 'mx-auto text-center text-balance' : ''}`
             }
           >
             <span className={centered ? undefined : 'font-semibold'}>
