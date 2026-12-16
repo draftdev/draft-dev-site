@@ -95,7 +95,7 @@ const DifferentPagesPage = ({ article }: { article: AeoArticle }) => (
             <span className="font-semibold text-amber-300">Buyer asks: </span>
             &ldquo;What are the best agentic AI platforms?&rdquo;
           </p>
-          <div className="mt-4 space-y-4">
+          <div className="mt-3 space-y-3">
             {examples.map((e) => (
               <BrowserCard key={e.assistant} url={e.url} tag={e.assistant}>
                 <p className="font-code text-lg leading-snug font-semibold text-gray-900">
